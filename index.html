@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>馬股每日追蹤</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -849,6 +849,7 @@ tr.detail td{padding:0;background:var(--tint);border-bottom:1px solid var(--line
 .q-tiles .v .chip{font-size:12.5px;font-weight:650;border-radius:6px;vertical-align:4px}
 .q-tiles .s{font-size:11px;color:var(--read);margin-top:2px}
 .q-say{font-size:13.5px;line-height:1.7;color:var(--ink);margin:10px 2px 4px}
+html[lang="en"] .q-say > span + span::before{content:" "}
 .q-bars{display:flex;align-items:flex-end;gap:6px;height:84px;margin:8px 2px 0;max-width:420px}
 .q-bars > div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
 .q-bars i{display:block;width:70%;background:#3aa76d;border-radius:3px 3px 0 0;order:2}
@@ -1428,6 +1429,61 @@ tr.row .star.on svg{stroke:#a87400;stroke-width:1.3px}
   .dsec .en[style]{font-size:16px !important;line-height:1.55}
   .toast{border-radius:16px}
 }
+
+/* =================== 2026-12 版面重整：五個分區＋手機底部導覽列 ===================
+   東西越加越多（速覽、股票、市場、EPF、加密），以前九個分頁在手機擠成三排、市場卡片又排在清單上面。
+   改成：上方（桌機）或底部（手機）五個分區；「股票」底下一排可以橫滑的類別；市場那五塊卡片獨立成一頁 */
+.bnav{display:none}
+#market[hidden]{display:none}
+.subtabs{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 14px}
+.subtabs[hidden]{display:none}
+.stab{font:inherit;font-size:13px;font-weight:600;padding:6px 13px;border-radius:99px;border:1px solid var(--line);
+      background:#fff;color:var(--ink-2);cursor:pointer;white-space:nowrap;flex:none}
+.stab .n{margin-left:5px;font-weight:500;color:var(--ink-3)}
+.stab.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.stab.on .n{color:rgba(255,255,255,.75)}
+.pu .ks{display:none}
+@media(max-width:700px){
+  #tabs{display:none}
+  body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+  /* 類別那排：橫滑、捲動時黏在畫面最上面，往下看清單也能隨時換類別 */
+  .subtabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+           position:sticky;top:0;z-index:20;background:var(--bg);margin:0 -16px 10px;padding:8px 16px}
+  .subtabs::-webkit-scrollbar{display:none}
+  .stab{font-size:16px;padding:8px 15px}
+  .stab .n{font-size:13.5px}
+  /* 底部導覽列：五格、圖示＋字，避開 iPhone 底部的橫條 */
+  .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;
+        background:rgba(255,255,255,.97);border-top:1px solid var(--line);
+        padding:4px 4px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(14,26,43,.06)}
+  .bnav button{font:inherit;background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:2px;
+               padding:6px 0 4px;color:var(--ink-3);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .bnav svg{width:25px;height:25px}
+  .bnav span{font-size:12px;font-weight:600;line-height:1.2}
+  .bnav button.on{color:var(--brand)}
+  .bnav button:active{opacity:.6}
+  .toast{bottom:calc(78px + env(safe-area-inset-bottom))}
+  /* 報頭收小：更新鈕只留圖示；四個市場數字排成一列（以前 2×2 佔掉 210px） */
+  .hero{padding:10px 14px 12px}
+  .hero h1{font-size:22px}
+  .hero .reload span{display:none}
+  .hero .reload{padding:8px;border-radius:11px}
+  .hero .reload svg{width:22px;height:22px}
+  .hero header{flex-wrap:wrap;gap:8px;row-gap:6px}
+  .hero .logo{width:26px;height:26px}
+  .hero h1{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hero .lang button,.hero .lang button + button{font-size:14px;padding:7px 8px}
+  .hero .stamp{order:9;flex-basis:100%}
+  .hero .stamp{font-size:12.5px}
+  .hero .pulse{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0 0}
+  .hero .pu{padding:8px 7px 9px;border-radius:12px;border-top:1px solid rgba(255,255,255,.12)}
+  .hero .pu:first-child{padding-left:7px}
+  .hero .pu .k{font-size:12px}
+  .pu .kl{display:none} .pu .ks{display:inline}
+  .hero .pu .v{font-size:17px;margin-top:2px;letter-spacing:-.01em}
+  .hero .pu .c{font-size:11.5px;padding:1px 6px;margin-top:4px}
+  html[lang="en"] .hero h1{font-size:19px}
+}
 </style>
 </head>
 <body>
@@ -1450,12 +1506,9 @@ tr.row .star.on svg{stroke:#a87400;stroke-width:1.3px}
 
     <div class="pulse" id="pulse"></div>
   </div>
-  <div id="headlines"></div>
-  <div id="brief"></div>
-  <div id="watchnews"></div>
-  <div id="movers"></div>
-  <div id="ipo"></div>
+  <!-- 上方五個分區（手機版改用底部導覽列 #bnav）；選「股票」時下面多一排類別 -->
   <div class="tabs" id="tabs"></div>
+  <div class="subtabs" id="subtabs" hidden></div>
 
   <div class="scroll" id="tablewrap"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
   <!-- 「分析」分頁：選到它時取代上面的表格。每張卡片一個固定的容器，mcard 才比得出內容有沒有變、不必每次重畫 -->
@@ -1467,11 +1520,21 @@ tr.row .star.on svg{stroke:#a87400;stroke-width:1.3px}
   <div id="epf" hidden></div>
   <!-- 「加密」分頁：BTC、USDT 的價格、走勢、新聞 -->
   <div id="crypto" hidden></div>
+  <!-- 「市場」分頁：以前這五塊排在每個股票清單上面，手機要捲很久才看到清單，現在獨立一頁 -->
+  <div id="market" hidden>
+    <div id="brief"></div>
+    <div id="headlines"></div>
+    <div id="watchnews"></div>
+    <div id="movers"></div>
+    <div id="ipo"></div>
+  </div>
 
 
 </div>
 
 <div class="toast" id="toast"></div>
+<!-- 手機版底部導覽列：五個分區，大拇指按得到 -->
+<nav class="bnav" id="bnav" aria-label="分區"></nav>
 
 <div class="sheet" id="sheet">
   <div class="sheet-in">
@@ -1719,6 +1782,8 @@ const TABS = [
   {t:'EPF', secs:[], view:'epf'},
   // 加密貨幣：BTC、USDT 攤開成一頁（價格＋新聞），不是清單
   {t:'加密', secs:[], view:'crypto'},
+  // 市場：重點、快訊、追蹤股票新聞、漲跌排行、新股（以前排在每個清單上面）
+  {t:'市場', secs:[], view:'market'},
   {t:'最愛', secs:null},                      // 特例：看的是最愛清單不是分類
   // 指數這頁其實是「非個股的市場指標」——匯率、公債殖利率本來就不是指數，
   // 加密同理，放一起比單開一個兩檔的分頁合理
@@ -1734,8 +1799,19 @@ const TABS = [
 // 分頁、分類標題上顯示的名字。英文的「最愛」直接寫 Starred，不經字典的 Favourites：
 // 手機上分頁是等寬四欄（375 寬每格 80px），「Favourites 1」要 88px 放不下；加最愛本來就是按星號，Starred 一看就懂。
 // 分類標題（最愛分頁、全部分頁最上面那組）跟著寫一樣的字，分頁和清單才對得起來
-const tabName = t => t === '分析' ? (isEn() ? 'Overview' : '速覽') : t === '加密' && isEn() ? 'Crypto' : isEn() && t === '最愛' ? 'Starred' : t;
+const tabName = t => t === '分析' ? (isEn() ? 'Overview' : '速覽') : t === '加密' && isEn() ? 'Crypto' :
+  t === '市場' && isEn() ? 'Market' : t === '股票' && isEn() ? 'Stocks' : isEn() && t === '最愛' ? 'Starred' : t;
 const TAB_KEY = 'tab';
+const STAB_KEY = 'stab';                         // 「股票」分區上次看的類別
+const GROUPS = ['分析', '股票', '市場', 'EPF', '加密'];
+const BI = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const BNAV_IC = {
+  '分析': BI('<path d="M12 3v9h9"/><path d="M20.5 15.5A9 9 0 1 1 8.5 3.7"/>'),
+  '股票': BI('<path d="M4 6h16M4 12h16M4 18h10"/>'),
+  '市場': BI('<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>'),
+  'EPF': BI('<path d="M3 10l9-6 9 6"/><path d="M5 10v9h14v-9"/><path d="M10 19v-5h4v5"/>'),
+  '加密': BI('<circle cx="12" cy="12" r="9"/><path d="M9.5 8h4a2 2 0 0 1 0 4h-4m0 0h4.5a2 2 0 0 1 0 4H9.5V8M11 6v2m0 8v2m2-12v2m0 8v2"/>'),
+};
 let activeTab = (() => {
   try { return localStorage.getItem(TAB_KEY) || ''; } catch(e) { return ''; }
 })();
@@ -1927,7 +2003,7 @@ function quickHtml(s){
 
   return `<div class="q-box">
     <div class="q-tiles">${tiles.map(([k, v, sub]) => `<div><div class="k">${k}</div><div class="v">${v}</div>${sub ? `<div class="s">${sub}</div>` : ''}</div>`).join('')}</div>
-    ${say.length ? `<div class="q-say">${say.join('')}</div>` : ''}
+    ${say.length ? `<div class="q-say">${say.map(x => `<span>${x}</span>`).join('')}</div>` : ''}
     ${bars}
     <details class="q-more"><summary>詳細說明（股息紀錄、參考價怎麼算）</summary>${divHtml(s)}${buyZoneHtml(s)}</details>
   </div>`;
@@ -2563,6 +2639,8 @@ function renderBrief(){
    挑四個最能代表「今天外面發生什麼事」的數字：
    馬股大盤、棕櫚油（收入來源）、兩個匯率。點一下直接開那一檔。 */
 const PULSE = ['^KLSE', 'MPOB-CPO', 'MYR=X', 'SGDMYR=X'];
+// 手機上四格排一列，名稱要短
+const PULSE_SHORT = {'^KLSE': 'KLCI', 'MPOB-CPO': 'CPO', 'MYR=X': 'USD/MYR', 'SGDMYR=X': 'SGD/MYR'};
 
 function renderPulse(){
   const host = $('#pulse');
@@ -2570,7 +2648,7 @@ function renderPulse(){
   if(!items.length){ host.innerHTML = ''; return; }
 
   host.innerHTML = items.map(s => `<div class="pu" data-go="${s.symbol}">
-      <div class="k">${nameEn(s.name)}</div>
+      <div class="k"><span class="kl">${nameEn(s.name)}</span><span class="ks">${PULSE_SHORT[s.symbol] || nameEn(s.name)}</span></div>
       <div class="v">${px(s.price, s.is_index, s.dp)}</div>
       <div class="c ${cls(s.change_pct_1d)}">${pc(s.change_pct_1d)}</div>
     </div>`).join('');
@@ -3061,36 +3139,55 @@ function render(){
 
   const pinned = favs.map(sym => D.stocks.find(s => s.symbol === sym)).filter(Boolean);
 
-  // 分頁列：沒有最愛就不顯示那一頁
+  // 分頁：五個分區（速覽、股票、市場、EPF、加密）。「股票」底下才是以前那排清單（最愛、指數、銀行…），改成一排可以橫滑的類別。
+  // 以前九個分頁擠成三排，手機上光分頁就佔掉 150px
   const tabs = TABS.filter(t => t.t !== '最愛' || pinned.length);
   if(!tabs.some(t => t.t === activeTab)) activeTab = '分析';
-  const countOf = t => t.secs === null ? pinned.length
-                     : D.stocks.filter(s => t.secs.includes(s.sector)).length;
-  // 「分析」不是清單，不標檔數
-  $('#tabs').innerHTML = tabs.map(t =>
-    `<button class="tab ${t.t===activeTab?'on':''}" type="button" data-t="${t.t}">${tabName(t.t)}${
-      t.view ? '' : `<span class="n">${countOf(t)}</span>`}</button>`).join('');
-  $('#tabs').querySelectorAll('.tab').forEach(b => b.onclick = () => {
-    activeTab = b.dataset.t;
+  const stockTabs = tabs.filter(t => !t.view);
+  const inStocks = stockTabs.some(t => t.t === activeTab);
+  if(inStocks){ try { localStorage.setItem(STAB_KEY, activeTab); } catch(e) {} }
+  const group = inStocks ? '股票' : activeTab;
+  const countOf = t => t.secs === null ? pinned.length : D.stocks.filter(s => t.secs.includes(s.sector)).length;
+  $('#tabs').innerHTML = GROUPS.map(g =>
+    `<button class="tab ${g === group ? 'on' : ''}" type="button" data-t="${g}">${tabName(g)}</button>`).join('');
+  $('#bnav').innerHTML = GROUPS.map(g =>
+    `<button type="button" class="${g === group ? 'on' : ''}" data-t="${g}">${BNAV_IC[g] || ''}<span>${tabName(g)}</span></button>`).join('');
+  $('#subtabs').hidden = !inStocks;
+  $('#subtabs').innerHTML = inStocks ? stockTabs.map(t =>
+    `<button class="stab ${t.t === activeTab ? 'on' : ''}" type="button" data-t="${t.t}">${tabName(t.t)}<span class="n">${countOf(t)}</span></button>`).join('') : '';
+  const go = (t, top) => {
+    if(t === '股票'){
+      let last = ''; try { last = localStorage.getItem(STAB_KEY) || ''; } catch(e) {}
+      t = stockTabs.some(x => x.t === last) ? last : '銀行';
+    }
+    activeTab = t;
     try { localStorage.setItem(TAB_KEY, activeTab); } catch(e) {}
     openSym = null;
-    // 刻意不捲動。原本會捲回最上面，但使用者往往是看到一半才換分頁，
-    // 畫面突然跳走很惱人。切到較短的分頁時瀏覽器本來就會自己收斂位置。
     render();
-  });
+    // 換分區回到最上面（底部導覽列的慣例）；換類別不捲，免得看到一半跳走
+    if(top) window.scrollTo({top: 0});
+  };
+  $('#tabs').querySelectorAll('.tab').forEach(b => b.onclick = () => go(b.dataset.t, false));
+  $('#bnav').querySelectorAll('button').forEach(b => b.onclick = () => go(b.dataset.t, true));
+  $('#subtabs').querySelectorAll('.stab').forEach(b => b.onclick = () => go(b.dataset.t, false));
+  // 選中的類別捲進畫面（橫滑那排在手機上看不全）
+  // 只橫向捲那一排，不動整頁（scrollIntoView 會把整頁也捲過去，背景更新重畫時畫面會跳）
+  const sb = $('#subtabs'), on = sb.querySelector('.stab.on');
+  if(on) sb.scrollLeft = on.offsetLeft - sb.clientWidth / 2 + on.offsetWidth / 2;
 
   const tab = tabs.find(t => t.t === activeTab);
   // 分析分頁：藏起表格、畫分析。表格內容上面已經清空，不必再排一次
   const an = tab.view === 'analysis', ep = tab.view === 'epf', cx = tab.view === 'crypto';
   $('#tablewrap').hidden = !!tab.view;
   $('#crypto').hidden = !cx;
+  $('#market').hidden = tab.view !== 'market';
   $('#analysis').hidden = !an;
   $('#epf').hidden = !ep;
   // 速覽只講銀行股與 REIT：市場快訊、重點、漲跌排行、新股這些長區塊先藏起來，其他分頁照常顯示
-  ['#headlines', '#brief', '#watchnews', '#movers', '#ipo'].forEach(id => { const el = $(id); if(el) el.style.display = tab.view ? 'none' : ''; });
   if(an){ renderAnalysis(); return; }
   if(ep){ renderEPF(); return; }
   if(cx){ renderCrypto(); return; }
+  if(tab.view === 'market') return;           // 五塊卡片在 render() 開頭已經畫好
   const groups = [];
   if(tab.secs === null){
     groups.push(['最愛', pinned]);
