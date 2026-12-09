@@ -699,7 +699,7 @@ tr.detail td{padding:0;background:var(--tint);border-bottom:1px solid var(--line
    不是把一份寫死的報告貼上來：數字每次開頁都從 data.js 現算，資料一更新就跟著變；
    只有「大環境觀點」是人工整理的，所以標日期、放最後，過期了會自己說。
    卡片沿用首頁的 .mcard，列的排法比照漲跌排行（.mvr）：左邊名稱＋小字，右邊數字。 */
-#analysis[hidden],#epf[hidden],.scroll[hidden]{display:none}
+#analysis[hidden],#epf[hidden],#crypto[hidden],.scroll[hidden]{display:none}
 /* 最上面：資料時間＋免責，兩行字，不做成卡片。做成可收起的卡片時，按一次「收起」就永遠看不到
    「不構成投資建議」，而且卡片標題「分析」只是把剛點的分頁名稱再寫一次 */
 .an-head{font-size:12px;color:var(--read);line-height:1.6;margin:0 2px 12px}
@@ -761,6 +761,26 @@ tr.detail td{padding:0;background:var(--tint);border-bottom:1px solid var(--line
 .an-src a{display:block;padding:7px 0;color:#0b57d0;text-decoration:none}
 .an-src a:hover{text-decoration:underline}
 .an-txt .an-foot{font-size:11.5px;color:var(--read)}
+/* 加密分頁 */
+.cx-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.cx-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.cx-n{font-size:17px;font-weight:750}
+.cx-sub{font-size:11px;color:var(--read);margin-top:2px}
+.cx-p{text-align:right}
+.cx-p .v{font-size:22px;font-weight:750;font-variant-numeric:tabular-nums}
+.cx-p .m{font-size:12px;color:var(--read);font-variant-numeric:tabular-nums}
+.cx-stats{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 6px;font-size:12.5px;align-items:center}
+.cx-stats i{font-style:normal;color:var(--ink-2)}
+.cx-stats .chip{border-radius:6px;font-weight:650}
+.cx-say{font-size:13.5px;line-height:1.65;margin:6px 0 10px}
+.cx-chart{margin-bottom:6px}
+.cx-news h4{font-size:11px;font-weight:650;color:var(--ink-2);letter-spacing:.06em;margin:12px 0 4px}
+@media(max-width:700px){
+  .cx-n{font-size:20px} .cx-sub{font-size:13px}
+  .cx-p .v{font-size:25px} .cx-p .m{font-size:14.5px}
+  .cx-stats{font-size:15px} .cx-say{font-size:17px}
+  .cx-news h4{font-size:14px}
+}
 /* EPF 分頁 */
 .ep-bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:0 2px 12px;font-size:12.5px;color:var(--read)}
 .ep-sw{display:inline-flex;background:#e5eaf1;border-radius:10px;padding:3px;gap:2px}
@@ -1319,6 +1339,7 @@ tr.row .star.on svg{stroke:#a87400;stroke-width:1.3px}
   /* 「速覽」排第一個。沒有「最愛」時共 7 個分頁，速覽佔兩格，剛好排成 4＋4；有最愛時 8 個，不用補 */
   /* 加了「EPF」之後沒有最愛時是 8 個（4＋4）；有最愛時 9 個，速覽獨佔第一列 */
   .tab[data-t="分析"]:first-child:nth-last-child(9){grid-column:span 4}
+  .tab[data-t="分析"]:first-child:nth-last-child(10){grid-column:span 3}
   /* 英文分頁也維持等寬四欄（375 寬每格 80px）。以前讓欄寬跟著最長的名字走，四欄寬窄不一，
      選中的白色膠囊左右只剩 1px，檔數還縮到 12.5px。改成讓名字放得進格子：
      「最愛」英文用 Starred（Favourites 太長，見 JS 的 tabName），字 15px、左右各留 3px；
@@ -1444,6 +1465,8 @@ tr.row .star.on svg{stroke:#a87400;stroke-width:1.3px}
   </div>
   <!-- 「EPF」分頁：EPF 每天在 Bursa 公告的買賣（epf.py 整理） -->
   <div id="epf" hidden></div>
+  <!-- 「加密」分頁：BTC、USDT 的價格、走勢、新聞 -->
+  <div id="crypto" hidden></div>
 
 
 </div>
@@ -1694,6 +1717,8 @@ const TABS = [
   {t:'分析', secs:[], view:'analysis'},
   // EPF 動向：不是股票清單，是 EPF 公告的買賣排行（renderEPF）
   {t:'EPF', secs:[], view:'epf'},
+  // 加密貨幣：BTC、USDT 攤開成一頁（價格＋新聞），不是清單
+  {t:'加密', secs:[], view:'crypto'},
   {t:'最愛', secs:null},                      // 特例：看的是最愛清單不是分類
   // 指數這頁其實是「非個股的市場指標」——匯率、公債殖利率本來就不是指數，
   // 加密同理，放一起比單開一個兩檔的分頁合理
@@ -1709,7 +1734,7 @@ const TABS = [
 // 分頁、分類標題上顯示的名字。英文的「最愛」直接寫 Starred，不經字典的 Favourites：
 // 手機上分頁是等寬四欄（375 寬每格 80px），「Favourites 1」要 88px 放不下；加最愛本來就是按星號，Starred 一看就懂。
 // 分類標題（最愛分頁、全部分頁最上面那組）跟著寫一樣的字，分頁和清單才對得起來
-const tabName = t => t === '分析' ? (isEn() ? 'Overview' : '速覽') : isEn() && t === '最愛' ? 'Starred' : t;
+const tabName = t => t === '分析' ? (isEn() ? 'Overview' : '速覽') : t === '加密' && isEn() ? 'Crypto' : isEn() && t === '最愛' ? 'Starred' : t;
 const TAB_KEY = 'tab';
 let activeTab = (() => {
   try { return localStorage.getItem(TAB_KEY) || ''; } catch(e) { return ''; }
@@ -2831,6 +2856,78 @@ function epfOf(s){
              (r.pctNow != null && r.pctPrev != null ? `; stake ${r.pctPrev.toFixed(2)}% → ${r.pctNow.toFixed(2)}%.` : '.'));
 }
 
+/* ---------- 加密貨幣（BTC、USDT）----------
+   價格與新聞本來就有（watchlist 的「加密」類，fetch.py 每 3 小時抓），只是藏在「指數」分頁的清單裡，
+   要點開才看得到新聞。這一頁把兩檔攤開：價格（美元＋馬幣）、漲跌、走勢圖、一句白話、新聞 */
+const CRYPTO_RANGES = [{t: '1個月', en: '1M', d: 21}, {t: '3個月', en: '3M', d: 63}, {t: '1年', en: '1Y', d: 0}];
+let cryptoRange = '3個月';
+
+function cryptoSay(s){
+  if(/^USDT/.test(s.symbol)){
+    const gap = (s.price - 1) * 100;
+    return Math.abs(gap) < 0.5
+      ? L(`貼著 1 美元（偏離 ${gap >= 0 ? '+' : ''}${gap.toFixed(2)}%），正常。穩定幣看的是有沒有脫鉤，偏離超過 0.5% 才需要注意。`,
+          `Holding its US$1 peg (${gap >= 0 ? '+' : ''}${gap.toFixed(2)}%), which is normal. For a stablecoin what matters is the peg; only a gap above 0.5% is a warning.`)
+      : L(`偏離 1 美元 ${gap >= 0 ? '+' : ''}${gap.toFixed(2)}%：已經脫鉤，代表市場擔心它的兌付能力，要小心。`,
+          `Off its US$1 peg by ${gap >= 0 ? '+' : ''}${gap.toFixed(2)}%: the market doubts it can be redeemed at par. Be careful.`);
+  }
+  const off = s.off_52w_high, m1 = s.change_pct_1m;
+  return L(`比過去一年最高點低 ${off != null ? Math.abs(off).toFixed(1) : '—'}%，近一個月 ${pc1(m1)}。24 小時交易、週末也開盤，單日漲跌 3% 以上很常見。`,
+           `${off != null ? Math.abs(off).toFixed(1) : '—'}% below its 1-year high; ${pc1(m1)} over the last month. Trades 24/7 including weekends; daily moves above 3% are common.`);
+}
+
+function cryptoCard(s){
+  const usdt = /^USDT/.test(s.symbol);
+  const P = v => px(v, false, s.dp);
+  const stats = [
+    [L('今日', '1D'), s.change_pct_1d], [L('5 日', '5D'), s.change_pct_5d],
+    [L('1 個月', '1M'), s.change_pct_1m], [L('1 年', '1Y'), s.change_pct_1y],
+  ].concat(usdt ? [] : [[L('距一年高點', 'Off 1Y high'), s.off_52w_high]]);
+  const peg = usdt ? (Math.abs((s.price - 1) * 100) < 0.5 ? ['good', L('沒有脫鉤', 'On peg')] : ['bad', L('脫鉤', 'Off peg')]) : null;
+  const rng = CRYPTO_RANGES.map(r => `<span class="rng ${r.t === cryptoRange ? 'on' : ''}" data-cr="${r.t}">${L(r.t, r.en)}</span>`).join('');
+  return `<div class="cx-card" data-sym="${esc(s.symbol)}">
+    <div class="cx-top">
+      <div><div class="cx-n">${esc(nameEn(s.name))}</div><div class="cx-sub">${s.market_time ? esc(s.market_time) : ''}</div></div>
+      <div class="cx-p"><div class="v">US$ ${P(s.price)}</div>
+        ${s.myr ? `<div class="m">≈ RM ${s.myr.toLocaleString('en-US', {maximumFractionDigits: usdt ? 2 : 0})}</div>` : ''}</div>
+    </div>
+    <div class="cx-stats">${peg ? `<span class="chip ${peg[0]}">${peg[1]}</span>` : ''}${stats.map(([k, v]) =>
+      `<span><i>${k}</i> <b class="${cls(v)}">${pc(v)}</b></span>`).join('')}</div>
+    <div class="cx-say">${cryptoSay(s)}</div>
+    <div class="ranges">${rng}</div>
+    <div class="chart cx-chart"></div>
+    <div class="cx-news"><h4>${L('新聞', 'News')}</h4><div data-cxfeed>${feed(stockArticles(s), L('最近沒有相關新聞。', 'No recent news.'))}</div></div>
+  </div>`;
+}
+
+function renderCrypto(){
+  const host = document.getElementById('crypto');
+  const list = D.stocks.filter(s => s.sector === '加密');
+  if(!list.length){ host.innerHTML = ''; return; }
+  host.innerHTML = `<div class="an-head"><div>${L('價格每 3 小時更新（美元，馬幣是用當時匯率換算）。新聞含英文媒體與大馬中文報。虛擬貨幣波動很大，僅供參考，不構成投資建議。',
+    'Prices update every 3 hours (USD; MYR at the current rate). News from English media and Malaysian Chinese press. Crypto is very volatile. For information only, not investment advice.')}</div></div>` +
+    list.map(cryptoCard).join('');
+  host.querySelectorAll('.cx-card').forEach(card => {
+    const s = list.find(x => x.symbol === card.dataset.sym);
+    const r = CRYPTO_RANGES.find(x => x.t === cryptoRange) || CRYPTO_RANGES[1];
+    const ser = (s.series || []).filter(p => p.close != null);
+    const seg = r.d ? ser.slice(-r.d) : ser;
+    if(seg.length > 1) priceChart(card.querySelector('.cx-chart'), seg, false);
+    fillZh(card);
+    // 大馬中文報的即時新聞：抓到就只換新聞那一塊
+    showStockLive(s).then(() => {
+      if(activeTab !== '加密') return;
+      const box = card.querySelector('[data-cxfeed]');
+      const html = feed(stockArticles(s), L('最近沒有相關新聞。', 'No recent news.'));
+      if(box && box._html !== html){ box._html = html; box.innerHTML = html; fillZh(box); }
+    });
+  });
+}
+document.getElementById('crypto').addEventListener('click', e => {
+  const r = e.target.closest('[data-cr]');
+  if(r){ cryptoRange = r.dataset.cr; renderCrypto(); }
+});
+
 function renderAnalysis(){
   if(!D) return;
   const en = isEn();
@@ -2868,8 +2965,13 @@ function renderAnalysis(){
     .sort((a, b) => bzStatus(b).gap - bzStatus(a).gap).slice(0, 3);
   if(near.length) now.push(['', L('接近參考買價', 'Near target buy'), ['info', L('可以留意', 'Worth a look')],
     near.map(s => { const g = bzStatus(s).gap;
-      return L(`${shortName(s)}（${g >= 0 ? '已低於' : '差 ' + Math.abs(g).toFixed(0) + '%'}）`,
-               `${nameEn(shortName(s))} (${g >= 0 ? 'below it' : Math.abs(g).toFixed(0) + '% away'})`); }).join(L('、', ', '))]);
+      // 差不到 0.5% 寫「已到」：以前四捨五入成「差 0%」
+      return L(`${shortName(s)}（${g >= 0 ? '已低於' : g > -0.5 ? '已到' : '差 ' + Math.abs(g).toFixed(0) + '%'}）`,
+               `${nameEn(shortName(s))} (${g >= 0 ? 'below it' : g > -0.5 ? 'at target' : Math.abs(g).toFixed(0) + '% away'})`); }).join(L('、', ', '))]);
+  const btc = D.stocks.find(s => s.symbol === 'BTC-USD'), usdt = D.stocks.find(s => /^USDT/.test(s.symbol));
+  if(btc && btc.price) now.push(['data-tab="加密"', L('加密', 'Crypto'), btc.change_pct_1m <= -10 ? ['bad', L('大跌中', 'Sliding')] : btc.change_pct_1m >= 10 ? ['good', L('大漲中', 'Rallying')] : ['', L('平穩', 'Steady')],
+    L(`BTC US$${anInt(btc.price)}，近一個月 ${pc1(btc.change_pct_1m)}` + (usdt ? `；USDT ${usdt.price.toFixed(4)}${Math.abs(usdt.price - 1) < 0.005 ? '，沒有脫鉤' : '，已脫鉤'}` : ''),
+      `BTC US$${anInt(btc.price)}, ${pc1(btc.change_pct_1m)} in a month` + (usdt ? `; USDT ${usdt.price.toFixed(4)}${Math.abs(usdt.price - 1) < 0.005 ? ', on peg' : ', off peg'}` : ''))]);
   const el = epfLine(5);
   if(el) now.push(['data-tab="EPF"', 'EPF', ['info', L('近 5 日', '5 days')], el]);
   mcard('an-now', '今天 30 秒', '大盤、銀行股、REIT', now.map(([attr, label, m, text]) =>
@@ -2979,14 +3081,16 @@ function render(){
 
   const tab = tabs.find(t => t.t === activeTab);
   // 分析分頁：藏起表格、畫分析。表格內容上面已經清空，不必再排一次
-  const an = tab.view === 'analysis', ep = tab.view === 'epf';
-  $('#tablewrap').hidden = an || ep;
+  const an = tab.view === 'analysis', ep = tab.view === 'epf', cx = tab.view === 'crypto';
+  $('#tablewrap').hidden = !!tab.view;
+  $('#crypto').hidden = !cx;
   $('#analysis').hidden = !an;
   $('#epf').hidden = !ep;
   // 速覽只講銀行股與 REIT：市場快訊、重點、漲跌排行、新股這些長區塊先藏起來，其他分頁照常顯示
-  ['#headlines', '#brief', '#watchnews', '#movers', '#ipo'].forEach(id => { const el = $(id); if(el) el.style.display = an || ep ? 'none' : ''; });
+  ['#headlines', '#brief', '#watchnews', '#movers', '#ipo'].forEach(id => { const el = $(id); if(el) el.style.display = tab.view ? 'none' : ''; });
   if(an){ renderAnalysis(); return; }
   if(ep){ renderEPF(); return; }
+  if(cx){ renderCrypto(); return; }
   const groups = [];
   if(tab.secs === null){
     groups.push(['最愛', pinned]);
