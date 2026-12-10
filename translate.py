@@ -178,6 +178,9 @@ def _org(name):
 
 # ---------------------------------------------------------------- 快取
 _cache = None
+_used = set()
+_JUNK = ("{", "}", "var(", "function(", "--color-", "--atlas-", "background-color:",
+         "font-size:", "padding:", "margin:", "display:", "mainMenuCategories")
 _calls = 0                 # 這一輪已經打了幾次 API
 MAX_CALLS = 450            # 上限：翻譯服務掛掉時不要把整個更新拖死。
                            # 第一次跑要翻上百篇內文會超過這個數，翻不完的部分
@@ -187,23 +190,57 @@ BODY_BUDGET = 300          # 內文最多用到這裡，剩下的留給標題。
                            # 公告從 6 則加到 12 則那次，額度被內文用光，138 個標題留英文。
 
 
+class _Tracked(dict):
+    """記錄本輪查過或寫入的鍵，讓完整更新結束後能清掉沒再用到的舊長內文。"""
+    def __contains__(self, k):
+        ok = super().__contains__(k)
+        if ok:
+            _used.add(k)
+        return ok
+
+    def get(self, k, default=None):
+        if super().__contains__(k):
+            _used.add(k)
+            return super().__getitem__(k)
+        return default
+
+    def __getitem__(self, k):
+        v = super().__getitem__(k)
+        _used.add(k)
+        return v
+
+    def __setitem__(self, k, v):
+        _used.add(k)
+        super().__setitem__(k, v)
+
+
+def _is_junk(k):
+    return any(x in k for x in _JUNK)
+
+
 def _load_cache():
     global _cache
     if _cache is None:
         try:
             with open(CACHE_PATH, encoding="utf-8") as fh:
-                _cache = json.load(fh)
+                _cache = _Tracked(json.load(fh))
         except Exception:
-            _cache = {}
+            _cache = _Tracked()
     return _cache
 
 
-def save_cache():
+def save_cache(prune=False):
     if _cache is None:
         return
+    out = _cache
+    if prune:
+        # 清掉誤抓的 CSS/JS 樣板，以及本輪沒用到、長度超過 260 字元的舊文章內文
+        # （標題與短詞 <= 260 字元全部保留，避免重複打翻譯 API）
+        out = {k: v for k, v in _cache.items()
+               if not _is_junk(k) and (len(k) <= 260 or k in _used)}
     os.makedirs(os.path.dirname(CACHE_PATH), exist_ok=True)
     with open(CACHE_PATH, "w", encoding="utf-8") as fh:
-        json.dump(_cache, fh, ensure_ascii=False, indent=0, sort_keys=True)
+        json.dump(out, fh, ensure_ascii=False, indent=0, sort_keys=True)
 
 
 # ---------------------------------------------------------------- 機器翻譯

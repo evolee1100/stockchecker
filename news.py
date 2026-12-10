@@ -738,12 +738,17 @@ def article_body(url, limit=900):
             if len(t) > 150:
                 return _trim(_strip_chrome(t), limit)
 
-    # 否則退回抓段落。注意順序：先合併再切樣板，不能逐段丟。
+    # 否則退回抓段落。先移除 script/style/noscript，避免把網頁 CSS/JS 抓成新聞內文並灌爆翻譯快取。
+    # 注意順序：先合併再切樣板，不能逐段丟。
     # 有些網站會把樣板和導言塞在同一個 <p>，整段丟掉會連第一句正文一起丟。
+    clean = re.sub(r"<(script|style|noscript)[^>]*>.*?</\1>", " ", page, flags=re.S | re.I)
     paras = []
-    for raw in re.findall(r"<p[^>]*>(.*?)</p>", page, re.S):
+    for raw in re.findall(r"<p[^>]*>(.*?)</p>", clean, re.S | re.I):
         t = re.sub(r"\s+", " ", htmlmod.unescape(re.sub(r"<[^>]+>", " ", raw))).strip()
         if len(t) < 40:
+            continue
+        # 過濾像 CSS／JS 程式碼的段落
+        if any(k in t for k in ("{", "}", "var(", "function(", "--color-", "background-color:")):
             continue
         # 只丟「整段都是樣板」的短段落
         if len(t) < 160 and any(k in t.lower() for k in CHROME):

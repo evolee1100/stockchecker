@@ -452,6 +452,8 @@ window.UI_EN = {
     "以股息看偏貴": "Pricey by yield",
     "價格普通": "Fairly priced",
     "普通": "Average",
+    "正常價位": "Fair value",
+    "正常價位：ROE 8–11%，股價接近帳面。": "Fair value: ROE of 8–11%, priced near book value.",
     "歷年低點已跌破，先觀望": "Broke its yearly lows — wait",
     "參考買價": "Target buy",
     "股息率 5% ＝ 投入 RM10,000，一年約領 RM500。點一檔看每年派息和三批買價。": "A 5% yield means about RM500 a year on RM10,000. Tap a name for its dividend history and 3 buy prices.",

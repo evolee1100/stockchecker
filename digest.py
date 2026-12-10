@@ -216,7 +216,10 @@ def build(stock):
     # ---------- 留意 ----------
     watch = []
     if s.get("at_52w_low"):
-        watch.append("創 52 週新低，且伴隨爆量")
+        if (s.get("volume_ratio") or 0) >= 2:
+            watch.append("創 52 週新低，且伴隨爆量")
+        else:
+            watch.append("創 52 週新低")
     def num(v):
         try: return float(str(v).replace("%", "").replace(",", ""))
         except Exception: return None

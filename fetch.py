@@ -232,7 +232,8 @@ def fetch_one(stock):
         "high_52w": hi52,
         "low_52w": lo52,
         "off_52w_high": pct(last, hi52),
-        "at_52w_low": bool(lo52 and last and abs(last - lo52) < 1e-9),
+        # 用收盤序列比對，不用盤中 fiftyTwoWeekLow（收盤價幾乎不可能剛好等於盤中最低）
+        "at_52w_low": bool(len(closes) > 5 and closes[-1] <= min(closes[:-1])),
         "ttm_dividend": ttm_div,
         "yield_pct": round(ttm_div / last * 100, 2) if ttm_div and last else None,
         "dividends": divs[-6:],
@@ -562,7 +563,7 @@ def main():
     }
 
     news.save_url_cache()           # 解析過的網址存起來，隔天不用重算
-    translate.save_cache()          # 把這輪新翻的句子寫回快取，明天就不用再翻
+    translate.save_cache(prune=len(errors) < 5)  # 寫回快取並清掉沒再用到且過長的舊內文與樣板垃圾
     print("翻譯引擎：{}".format(translate.STATS or "全部命中快取"), flush=True)
 
     os.makedirs(DATA_DIR, exist_ok=True)

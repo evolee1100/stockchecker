@@ -1484,6 +1484,63 @@ tr.row .star.on svg{stroke:#a87400;stroke-width:1.3px}
   .hero .pu .c{font-size:11.5px;padding:1px 6px;margin-top:4px}
   html[lang="en"] .hero h1{font-size:19px}
 }
+
+/* ---------- 2026-12 速覽優化：3 欄快掃、可點選股膠囊、每萬年領、大環境自動更新 ---------- */
+.an-disc{margin:0 2px 10px;font-size:11.5px;color:var(--ink-3);line-height:1.5}
+.an-disc:empty{display:none}
+.q-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--hair)}
+.q-cell{font:inherit;background:none;border:none;border-left:1px solid var(--hair);padding:11px 10px 10px;
+        text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.q-cell:first-child{border-left:none}
+.q-cell:hover{background:var(--tint)}
+.q-cell:active{opacity:.6}
+.q-cell .k{font-size:11.5px;font-weight:650;color:var(--ink-2)}
+.q-cell .v{font-size:19px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1.2}
+.q-cell .s{font-size:10.5px;color:var(--read);font-variant-numeric:tabular-nums;line-height:1.3}
+.q-pick-row{padding:10px 14px 11px}
+.q-plab{display:flex;align-items:center;gap:7px;margin-bottom:7px;font-size:13px}
+.q-plab b{margin-right:0}
+.q-plab .chip{border-radius:6px;font-weight:600}
+.q-picks{display:flex;flex-wrap:wrap;gap:6px}
+.q-pill{font:inherit;display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:9px;
+        background:var(--tint);border:1px solid var(--line);color:var(--ink);font-size:12.5px;cursor:pointer;line-height:1.25}
+.q-pill b{font-weight:650;margin:0}
+.q-pill span{color:var(--read);font-variant-numeric:tabular-nums}
+.q-pill.hot{background:#eef5ff;border-color:#c6dbfa}
+.q-pill.hot span{color:#1d5bbf;font-weight:650}
+.q-pill.ex{background:#fff7e6;border-color:#f0d8a3}
+.q-pill.ex span{color:#8a5300;font-weight:650}
+.q-pill:hover{filter:brightness(.97)}
+.q-pill:active{opacity:.65}
+.q-yi{font-size:10.5px;font-weight:500;color:var(--read);margin-top:2px;line-height:1.2}
+.q-y.weak .q-yi{color:var(--ink-3)}
+.q-buy.near{color:#1d5bbf;font-weight:600}
+.q-buy.near b{color:#1d5bbf}
+.chip.ex{color:#8a5300;background:#fff7e6;border-color:#f0d8a3}
+.q-mac > div:first-child{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px}
+.q-mv{font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums}
+.q-md{font-size:12px;color:var(--read);margin-top:2px}
+.an-foot-wrap{margin:4px 0 6px}
+.an-cta{width:100%;font:inherit;display:flex;align-items:center;justify-content:space-between;gap:10px;
+        padding:12px 14px;border-radius:14px;background:#fff;border:1px solid var(--line);color:var(--read);
+        font-size:12.5px;text-align:left;cursor:pointer}
+.an-cta b{color:var(--brand);font-weight:700;white-space:nowrap}
+.an-cta:hover{background:var(--tint)}
+.an-cta:active{opacity:.65}
+@media(max-width:700px){
+  .an-disc{font-size:12.5px;margin:0 2px 8px}
+  .q-cell{padding:11px 6px 10px}
+  .q-cell .k{font-size:13px}
+  .q-cell .v{font-size:21px}
+  .q-cell .s{font-size:11.5px}
+  .q-plab{font-size:14px}
+  .q-pill{font-size:13px;padding:5px 9px}
+  .q-yi{font-size:12px}
+  .q-md{font-size:14px}
+  .an-cta{font-size:14px;padding:13px 14px}
+  /* 最愛星星按鈕加大點擊寬度，不容易誤點開面板 */
+  .star{min-width:38px;min-height:42px;justify-content:center;padding:10px 6px;margin:-10px -4px -10px -8px}
+}
 </style>
 </head>
 <body>
@@ -1513,8 +1570,8 @@ tr.row .star.on svg{stroke:#a87400;stroke-width:1.3px}
   <div class="scroll" id="tablewrap"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
   <!-- 「分析」分頁：選到它時取代上面的表格。每張卡片一個固定的容器，mcard 才比得出內容有沒有變、不必每次重畫 -->
   <div id="analysis" hidden>
-    <div id="an-top" class="an-head"></div><div id="an-now"></div><div id="an-reit"></div><div id="an-bank"></div>
-    <div id="an-howto"></div><div id="an-rules"></div><div id="an-view"></div><div id="an-foot" class="an-head"></div>
+    <div id="an-top" class="an-disc"></div><div id="an-now"></div><div id="an-reit"></div><div id="an-bank"></div>
+    <div id="an-howto"></div><div id="an-rules"></div><div id="an-view"></div><div id="an-foot" class="an-foot-wrap"></div>
   </div>
   <!-- 「EPF」分頁：EPF 每天在 Bursa 公告的買賣（epf.py 整理） -->
   <div id="epf" hidden></div>
@@ -1654,10 +1711,11 @@ function wireCalculator(root){
    所以這裡畫格線 + 右側價格刻度 + 最新價標記，滑過去還能看單日價格。 */
 function priceChart(host, series, isIdx, marks = []){
   const W = Math.max(280, host.clientWidth || 640), H = 168;
-  const P = {t:10, r:54, b:18, l:2};
-  const pw = W - P.l - P.r, ph = H - P.t - P.b;
   const pts = series.map(d=>d.close);
   let lo = Math.min(...pts), hi = Math.max(...pts);
+  // 手機字大（14.4/15px），像 BTC 47,821 這種 6 位數字需要較寬的右留白才不會被切掉
+  const P = {t:10, r:(isMobile() && hi >= 1000) ? 66 : 54, b:18, l:2};
+  const pw = W - P.l - P.r, ph = H - P.t - P.b;
   if(hi === lo){ hi += hi*0.01 || 1; lo -= lo*0.01 || 1; }
   const pad = (hi-lo)*0.08; lo -= pad; hi += pad;
 
@@ -1744,14 +1802,16 @@ const COLS = [
   {k:'m1',   t:'1個月',  cell:s=>`<span class="${cls(s.change_pct_1m)}">${pc(s.change_pct_1m)}</span>`, sort:s=>s.change_pct_1m},
   {k:'pb',   t:'P/B',    cell:s=>s.fundamentals.pb_ratio || '—',  sort:s=>num(s.fundamentals.pb_ratio), dir:1},
   {k:'roe',  t:'ROE',    cell:s=>s.fundamentals.roe || '—',       sort:s=>num(s.fundamentals.roe)},
-  {k:'yld',  t:'殖利率', cell:s=>s.fundamentals.div_yield || '—', sort:s=>num(s.fundamentals.div_yield)},
+  {k:'yld',  t:'殖利率', cell:s=>s.fundamentals.div_yield || (s.yield_pct != null ? s.yield_pct.toFixed(2)+'%' : '—'),
+   sort:s=>num(s.fundamentals.div_yield) ?? s.yield_pct},
   // 只在手機版顯示：把 P/B、ROE、殖利率併成一行，省掉橫向捲動
   {k:'meta', t:'', nosort:true, cell:s=>{
       const f = s.fundamentals || {};
+      const dy = f.div_yield || (s.yield_pct != null ? s.yield_pct.toFixed(2)+'%' : '');
       const bits = [];
       if(f.pb_ratio)  bits.push(['P/B', f.pb_ratio]);
       if(f.roe)       bits.push(['ROE', f.roe]);
-      if(f.div_yield) bits.push([isEn() ? 'DY' : '息', f.div_yield]);   // 英文模式直接寫短的，不經字典
+      if(dy)          bits.push([isEn() ? 'DY' : '息', dy]);   // 英文模式直接寫短的，不經字典
       if(!bits.length) bits.push(['1個月', pc(s.change_pct_1m)]);
       // 每一項包成一塊（標籤淡、數字深）：放不下時整塊換到下一行，不會折成「息／6.41%」
       return bits.map(([k, v]) => `<span class="mb"><i>${k}</i> ${v}</span>`).join(' '); }},
@@ -1953,19 +2013,33 @@ function qSignal(s){
 const qWeak = s => { const c = qSignal(s)[0]; return c === 'bad' || (!isReit(s) && c === 'warn'); };
 function qBuy(s){
   const b = bzStatus(s), z = s.buy_zone;
-  if(!b) return '';
   const P = v => px(v, false, s.dp);
-  if(!b.ok) return '<span class="q-buy bad">歷年低點已跌破，先觀望</span>';
-  if(b.kind === 'below') return `<span class="q-buy${qWeak(s) ? '' : ' good'}">已低於參考買價 ${P(z.ref)}</span>`;
-  return `<span class="q-buy">參考買價 <b>${P(z.ref)}</b>，再跌 ${Math.abs(b.gap).toFixed(0)}%</span>`;
+  const now = s.price != null ? P(s.price) : '';
+  if(!b) return now ? `<span class="q-buy">${L('現價', 'Now')} <b>${now}</b></span>` : '';
+  if(!b.ok) return `<span class="q-buy bad">${now ? L(`現價 ${now} · `, `Now ${now} · `) : ''}${L('歷年低點已跌破，先觀望', 'Broke yearly lows — wait')}</span>`;
+  const weak = qWeak(s);
+  if(b.kind === 'below')
+    return `<span class="q-buy${weak ? '' : ' good'}">${L(`現價 ${now}（已低於參考 ${P(z.ref)}）`, `Now ${now} (below target ${P(z.ref)})`)}</span>`;
+  const near = !weak && b.gap >= -5.5;
+  const pct = b.gap > -0.5 ? L('已到', 'at target') : L(`−${Math.abs(b.gap).toFixed(0)}%`, `−${Math.abs(b.gap).toFixed(0)}%`);
+  return `<span class="q-buy${near ? ' near' : ''}">${now} → ${L('參考', 'Target')} <b>${P(z.ref)}</b> (${pct})</span>`;
+}
+function qExBadge(s){
+  const d = (s.fundamentals || {}).ex_div_date;
+  if(!d) return '';
+  const n = Math.round((Date.parse(d) - Date.parse(mytToday())) / 864e5);
+  if(n < 0 || n > 7) return '';
+  const when = n === 0 ? L('今天除息', 'Ex-div today') : n === 1 ? L('明天除息', 'Ex-div tmr') : L(`${+d.slice(5,7)}/${+d.slice(8,10)} 除息`, `Ex-div ${+d.slice(5,7)}/${+d.slice(8,10)}`);
+  return `<span class="chip ex">${when}</span>`;
 }
 const Q_HEAD = '<div class="q-head"><span>名稱・參考買價</span><span>股息率</span></div>';
 function quickRow(s, chip){
-  const y = qYield(s);
+  const y = qYield(s), weak = qWeak(s);
+  const inc = y != null ? L(`年領 RM${anInt(y * 100)}`, `RM${anInt(y * 100)}/yr`) : '';
   return `<div class="q-row" data-go="${esc(s.symbol)}">
     <div class="q-n">${esc(nameEn(s.name))}</div>
-    <div class="q-y${qWeak(s) ? ' weak' : ''}">${y == null ? '—' : y.toFixed(1) + '<small>%</small>'}</div>
-    <div class="q-m">${s.stale_since ? `<span class="chip warn">${L('資料未更新', 'Not updated')}</span>` : ''}${chip ? `<span class="chip ${chip[0]}">${chip[1]}</span>` : ''}${qBuy(s)}</div></div>`;
+    <div class="q-y${weak ? ' weak' : ''}">${y == null ? '—' : y.toFixed(1) + '<small>%</small>'}${inc ? `<div class="q-yi">${inc}</div>` : ''}</div>
+    <div class="q-m">${s.stale_since ? `<span class="chip warn">${L('資料未更新', 'Not updated')}</span>` : ''}${chip ? `<span class="chip ${chip[0]}">${chip[1]}</span>` : ''}${qExBadge(s)}${qBuy(s)}</div></div>`;
 }
 
 // 個股面板最上面：四格大字＋一句話＋每年派息小圖；長的說明收進「詳細說明」
@@ -2739,12 +2813,14 @@ function bankTier(s){
   if(roe != null && roe < 8) return pb != null && pb < 1 ? ['warn', '便宜有原因'] : ['', 'ROE 偏低'];
   if(roe != null && roe >= 11) return ['good', '穩健'];
   if(roe != null && pb != null && pb < 1) return ['info', '低於帳面'];   // 走到這裡 ROE 一定 ≥ 8%
+  if(roe != null) return ['', '正常價位'];                               // ROE 8–11% 且 P/B ≥ 1（例如 CIMB、AMMB）
   return null;
 }
 // 圖例：標籤、說明。只列今天真的有出現的標籤
 const TIER_LEGEND = [
   ['good', '穩健', 'ROE 11% 以上'],
   ['info', '低於帳面', 'P/B 低於 1，ROE 也有 8% 以上'],
+  ['', '正常價位', 'ROE 8–11%，股價接近帳面'],
   ['warn', '便宜有原因', 'ROE 低於 8%，P/B 也低於 1：便宜是因為賺得少'],
   ['', 'ROE 偏低', 'ROE 低於 8%'],
   ['bad', '股息撐不住', '派息率超過 90%，或每股股息比每股盈利多'],
@@ -2783,6 +2859,16 @@ function anRow(s, chip, withRoe){
 // 現在的分頁就看得到這一檔（從「重點」點進來常是這樣）就留在原分頁只展開，看不到才切到它所在的分頁，再捲過去。
 // 切過去不記成使用者選的分頁，重新整理還是回到原本那頁，跟點市場脈搏一樣
 function openStock(sym, block = 'start'){
+  // 市場 → 重點的「類股」條目（SECTOR:銀行、SECTOR:REIT、SECTOR:AI 馬股…）：切到對應的股票類別
+  if(sym && sym.startsWith('SECTOR:')){
+    const sec = sym.slice(7);
+    const t = TABS.find(x => x.secs && x.secs !== ORDER && !x.view && x.secs.includes(sec));
+    activeTab = t ? t.t : '全部';
+    openSym = null;
+    render();
+    window.scrollTo({top: 0, behavior: 'smooth'});
+    return;
+  }
   const s = D && D.stocks.find(x => x.symbol === sym);
   if(!s) return;
   if(isMobile()){ openSheet(s); return; }
@@ -3008,72 +3094,112 @@ document.getElementById('crypto').addEventListener('click', e => {
 
 function renderAnalysis(){
   if(!D) return;
-  const en = isEn();
   const of = sec => D.stocks.filter(s => s.sector === sec);
   const bySym = sym => D.stocks.find(s => s.symbol === sym);
-  const nb = t => en ? t.replace(/-/g, '‑') : t;
+  const todayIso = mytToday();
+  const daysTo = iso => iso ? Math.round((Date.parse(iso) - Date.parse(todayIso)) / 864e5) : null;
+  const md = iso => isEn() ? (+iso.slice(5, 7) + '/' + +iso.slice(8, 10)) : (+iso.slice(5, 7) + '/' + +iso.slice(8, 10));
 
-  // ---- 0. 一行：資料時間＋免責（不能收起，見 CSS .an-head）
-  // 資料超過 6 小時沒更新要講出來（自動更新偶爾會延遲好幾個小時），不然看不出數字是舊的
+  // ---- 0. 精簡免責（報頭已經有資料時間，不再用大塊藍底重複印一次）；資料超過 6 小時才跳黃色提醒
   const ageH = (Date.now() - Date.parse((D.updated_at || '').replace(' (MYT)', '').replace(' ', 'T') + '+08:00')) / 3600e3;
-  const head = `<div>資料 ${esc(nb((D.updated_at || '').replace(/:\d\d \(MYT\)$/, '')))} · 僅供參考，不構成投資建議</div>` +
+  const head = `<div class="an-disc-t">${L('僅供資訊整理，不構成投資建議', 'For information only · not investment advice')}</div>` +
     (ageH >= 6 ? `<div class="an-old">${L(`資料已 ${Math.floor(ageH)} 小時沒更新，數字可能不是最新的`,
                                           `Data is ${Math.floor(ageH)} hours old and may not be current`)}</div>` : '');
   const top = document.getElementById('an-top');
   if(top._html !== head){ top._html = head; top.innerHTML = head; }
 
-  // ---- 1. 今天 30 秒：大盤、銀行股、REIT 各一句。點銀行股／REIT 捲到下面那張卡
-  // 類股一句話自己算（每檔截在 ±15% 再平均，跟 analyze.py 同一套），不搬「重點」那句長的
-  const mood = avg => avg <= -3 ? ['bad', '跌勢中'] : avg >= 3 ? ['good', '漲勢中'] : ['', '平穩'];
-  const now = [];
+  // ---- 1. 今天 30 秒：頂端 3 欄快掃（大盤／銀行／REIT）＋ 可點擊的「接近參考買價」「近期除息／財報」＋ EPF ／ 加密
+  const banks = of('銀行'), reitsAll = of('REIT');
   const k = bySym('^KLSE'), ky = k && ytdOf(k);
-  // 標籤看的是近一個月，文字也寫一個月：以前只寫「今年 -7.4%」，旁邊卻標「平穩」，看起來自相矛盾
-  if(ky) now.push([`data-go="${esc(k.symbol)}"`, '大盤', mood(k.change_pct_1m || 0),
-    L(`${anInt(ky.now)} 點，近一個月 ${pc1(k.change_pct_1m || 0)}，今年 ${pc1(ky.ytd)}`,
-      `${anInt(ky.now)} pts · 1 month ${pc1(k.change_pct_1m || 0)} · this year ${pc1(ky.ytd)}`)]);
-  [['銀行', '銀行股', 'an-bank'], ['REIT', 'REIT', 'an-reit']].forEach(([sec, label, card]) => {
-    const list = of(sec).filter(s => s.change_pct_1m != null);
-    if(list.length < 2) return;
-    const avg = list.reduce((a, s) => a + Math.max(-15, Math.min(15, s.change_pct_1m)), 0) / list.length;
-    const down = list.filter(s => s.change_pct_1m < 0).length;
-    now.push([`data-to="${card}"`, label, mood(avg), `近一個月平均 ${pc1(avg)}，${list.length} 檔中 ${down} 檔跌`]);
-  });
-  // 現在哪幾檔值得看：體質沒問題（不是紅、黃標籤）、有參考買價的，離參考買價最近的 3 檔（已經低於的排最前）
-  const near = [...of('銀行'), ...of('REIT')].filter(s => { const b = bzStatus(s); return b && b.ok && !qWeak(s) && qSignal(s)[0] !== 'warn'; })
-    .sort((a, b) => bzStatus(b).gap - bzStatus(a).gap).slice(0, 3);
-  if(near.length) now.push(['', L('接近參考買價', 'Near target buy'), ['info', L('可以留意', 'Worth a look')],
-    near.map(s => { const g = bzStatus(s).gap;
-      // 差不到 0.5% 寫「已到」：以前四捨五入成「差 0%」
-      return L(`${shortName(s)}（${g >= 0 ? '已低於' : g > -0.5 ? '已到' : '差 ' + Math.abs(g).toFixed(0) + '%'}）`,
-               `${nameEn(shortName(s))} (${g >= 0 ? 'below it' : g > -0.5 ? 'at target' : Math.abs(g).toFixed(0) + '% away'})`); }).join(L('、', ', '))]);
-  const btc = D.stocks.find(s => s.symbol === 'BTC-USD'), usdt = D.stocks.find(s => /^USDT/.test(s.symbol));
-  if(btc && btc.price) now.push(['data-tab="加密"', L('加密', 'Crypto'), btc.change_pct_1m <= -10 ? ['bad', L('大跌中', 'Sliding')] : btc.change_pct_1m >= 10 ? ['good', L('大漲中', 'Rallying')] : ['', L('平穩', 'Steady')],
-    L(`BTC US$${anInt(btc.price)}，近一個月 ${pc1(btc.change_pct_1m)}` + (usdt ? `；USDT ${usdt.price.toFixed(4)}${Math.abs(usdt.price - 1) < 0.005 ? '，沒有脫鉤' : '，已脫鉤'}` : ''),
-      `BTC US$${anInt(btc.price)}, ${pc1(btc.change_pct_1m)} in a month` + (usdt ? `; USDT ${usdt.price.toFixed(4)}${Math.abs(usdt.price - 1) < 0.005 ? ', on peg' : ', off peg'}` : ''))]);
-  const el = epfLine(5);
-  if(el) now.push(['data-tab="EPF"', 'EPF', ['info', L('近 5 日', '5 days')], el]);
-  mcard('an-now', '今天 30 秒', '大盤、銀行股、REIT', now.map(([attr, label, m, text]) =>
-    `<div class="anb q-now" ${attr}><b>${label}</b><span class="chip ${m[0]}">${m[1]}</span><span>${esc(text)}</span></div>`).join(''));
+  const secStat = list => {
+    const ok = list.filter(s => s.change_pct_1m != null);
+    if(!ok.length) return null;
+    const avg = ok.reduce((a, s) => a + Math.max(-15, Math.min(15, s.change_pct_1m)), 0) / ok.length;
+    const down = ok.filter(s => s.change_pct_1m < 0).length;
+    return {avg, down, n: ok.length};
+  };
+  const bs = secStat(banks), rs = secStat(reitsAll);
+  const strip = [];
+  if(ky) strip.push(`<button type="button" class="q-cell" data-go="${esc(k.symbol)}">
+    <div class="k">${L('大盤', 'Market')}</div>
+    <div class="v ${cls(k.change_pct_1m)}">${pc1(k.change_pct_1m)}</div>
+    <div class="s">${anInt(ky.now)} · ${L('今年', 'YTD')} ${pc1(ky.ytd)}</div></button>`);
+  if(bs) strip.push(`<button type="button" class="q-cell" data-to="an-bank">
+    <div class="k">${L('銀行股', 'Banks')}</div>
+    <div class="v ${cls(bs.avg)}">${pc1(bs.avg)}</div>
+    <div class="s">${L(`1月 · ${bs.down}/${bs.n} 跌`, `1M · ${bs.down}/${bs.n} down`)}</div></button>`);
+  if(rs) strip.push(`<button type="button" class="q-cell" data-to="an-reit">
+    <div class="k">REIT</div>
+    <div class="v ${cls(rs.avg)}">${pc1(rs.avg)}</div>
+    <div class="s">${L(`1月 · ${rs.down}/${rs.n} 跌`, `1M · ${rs.down}/${rs.n} down`)}</div></button>`);
 
-  // ---- 2. REIT：股息率高的在前。一列只放三樣東西：股息率（右邊大字）、一個判斷、參考買價
-  // 有問題的（紅色：股息在減少、跌破歷年低點）排最後：以前純依股息率排，高息陷阱永遠排第一個
-  const reits = of('REIT').sort((a, b) => (qSignal(a)[0] === 'bad') - (qSignal(b)[0] === 'bad') || nv(qYield(b), -1) - nv(qYield(a), -1));
-  if(reits.length) mcard('an-reit', 'REIT', `${reits.length} 檔 · 收租、領股息`,
-    Q_HEAD + reits.map(s => quickRow(s, qSignal(s))).join('') +
-    '<div class="an-note">股息率 5% ＝ 投入 RM10,000，一年約領 RM500。點一檔看每年派息和三批買價。</div>');
+  const nowRows = [];
+  // 接近參考買價（可點擊的個股膠囊）：只列體質健康、離參考買價最近的 3 檔
+  const near = [...banks, ...reitsAll]
+    .filter(s => { const b = bzStatus(s); return b && b.ok && !qWeak(s) && qSignal(s)[0] !== 'warn'; })
+    .sort((a, b) => bzStatus(b).gap - bzStatus(a).gap).slice(0, 3);
+  if(near.length){
+    const pills = near.map(s => {
+      const g = bzStatus(s).gap;
+      const dist = g >= 0 ? L('已低於', 'below') : g > -0.5 ? L('已到', 'at target') : L(`差 ${Math.abs(g).toFixed(0)}%`, `${Math.abs(g).toFixed(0)}%`);
+      const hot = g >= -5.5;
+      return `<button type="button" class="q-pill${hot ? ' hot' : ''}" data-go="${esc(s.symbol)}"><b>${esc(nameEn(shortName(s)))}</b><span>${dist}</span></button>`;
+    }).join('');
+    nowRows.push(`<div class="anb q-pick-row"><div class="q-plab"><b>${L('接近參考買價', 'Near target buy')}</b><span class="chip info">${L('點一下看詳情', 'Tap to open')}</span></div><div class="q-picks">${pills}</div></div>`);
+  }
+
+  // 近期除息／財報（未來 14 天內，銀行與 REIT）：買收息股前最常忘記查的兩個日期
+  const events = [];
+  [...banks, ...reitsAll].forEach(s => {
+    const f = s.fundamentals || {};
+    [['ex_div_date', L('除息', 'Ex-div'), 'ex'], ['earnings_date', L('財報', 'Earnings'), '']].forEach(([key, tag, cl]) => {
+      const n = daysTo(f[key]);
+      if(n != null && n >= 0 && n <= 14) events.push({n, s, tag, cl, d: f[key]});
+    });
+  });
+  events.sort((a, b) => a.n - b.n);
+  if(events.length){
+    const epills = events.slice(0, 5).map(e => {
+      const when = e.n === 0 ? L('今天', 'today') : e.n === 1 ? L('明天', 'tmr') : md(e.d);
+      return `<button type="button" class="q-pill ${e.cl}" data-go="${esc(e.s.symbol)}"><b>${esc(nameEn(shortName(e.s)))}</b><span>${e.tag} ${when}</span></button>`;
+    }).join('');
+    nowRows.push(`<div class="anb q-pick-row"><div class="q-plab"><b>${L('近期除息／財報', 'Upcoming dates')}</b><span class="chip">${L('14 天內', 'Next 14d')}</span></div><div class="q-picks">${epills}</div></div>`);
+  }
+
+  const el = epfLine(5);
+  if(el) nowRows.push(`<div class="anb q-now" data-tab="EPF"><b>EPF</b><span class="chip info">${L('近 5 日', '5 days')}</span><span>${esc(el)}</span></div>`);
+
+  const btc = bySym('BTC-USD'), usdt = D.stocks.find(s => /^USDT/.test(s.symbol));
+  if(btc && btc.price){
+    const cm = btc.change_pct_1m <= -10 ? ['bad', L('大跌中', 'Sliding')] : btc.change_pct_1m >= 10 ? ['good', L('大漲中', 'Rallying')] : ['', L('平穩', 'Steady')];
+    const ct = L(`BTC US$${anInt(btc.price)}（1月 ${pc1(btc.change_pct_1m)}）` + (usdt ? `；USDT ${usdt.price.toFixed(4)}${Math.abs(usdt.price - 1) < 0.005 ? '，穩' : '，脫鉤'}` : ''),
+                 `BTC US$${anInt(btc.price)} (1M ${pc1(btc.change_pct_1m)})` + (usdt ? `; USDT ${usdt.price.toFixed(4)}${Math.abs(usdt.price - 1) < 0.005 ? ', on peg' : ', off peg'}` : ''));
+    nowRows.push(`<div class="anb q-now" data-tab="加密"><b>${L('加密', 'Crypto')}</b><span class="chip ${cm[0]}">${cm[1]}</span><span>${esc(ct)}</span></div>`);
+  }
+
+  mcard('an-now', L('今天 30 秒', 'Today in 30 seconds'), L('大盤、銀行、REIT、EPF、加密', 'Market, banks, REITs, EPF & crypto'),
+    `<div class="q-strip">${strip.join('')}</div>` + nowRows.join(''));
+
+  // ---- 2. REIT：有問題的排最後，其餘依股息率排序
+  const qHead = `<div class="q-head"><span>${L('名稱・現價 → 參考買價', 'Name · price → target buy')}</span><span>${L('股息率・每萬/年', 'Yield · /RM10k')}</span></div>`;
+  const reits = [...reitsAll].sort((a, b) => (qSignal(a)[0] === 'bad') - (qSignal(b)[0] === 'bad') || nv(qYield(b), -1) - nv(qYield(a), -1));
+  if(reits.length) mcard('an-reit', 'REIT', L(`${reits.length} 檔 · 收租、領股息`, `${reits.length} REITs · rent & dividends`),
+    qHead + reits.map(s => quickRow(s, qSignal(s))).join('') +
+    `<div class="an-note">${L('點任何一檔看每年派息長條圖和分三批買價。', 'Tap any name for its yearly dividend bars and 3-batch buy prices.')}</div>`);
   else clearCard('an-reit');
 
-  // ---- 3. 銀行股：照體質分組（分組標題就是判斷），組內股息率高的在前
-  const banks = of('銀行');
+  // ---- 3. 銀行股：依體質由好到弱分組（穩健 → 打折中 → 正常價位 → 便宜有原因 → 先避開），組內股息率高的在前
+  // 以前「正常價位」（CIMB、AMMB）掉進「其他」排在「先避開」下面，容易誤會成比 MBSB 還差
   const GROUPS = [
-    ['穩健', 'good', '獲利最好（ROE 11% 以上）', t => t && t[1] === '穩健'],
-    ['打折中', 'info', '股價低於帳面，獲利還可以', t => t && t[1] === '低於帳面'],
-    ['便宜有原因', 'warn', '賺得少，所以便宜', t => t && (t[1] === '便宜有原因' || t[1] === 'ROE 偏低')],
-    ['先避開', 'bad', '股息比賺的還多，撐不久', t => t && t[1] === '股息撐不住'],
-    ['其他', '', '', t => !t],
+    [L('穩健', 'Solid'), 'good', L('獲利最好（ROE 11% 以上）', 'Most profitable (ROE 11%+)'), t => t && t[1] === '穩健'],
+    [L('打折中', 'Discounted'), 'info', L('股價低於帳面，獲利還可以', 'Below book value, decent profits'), t => t && t[1] === '低於帳面'],
+    [L('正常價位', 'Fair value'), '', L('獲利穩當（ROE 8–11%），股價接近帳面', 'Decent profits (ROE 8–11%), near book'), t => t && t[1] === '正常價位'],
+    [L('便宜有原因', 'Cheap for a reason'), 'warn', L('賺得少，所以便宜', 'Cheap because it earns little'), t => t && (t[1] === '便宜有原因' || t[1] === 'ROE 偏低')],
+    [L('先避開', 'Avoid for now'), 'bad', L('股息比賺的還多，撐不久', 'Pays out more than it earns'), t => t && t[1] === '股息撐不住'],
+    [L('其他', 'Other'), '', '', t => !t],
   ];
-  if(banks.length) mcard('an-bank', '銀行股', `${banks.length} 檔 · 依體質分組`,
-    Q_HEAD + GROUPS.map(([name, c, desc, test]) => {
+  if(banks.length) mcard('an-bank', L('銀行股', 'Banks'), L(`${banks.length} 檔 · 依體質分組`, `${banks.length} banks · grouped by health`),
+    qHead + GROUPS.map(([name, c, desc, test]) => {
       const list = banks.filter(s => test(bankTier(s))).sort((a, b) => nv(qYield(b), -1) - nv(qYield(a), -1));
       return list.length ? `<div class="q-grp"><span class="chip ${c}">${name}</span><span>${desc}</span></div>` +
         list.map(s => quickRow(s, null)).join('') : '';
@@ -3081,36 +3207,50 @@ function renderAnalysis(){
   else clearCard('an-bank');
 
   // ---- 4. 看不懂的詞（預設收起）：一個詞一行
-  mcard('an-howto', '看不懂？5 個詞就夠', '股息率、參考買價、ROE、P/B', `<div class="an-txt q-gl">
-    <p><b>股息率</b><span>一年股息 ÷ 股價。5% 就是投入 RM10,000，一年領約 RM500。</span></p>
-    <p><b>參考買價</b><span>近三年每年最低價的中間值。跌到這附近，再分批慢慢買。</span></p>
-    <p><b>以股息看便宜／偏貴</b><span>現在的股息率，比過去五年大部分時間高（便宜）或低（偏貴）。</span></p>
-    <p><b>ROE</b><span>銀行一年幫股東賺幾 %。11% 以上算好。</span></p>
-    <p><b>P/B</b><span>股價 ÷ 帳面價值。低於 1 是打折買，但要配合 ROE 看。</span></p>
+  mcard('an-howto', L('看不懂？5 個詞就夠', '5 terms you need'), L('股息率、參考買價、ROE、P/B', 'Yield, target buy, ROE, P/B'), `<div class="an-txt q-gl">
+    <p><b>${L('股息率', 'Yield')}</b><span>${L('一年股息 ÷ 股價。5% 就是投入 RM10,000，一年領約 RM500。', 'A year\'s dividends ÷ price. 5% means about RM500 a year on RM10,000.')}</span></p>
+    <p><b>${L('參考買價', 'Target buy')}</b><span>${L('近三年每年最低價的中間值。跌到這附近，再分批慢慢買。', 'The middle of the last three years\' yearly lows. Near this price, buy slowly in batches.')}</span></p>
+    <p><b>${L('以股息看便宜／偏貴', 'Cheap / pricey by yield')}</b><span>${L('現在的股息率，比過去五年大部分時間高（便宜）或低（偏貴）。', 'Today\'s yield is higher (cheap) or lower (pricey) than most of the last five years.')}</span></p>
+    <p><b>ROE</b><span>${L('銀行一年幫股東賺幾 %。11% 以上算好。', 'How much a bank earns on shareholders\' money each year. 11% or more is good.')}</span></p>
+    <p><b>P/B</b><span>${L('股價 ÷ 帳面價值。低於 1 是打折買，但要配合 ROE 看。', 'Price ÷ book value. Under 1 is a discount, but read it together with ROE.')}</span></p>
   </div>`, true);
 
   // ---- 5. 新手 5 原則（預設收起）。「先避開」後面接現在符合的股票，不寫死
   const avoid = [...banks.filter(s => (bankTier(s) || [])[1] === '股息撐不住'),
-                 ...reits.filter(s => { const d = divStatus(s), b = bzStatus(s); return (d && d.trap) || (b && b.kind === 'broken'); })];
-  mcard('an-rules', '新手 5 原則', '買之前看一次', `<div class="an-txt"><ol class="an-ol q-rules">
-    <li>分 3 次買，不要一次買完。</li>
-    <li>至少買 2–3 檔，不要只押一檔。</li>
-    <li>股息率高不一定好，先看股息有沒有在減少。${avoid.length ? `<span class="an-live">現在先避開：${avoid.map(shortName).join('、')}</span>` : ''}</li>
-    <li>除息日之前買，才領得到那一次股息。</li>
-    <li>先留 6 個月生活費，再拿多的錢投資。</li>
+                 ...reitsAll.filter(s => { const d = divStatus(s), b = bzStatus(s); return (d && d.trap) || (b && b.kind === 'broken'); })];
+  mcard('an-rules', L('新手 5 原則', '5 rules for beginners'), L('買之前看一次', 'Read before you buy'), `<div class="an-txt"><ol class="an-ol q-rules">
+    <li>${L('分 3 次買，不要一次買完。', 'Buy in 3 batches, not all at once.')}</li>
+    <li>${L('至少買 2–3 檔，不要只押一檔。', 'Hold at least 2–3 names; don\'t bet on just one.')}</li>
+    <li>${L('股息率高不一定好，先看股息有沒有在減少。', 'A high yield isn\'t always good; first check whether the dividend is shrinking.')}${avoid.length ? `<span class="an-live">${L('現在先避開：', 'Avoid for now: ')}${avoid.map(s => nameEn(shortName(s))).join(L('、', ', '))}</span>` : ''}</li>
+    <li>${L('除息日之前買，才領得到那一次股息。', 'Buy before the ex-date to receive that dividend.')}</li>
+    <li>${L('先留 6 個月生活費，再拿多的錢投資。', 'Keep 6 months of living costs first; invest only the extra.')}</li>
   </ol></div>`, true);
 
-  // ---- 6. 大環境觀點（人工整理、帶日期）。預設收起；過期了副標寫「已 N 天」
-  const age = Math.round((Date.parse(mytToday()) - Date.parse(COMMENTARY.date)) / 864e5);
-  const stale = age > COMMENTARY_STALE;
-  mcard('an-view', '大環境觀點', esc(nb(COMMENTARY.date)) + (stale ? ` · 已 ${age} 天，可能過時` : ''),
-    `<div class="an-txt"><ul class="an-ol">${COMMENTARY.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
-      <details class="an-srch"><summary>來源（${COMMENTARY.sources.length}）</summary>
-      <ul class="an-src">${COMMENTARY.sources.map(x =>
-        `<li><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a></li>`).join('')}</ul></details></div>`, true);
+  // ---- 6. 大環境與利率（自動從最新資料現算，取代以前過期兩個月的手寫觀點；預設收起）
+  const tnx = bySym('^TNX'), fx = bySym('MYR=X'), cpo = bySym('MPOB-CPO');
+  const macro = [];
+  if(tnx && tnx.price) macro.push([`data-go="${esc(tnx.symbol)}"`, L('美債 10 年殖利率', 'US 10Y Treasury'),
+    L(`${tnx.price.toFixed(2)}%（近一月 ${pc1(tnx.change_pct_1m)}）`, `${tnx.price.toFixed(2)}% (1M ${pc1(tnx.change_pct_1m)})`),
+    L('公債利率往上升時，REIT 這類收息股的吸引力會縮水，股價容易承壓。', 'When bond yields rise, REIT dividends look less attractive and prices face pressure.')]);
+  if(fx && fx.price) macro.push([`data-go="${esc(fx.symbol)}"`, L('美元兌馬幣', 'USD / MYR'),
+    L(`${fx.price.toFixed(3)}（近一月 ${pc1(fx.change_pct_1m)}）`, `${fx.price.toFixed(3)} (1M ${pc1(fx.change_pct_1m)})`),
+    L('馬幣走貶通常不利外資留在馬股大型銀行。', 'A weaker ringgit tends to push foreign funds out of large Malaysian banks.')]);
+  if(cpo && cpo.price){
+    const oer = anOer(), ffb = anInt(cpo.price * oer / 100);
+    macro.push([`data-go="${esc(cpo.symbol)}"`, L('毛棕油 CPO', 'Crude Palm Oil'),
+      L(`RM${anInt(cpo.price)}/噸（鮮果串約 RM${ffb}，OER ${oer}%）`, `RM${anInt(cpo.price)}/t (FFB ≈ RM${ffb}, OER ${oer}%)`),
+      cpo.avg30 ? L(`${cpo.avg30_days || 30} 日均價 RM${anInt(cpo.avg30)}/噸。`, `${cpo.avg30_days || 30}-day avg RM${anInt(cpo.avg30)}/t.`) : '']);
+  }
+  if(ky) macro.push([`data-go="${esc(k.symbol)}"`, 'FBM KLCI',
+    L(`${anInt(ky.now)}（距 52 週高點 ${pc1(k.off_52w_high)}）`, `${anInt(ky.now)} (off 52w high ${pc1(k.off_52w_high)})`),
+    L('大盤走弱時，權值銀行通常同步回檔。', 'When the index pulls back, heavyweight banks usually move with it.')]);
+  if(macro.length) mcard('an-view', L('大環境與利率', 'Rates & macro'), L('自動更新 · 利率、匯率、棕油', 'Live · rates, FX & palm oil'),
+    macro.map(([attr, lbl, val, desc]) =>
+      `<div class="anb q-mac" ${attr}><div><b>${lbl}</b><span class="q-mv">${val}</span></div>${desc ? `<div class="q-md">${desc}</div>` : ''}</div>`).join(''), true);
+  else clearCard('an-view');
 
   const foot = document.getElementById('an-foot');
-  const fh = '<div>想看大盤新聞、漲跌排行、新股 IPO，點上面其他分頁（例如「全部」）。</div>';
+  const fh = `<button type="button" class="an-cta" data-tab="市場"><span>${L('看重點警示、市場快訊、漲跌排行、新股 IPO', 'Highlights, market news, top movers & IPOs')}</span><b>${L('去「市場」', 'Open Market')} ›</b></button>`;
   if(foot._html !== fh){ foot._html = fh; foot.innerHTML = fh; }
 }
 
