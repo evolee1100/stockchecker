@@ -10,9 +10,11 @@
 """
 
 import html as htmlmod
+import ipaddress
 import json
 import os
 import re
+import socket
 import ssl
 import urllib.parse
 import urllib.request
@@ -36,15 +38,53 @@ MONTHS = {m: i + 1 for i, m in enumerate(
      "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"])}
 
 
+MAX_FETCH_BYTES = 5 * 1024 * 1024
+
+
+def _check_url(url):
+    """只允許公網 http/https，擋掉 file:// 與指向內網／雲端中繼資料的 SSRF 或轉址。"""
+    p = urllib.parse.urlparse(url)
+    if p.scheme not in ("http", "https") or not p.hostname:
+        raise ValueError("blocked URL scheme or host: {}".format(p.scheme))
+    port = p.port or (443 if p.scheme == "https" else 80)
+    infos = socket.getaddrinfo(p.hostname, port, type=socket.SOCK_STREAM)
+    if not infos:
+        raise ValueError("unresolvable host: {}".format(p.hostname))
+    for _, _, _, _, sockaddr in infos:
+        ip = ipaddress.ip_address(sockaddr[0])
+        if getattr(ip, "ipv4_mapped", None):
+            ip = ip.ipv4_mapped
+        if (ip.is_private or ip.is_loopback or ip.is_link_local or
+                ip.is_multicast or ip.is_reserved or ip.is_unspecified):
+            raise ValueError("blocked non-public IP: {}".format(ip))
+    return url
+
+
+class _SafeRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        target = urllib.parse.urljoin(req.full_url, newurl)
+        _check_url(target)
+        return super().redirect_request(req, fp, code, msg, headers, target)
+
+
+_OPENER = urllib.request.build_opener(
+    _SafeRedirect,
+    urllib.request.HTTPSHandler(context=ssl.create_default_context()),
+)
+
+
 def _fetch(url, timeout=25, ajax=False):
+    _check_url(url)
     headers = {"User-Agent": UA}
     if ajax:
         # klsescreener 的 JSON 端點沒有這個標頭就回整頁 HTML
         headers["X-Requested-With"] = "XMLHttpRequest"
     req = urllib.request.Request(url, headers=headers)
-    with urllib.request.urlopen(req, timeout=timeout,
-                                context=ssl.create_default_context()) as r:
-        return r.read().decode("utf-8", "replace")
+    with _OPENER.open(req, timeout=timeout) as r:
+        raw = r.read(MAX_FETCH_BYTES + 1)
+        if len(raw) > MAX_FETCH_BYTES:
+            raise ValueError("response too large (>5 MB)")
+        return raw.decode("utf-8", "replace")
 
 
 def _ago(dt):
@@ -630,6 +670,8 @@ def announcement_body(url, limit=900):
 URL_CACHE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                               "data", "url_cache.json")
 _url_cache = None
+_url_used = set()
+URL_CACHE_MAX = 3000
 
 # 網站自己的固定文字，不是文章內容
 CHROME = (
@@ -660,12 +702,22 @@ def _load_url_cache():
     return _url_cache
 
 
-def save_url_cache():
+def save_url_cache(prune=False, max_entries=URL_CACHE_MAX):
+    global _url_cache
     if _url_cache is None:
         return
+    if prune and len(_url_cache) > max_entries:
+        # 保留本輪用到的全部網址，其餘只留最後（最新）進快取的項目，防止檔案無限膨脹
+        keep = {k: _url_cache[k] for k in _url_cache if k in _url_used}
+        budget = max(0, max_entries - len(keep))
+        if budget:
+            rest = [k for k in _url_cache if k not in keep][-budget:]
+            for k in rest:
+                keep[k] = _url_cache[k]
+        _url_cache = keep
     os.makedirs(os.path.dirname(URL_CACHE_PATH), exist_ok=True)
     with open(URL_CACHE_PATH, "w", encoding="utf-8") as fh:
-        json.dump(_url_cache, fh, ensure_ascii=False, indent=0, sort_keys=True)
+        json.dump(_url_cache, fh, ensure_ascii=False, indent=0)
 
 
 def resolve_google_url(url):
@@ -679,6 +731,7 @@ def resolve_google_url(url):
         return url
 
     cache = _load_url_cache()
+    _url_used.add(url)
     if url in cache:
         return cache[url]
 
@@ -696,17 +749,21 @@ def resolve_google_url(url):
                              "X", "X", 1, [1, 1, 1], 1, 1, None, 0, 0, None, 0],
                             aid, int(ts.group(1)), sig.group(1)])
         payload = json.dumps([[["Fbv4je", inner, None, "generic"]]])
+        rpc = _check_url("https://news.google.com/_/DotsSplashUi/data/batchexecute")
         req = urllib.request.Request(
-            "https://news.google.com/_/DotsSplashUi/data/batchexecute",
+            rpc,
             data=urllib.parse.urlencode({"f.req": payload}).encode(),
             headers={"User-Agent": UA,
                      "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"})
-        with urllib.request.urlopen(req, timeout=25,
-                                    context=ssl.create_default_context()) as r:
-            out = r.read().decode("utf-8", "replace")
+        with _OPENER.open(req, timeout=25) as r:
+            raw = r.read(MAX_FETCH_BYTES + 1)
+            if len(raw) > MAX_FETCH_BYTES:
+                raise ValueError("response too large (>5 MB)")
+            out = raw.decode("utf-8", "replace")
 
         m = re.search(r'garturlres\\?",\\?"(https?://[^"\\]+)', out)
-        real = m.group(1) if m else url
+        cand = m.group(1) if m else url
+        real = cand if urllib.parse.urlparse(cand).scheme in ("http", "https") else url
     except Exception:
         real = url
 

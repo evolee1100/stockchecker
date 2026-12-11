@@ -73,24 +73,48 @@ def list_page(page):
 
 
 def parse(path):
-    """讀一則公告內文。回傳 dict，讀不懂回傳 None。"""
+    """讀一則公告內文（支援第 138 條變動、第 137 條新進 5%、第 139 條降破 5%）。讀不懂回傳 None。"""
     t = _flat(news._fetch(VIEW.format(path=path)))
     g = lambda pat: (re.search(pat, t) or [None, None])[1]
     rows = []
-    for d, sh, typ in re.findall(r"\| (\d{1,2} [A-Z][a-z]{2} \d{4}) \| ([\d,]+) \| (Acquired|Disposed|Others|[A-Z][a-z]+) \|", t):
+    # Section 138（持股變動）：多列交易明細表
+    for d, sh, typ in re.findall(r"\| (\d{1,2} [A-Za-z]{3,} \d{4}) \| ([\d,]+) \| (Acquired|Disposed|Others|[A-Z][a-z]+) \|", t):
         n = _num(sh) or 0
         sign = 1 if typ == "Acquired" else -1 if typ == "Disposed" else 0
         if sign:
             rows.append({"d": _d(d), "sh": sign * n})
+    # Section 137（新進 5% 以上）：鍵值表「Date interest acquired | DD Mon YYYY | No of securities | N」
+    if not rows:
+        for d, sh in re.findall(r"\| Date interest acquired \| (\d{1,2} [A-Za-z]{3,} \d{4}) \| No of securities \| ([\d,]+) \|", t):
+            n = _num(sh) or 0
+            if n:
+                rows.append({"d": _d(d), "sh": n})
+    # Section 139（降到 5% 以下）：鍵值表「Date of cessation | DD Mon YYYY | No of securities disposed | N」
+    if not rows:
+        for d, sh in re.findall(r"\| Date of cessation \| (\d{1,2} [A-Za-z]{3,} \d{4}) \| No of securities disposed \| ([\d,]+) \|", t):
+            n = _num(sh) or 0
+            if n:
+                rows.append({"d": _d(d), "sh": -n})
+        if not rows:
+            d139 = g(r"\| Date of cessation \| (\d{1,2} [A-Za-z]{3,} \d{4}) \|")
+            if d139:
+                rows.append({"d": _d(d139), "sh": 0})
     if not rows:
         return None
     pct = sum(_num(g(r"\| " + k + r" \(%\) \| ([\d.,]+) \|")) or 0
               for k in ("Direct", "Indirect/deemed interest"))
+    after = _num(g(r"\| Total no of securities after change \| ([\d,]+) \|"))
+    if after is None:
+        # Section 137 把變動後總股數拆在 Direct (units) 與 Indirect/deemed interest (units)
+        units = [_num(g(r"\| " + k + r" \(units\) \| ([\d,]+) \|"))
+                 for k in ("Direct", "Indirect/deemed interest")]
+        if any(x is not None for x in units):
+            after = sum(x or 0 for x in units)
     return {
         "short": (g(r"\| Stock Name \| ([^|]+?) \|") or "").strip(),
         "company": (g(r"\| Company Name \| ([^|]+?) \|") or "").strip(),
         "announced": _d(g(r"\| Date Announced \| ([^|]+?) \|") or ""),
-        "after": _num(g(r"\| Total no of securities after change \| ([\d,]+) \|")),
+        "after": after,
         "pct": round(pct, 3) if pct else None,
         "rows": rows,
     }

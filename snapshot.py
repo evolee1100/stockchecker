@@ -15,8 +15,9 @@ import sys
 
 # index.html 現在是用 fetch 抓資料（避開瀏覽器快取），沒有 script 標籤可以取代。
 # 單一檔案版本要把資料直接內嵌，掛在主程式之前讓它跳過 fetch。
+# 跳脫 `</` 避免新聞內文出現 `</script>` 時截斷單檔版腳本。
 out = html.replace("<script>\nlet D = window.STOCK_DATA",
-                   "<script>\n" + data + "</script>\n<script>\nlet D = window.STOCK_DATA")
+                   "<script>\n" + data.replace("</", "<\\/") + "</script>\n<script>\nlet D = window.STOCK_DATA")
 path = os.path.join(HERE, "snapshot.html")
 open(path, "w", encoding="utf-8").write(out)
 print("已產生 {} （{:.0f} KB，單一檔案可直接開）".format(path, len(out) / 1024))

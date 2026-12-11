@@ -19,6 +19,6 @@ class NoCache(http.server.SimpleHTTPRequestHandler):
         pass
 
 socketserver.TCPServer.allow_reuse_address = True
-with socketserver.TCPServer(("", 8777), NoCache) as httpd:
+with socketserver.TCPServer(("127.0.0.1", 8777), NoCache) as httpd:
     httpd.serve_forever()
 PY

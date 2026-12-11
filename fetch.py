@@ -308,6 +308,7 @@ def palm_oil():
         "volume": 0, "avg_volume_20d": None, "volume_ratio": None,
         "high_52w": round(max(closes), 2),
         "low_52w": round(min(closes), 2),
+        "range_span": "6M",
         "off_52w_high": pct(last, max(closes)),
         "at_52w_low": False,
         "ttm_dividend": 0, "yield_pct": None, "dividends": [],
@@ -321,11 +322,12 @@ def palm_oil():
 def flags(s):
     """自動標出值得注意的訊號，讓你一眼看到「今天有事」。"""
     out = []
+    span = "6 個月" if s.get("range_span") == "6M" else "52 週"
     if s.get("at_52w_low"):
-        out.append({"level": "bad", "text": "創 52 週新低"})
+        out.append({"level": "bad", "text": "創 {}新低".format(span)})
     elif s.get("off_52w_high") is not None and s["off_52w_high"] <= -15:
         out.append(
-            {"level": "warn", "text": "距 52 週高點 {:.1f}%".format(s["off_52w_high"])}
+            {"level": "warn", "text": "距 {}高點 {:.1f}%".format(span, s["off_52w_high"])}
         )
     if s.get("change_pct_1d") is not None and abs(s["change_pct_1d"]) >= 2:
         lvl = "bad" if s["change_pct_1d"] < 0 else "good"
@@ -562,7 +564,7 @@ def main():
         "epf": epf_sum,
     }
 
-    news.save_url_cache()           # 解析過的網址存起來，隔天不用重算
+    news.save_url_cache(prune=len(errors) < 5)  # 解析過的網址存起來，順便限制大小避免無限膨脹
     translate.save_cache(prune=len(errors) < 5)  # 寫回快取並清掉沒再用到且過長的舊內文與樣板垃圾
     print("翻譯引擎：{}".format(translate.STATS or "全部命中快取"), flush=True)
 

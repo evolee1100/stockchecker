@@ -370,12 +370,14 @@ def analyse(stocks, today):
         closes = [p["close"] for p in (s.get("series") or [])]
         fresh_low = (len(closes) > 5 and closes[-1] < min(closes[:-1]))
         fresh_high = (len(closes) > 5 and closes[-1] > max(closes[:-1]))
+        span = "6 個月" if s.get("range_span") == "6M" else "52 週"
+        period = "半年" if s.get("range_span") == "6M" else "一年"
         if fresh_low:
-            add("critical", s, "創 52 週新低 {}{}".format(pstr, unit and " " + unit),
-                "距 52 週高點 {:.1f}%。跌破前低代表過去一年在這個價位買進的人全部套牢。"
-                .format(s.get("off_52w_high") or 0))
+            add("critical", s, "創 {}新低 {}{}".format(span, pstr, unit and " " + unit),
+                "距 {}高點 {:.1f}%。跌破前低代表過去{}在這個價位買進的人全部套牢。"
+                .format(span, s.get("off_52w_high") or 0, period))
         elif fresh_high:
-            add("info", s, "創 52 週新高 {}".format(pstr), "一年來收盤的最高價。")
+            add("info", s, "創 {}新高 {}".format(span, pstr), "{}來收盤的最高價。".format(period))
 
         if d1 is not None and abs(d1) >= 3:
             add("critical" if d1 < 0 else "good", s,

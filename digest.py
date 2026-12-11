@@ -99,8 +99,9 @@ def build(stock):
                                 _price(s.get("price"), s.get("dp")), unit)]
     if s.get("change_pct_1d") is not None:
         bits.append("單日 {:+.2f}%".format(s["change_pct_1d"]))
+    span = "6 個月" if s.get("range_span") == "6M" else "52 週"
     if s.get("at_52w_low"):
-        bits.append("創 52 週新低")
+        bits.append("創 {}新低".format(span))
     if s.get("volume_ratio") and s["volume_ratio"] >= 1.8:
         bits.append("成交量是均量的 {:.1f} 倍".format(s["volume_ratio"]))
     line = "、".join(bits) + "。"
@@ -123,8 +124,8 @@ def build(stock):
     if s.get("myr"):
         line += "換算馬幣約 RM {:,.2f}（匯率 {:.4f}）。".format(s["myr"], s["myr_rate"])
     if s.get("off_52w_high") is not None and not s.get("is_index"):
-        line += "距 52 週高點 {} 還有 {:.1f}%。".format(
-            _price(s.get("high_52w")), abs(s["off_52w_high"]))
+        line += "距 {}高點 {} 還有 {:.1f}%。".format(
+            span, _price(s.get("high_52w")), abs(s["off_52w_high"]))
     out.append(("價格", line))
 
     # ---------- 官方公告 ----------
@@ -217,9 +218,9 @@ def build(stock):
     watch = []
     if s.get("at_52w_low"):
         if (s.get("volume_ratio") or 0) >= 2:
-            watch.append("創 52 週新低，且伴隨爆量")
+            watch.append("創 {}新低，且伴隨爆量".format(span))
         else:
-            watch.append("創 52 週新低")
+            watch.append("創 {}新低".format(span))
     def num(v):
         try: return float(str(v).replace("%", "").replace(",", ""))
         except Exception: return None

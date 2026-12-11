@@ -11,6 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0b2a4f">
 <meta name="apple-mobile-web-app-title" content="馬股追蹤">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://searchapi.sinchew.com.my https://search.enanyang.my https://searchapi.chinapress.com.my https://theedgemalaysia.com https://www.businesstoday.com.my https://clients5.google.com https://translate.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <style>
 /* 淺色 · 銀行 App：深藍報頭＋淺灰底白卡片。顏色全部集中在這裡，下面的元件只引用 token */
 :root{
@@ -1611,13 +1612,34 @@ tr.row .star.on svg{stroke:#a87400;stroke-width:1.3px}
     <div class="dsec"><div class="k">ENGLISH 原文</div><div class="en" id="ovl-en"></div></div>
     <div class="dsec"><div class="k">中譯（機器翻譯）</div><div class="zh" id="ovl-zh"></div></div>
     <div class="dfoot"><span id="ovl-src"></span>
-      <a id="ovl-url" href="#" target="_blank" rel="noopener">開啟原文網頁 →</a></div>
+      <a id="ovl-url" href="#" target="_blank" rel="noopener noreferrer">開啟原文網頁 →</a></div>
   </div>
 </div>
 
 <script>
 let D = window.STOCK_DATA || null;   // snapshot.html 會把資料直接內嵌，那就不用再抓
 const $ = s => document.querySelector(s);
+
+// 同一個 GitHub Pages 網域底下有多個網站，localStorage 鍵名全部加 sc_ 前綴避免互撞；
+// 第一次讀不到新鍵時從舊鍵自動複製過來（不刪舊鍵，免得動到其他網站），舊設定不會不見
+const LS_PFX = 'sc_';
+function lsGet(key){
+  try {
+    const nk = LS_PFX + key;
+    let v = localStorage.getItem(nk);
+    if(v === null){
+      const old = localStorage.getItem(key);
+      if(old !== null){
+        v = old;
+        try { localStorage.setItem(nk, old); } catch(_) {}
+      }
+    }
+    return v;
+  } catch(e) { return null; }
+}
+function lsSet(key, val){
+  try { localStorage.setItem(LS_PFX + key, String(val)); } catch(e) {}
+}
 
 const num = v => { if(v==null) return null;
   const n = parseFloat(String(v).replace(/[%,]/g,'')); return isNaN(n)?null:n; };
@@ -1649,24 +1671,25 @@ function spark(series, w, h, big){
 const OER_KEY = 'palm_oer';
 
 function calculator(s){
-  const saved = (() => { try { return localStorage.getItem(OER_KEY); } catch(e) { return null; } })();
-  return `<div class="calc" data-calc data-avg="${s.avg30}" data-today="${s.price}">
+  const saved = lsGet(OER_KEY);
+  const avg = Number(s.avg30) || 0, pr = Number(s.price) || 0, days = Number(s.avg30_days) || 30;
+  return `<div class="calc" data-calc data-avg="${avg}" data-today="${pr}">
     <h4>鮮果串（FFB）收購價試算</h4>
     <p class="cnote">鮮果串價 = 毛棕櫚油價 × 出油率。CPO 價預設帶入
-       <b>${s.avg30_days} 日均價 RM ${Number(s.avg30).toLocaleString()}</b>
-       （MPOB 官方牌價每日加總 ÷ ${s.avg30_days}）。</p>
+       <b>${days} 日均價 RM ${avg.toLocaleString()}</b>
+       （MPOB 官方牌價每日加總 ÷ ${days}）。</p>
     <div class="crow">
-      <input class="ci" data-k="cpo" value="${s.avg30}" inputmode="decimal">
+      <input class="ci" data-k="cpo" value="${avg}" inputmode="decimal">
       <span class="op">×</span>
-      <input class="ci ci-s" data-k="oer" value="${saved || '18.75'}" inputmode="decimal">
+      <input class="ci ci-s" data-k="oer" value="${esc(saved || '18.75')}" inputmode="decimal">
       <span class="op">%</span>
       <span class="op">=</span>
       <span class="cout"></span>
     </div>
     <div class="clab"><span>CPO 價 RM/噸</span><span></span><span class="w-s">出油率</span></div>
     <div class="cbtns">
-      <button class="cb" type="button" data-use="avg">用 ${s.avg30_days} 日均價</button>
-      <button class="cb" type="button" data-use="today">用當日價 ${Number(s.price).toLocaleString()}</button>
+      <button class="cb" type="button" data-use="avg">用 ${days} 日均價</button>
+      <button class="cb" type="button" data-use="today">用當日價 ${pr.toLocaleString()}</button>
     </div>
   </div>`;
 }
@@ -1689,7 +1712,7 @@ function wireCalculator(root){
   [cpo, oer].forEach(el => {
     el.addEventListener('input', () => {
       if(el === oer){
-        try { localStorage.setItem(OER_KEY, el.value); } catch(e) {}
+        lsSet(OER_KEY, el.value);
         // 分析分頁「鮮果串約 RM…」用的是同一個出油率：手機上面板蓋在分析頁上面改，關掉時底下要已經是新的
         if(activeTab === '分析') renderAnalysis();
       }
@@ -1743,7 +1766,7 @@ function priceChart(host, series, isIdx, marks = []){
     const [y,m,d] = series[i].date.split('-');
     const anchor = i===0 ? 'start' : i===series.length-1 ? 'end' : 'middle';
     const t = spanDays >= 300 ? `${y}/${m}` : `${m}/${d}`;
-    return `<text class="axis" x="${X(i).toFixed(1)}" y="${H-5}" text-anchor="${anchor}">${t}</text>`;
+    return `<text class="axis" x="${X(i).toFixed(1)}" y="${H-5}" text-anchor="${anchor}">${esc(t)}</text>`;
   }).join('');
 
   // 刻度數字和「最新價」標籤要隔多遠才不疊：至少一個字高再多 2px。
@@ -1753,7 +1776,7 @@ function priceChart(host, series, isIdx, marks = []){
   // 不為了它把範圍撐大——一個月圖為了一條遠在下面的線被壓扁，走勢反而看不清楚
   const markSvg = marks.filter(m => m.v > lo && m.v < hi).map(m =>
     `<line class="bzl" x1="${P.l}" x2="${P.l+pw}" y1="${Y(m.v).toFixed(1)}" y2="${Y(m.v).toFixed(1)}"/>` +
-    `<text class="bzt" x="${P.l+4}" y="${(Y(m.v) - 4).toFixed(1)}">${m.t}</text>`).join('');
+    `<text class="bzt" x="${P.l+4}" y="${(Y(m.v) - 4).toFixed(1)}">${esc(m.t)}</text>`).join('');
   host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
     <defs><linearGradient id="${gid}" x1="0" x2="0" y1="0" y2="1">
       <stop offset="0" stop-color="${col}" stop-opacity=".16"/>
@@ -1785,24 +1808,24 @@ const STAR = on => `<svg viewBox="0 0 24 24" fill="${on ? 'currentColor' : 'none
 const COLS = [
   {k:'fav', t:'', nosort:true,
    cell:s=>`<button class="star ${isFav(s.symbol)?'on':''}" type="button"
-     aria-label="加入最愛" data-fav="${s.symbol}">${STAR(isFav(s.symbol))}</button>`},
+     aria-label="加入最愛" data-fav="${esc(s.symbol)}">${STAR(isFav(s.symbol))}</button>`},
   {k:'name', t:'',  cell:s=>{
       const bad = (s.flags||[]).find(f=>f.level==='bad');
       const warn = (s.flags||[]).find(f=>f.level==='warn');
       const dot = bad ? '<span class="dot bad"></span>' : warn ? '<span class="dot warn"></span>' : '';
       // 圓點跟名稱最後一個字綁在一起：名稱會在空格處折行，圓點不綁的話會自己掉到下一行，看起來像雜點
       const nm = nameEn(s.name), cut = nm.lastIndexOf(' ');
-      const name = !dot ? nm : cut > 0 ? nm.slice(0, cut + 1) + `<span class="nw">${nm.slice(cut + 1)}${dot}</span>`
-                                       : `<span class="nw">${nm}${dot}</span>`;
-      return `<span class="name">${name}</span><span class="sym">${s.symbol}</span>`; },
+      const name = !dot ? esc(nm) : cut > 0 ? esc(nm.slice(0, cut + 1)) + `<span class="nw">${esc(nm.slice(cut + 1))}${dot}</span>`
+                                            : `<span class="nw">${esc(nm)}${dot}</span>`;
+      return `<span class="name">${name}</span><span class="sym">${esc(s.symbol)}</span>`; },
      sort:s=>s.name, dir:1},
   {k:'trend',t:'走勢·半年', cell:s=>spark(s.series.slice(-126),74,22,false), sort:s=>s.change_pct_1m},
   {k:'price',t:'股價',   cell:s=>px(s.price,s.is_index,s.dp), sort:s=>s.price},
   {k:'d1',   t:'今日',   cell:s=>`<span class="${cls(s.change_pct_1d)}">${pc(s.change_pct_1d)}</span>`, sort:s=>s.change_pct_1d},
   {k:'m1',   t:'1個月',  cell:s=>`<span class="${cls(s.change_pct_1m)}">${pc(s.change_pct_1m)}</span>`, sort:s=>s.change_pct_1m},
-  {k:'pb',   t:'P/B',    cell:s=>s.fundamentals.pb_ratio || '—',  sort:s=>num(s.fundamentals.pb_ratio), dir:1},
-  {k:'roe',  t:'ROE',    cell:s=>s.fundamentals.roe || '—',       sort:s=>num(s.fundamentals.roe)},
-  {k:'yld',  t:'殖利率', cell:s=>s.fundamentals.div_yield || (s.yield_pct != null ? s.yield_pct.toFixed(2)+'%' : '—'),
+  {k:'pb',   t:'P/B',    cell:s=>s.fundamentals.pb_ratio ? esc(s.fundamentals.pb_ratio) : '—',  sort:s=>num(s.fundamentals.pb_ratio), dir:1},
+  {k:'roe',  t:'ROE',    cell:s=>s.fundamentals.roe ? esc(s.fundamentals.roe) : '—',            sort:s=>num(s.fundamentals.roe)},
+  {k:'yld',  t:'殖利率', cell:s=>s.fundamentals.div_yield ? esc(s.fundamentals.div_yield) : (s.yield_pct != null ? s.yield_pct.toFixed(2)+'%' : '—'),
    sort:s=>num(s.fundamentals.div_yield) ?? s.yield_pct},
   // 只在手機版顯示：把 P/B、ROE、殖利率併成一行，省掉橫向捲動
   {k:'meta', t:'', nosort:true, cell:s=>{
@@ -1814,7 +1837,7 @@ const COLS = [
       if(dy)          bits.push([isEn() ? 'DY' : '息', dy]);   // 英文模式直接寫短的，不經字典
       if(!bits.length) bits.push(['1個月', pc(s.change_pct_1m)]);
       // 每一項包成一塊（標籤淡、數字深）：放不下時整塊換到下一行，不會折成「息／6.41%」
-      return bits.map(([k, v]) => `<span class="mb"><i>${k}</i> ${v}</span>`).join(' '); }},
+      return bits.map(([k, v]) => `<span class="mb"><i>${esc(k)}</i> ${esc(v)}</span>`).join(' '); }},
 ];
 
 /* ---------- 最愛 ----------
@@ -1822,13 +1845,13 @@ const COLS = [
    同時從原本的分類移除，避免同一檔出現兩次。 */
 const FAV_KEY = 'favs';
 let favs = (() => {
-  try { return JSON.parse(localStorage.getItem(FAV_KEY)) || []; }
+  try { const a = JSON.parse(lsGet(FAV_KEY)); return Array.isArray(a) ? a : []; }
   catch(e) { return []; }
 })();
 const isFav = sym => favs.includes(sym);
 function toggleFav(sym){
   favs = isFav(sym) ? favs.filter(x => x !== sym) : favs.concat(sym);
-  try { localStorage.setItem(FAV_KEY, JSON.stringify(favs)); } catch(e) {}
+  lsSet(FAV_KEY, JSON.stringify(favs));
 }
 
 const ORDER = ['大盤','銀行','REIT','油棕','其他','AI 馬股','AI 美股','國際','加密'];
@@ -1872,9 +1895,7 @@ const BNAV_IC = {
   'EPF': BI('<path d="M3 10l9-6 9 6"/><path d="M5 10v9h14v-9"/><path d="M10 19v-5h4v5"/>'),
   '加密': BI('<circle cx="12" cy="12" r="9"/><path d="M9.5 8h4a2 2 0 0 1 0 4h-4m0 0h4.5a2 2 0 0 1 0 4H9.5V8M11 6v2m0 8v2m2-12v2m0 8v2"/>'),
 };
-let activeTab = (() => {
-  try { return localStorage.getItem(TAB_KEY) || ''; } catch(e) { return ''; }
-})();
+let activeTab = lsGet(TAB_KEY) || '';
 // 短區間用日線（一個月約 21 個交易日），長區間切到週線——
 // 五年的日線資料量太大，週線 260 點看趨勢也夠。
 const RANGES = [
@@ -1933,26 +1954,34 @@ function titleOf(n){
 function newsAttrs(n){
   const zh = isZh(n);
   return `data-zh="${esc(zhTitle(n))}" data-en="${esc(n.title || '')}"
-    data-src="${esc(newsMeta(n))}" data-url="${esc(n.source_url || n.url)}"
+    data-src="${esc(newsMeta(n))}" data-url="${esc(safeUrl(n.source_url || n.url))}"
     data-body-en="${zh ? '' : esc(n.body || '')}" data-body-zh="${esc(n.body_zh || '')}"
     ${zh ? `data-lang="zh" data-key="${esc(n.url)}"${zhFull(n) ? ' data-full="1"' : ''}` : ''}`;
 }
 
 // 抽出來放在外層（原本在 detailRow 裡），即時新聞抓回來後要能只重畫這一塊
 function feed(list, empty){
-  if(!list || !list.length) return `<div class="none">${empty}</div>`;
+  if(!list || !list.length) return `<div class="none">${esc(empty)}</div>`;
   return list.map(n => {
     const zh = titleOf(n), en = n.title || '';
     const cn = isZh(n);
     const translated = !cn && zh !== en;         // 英文模式直接顯示英文原標題時 zh === en，就不會多一顆「原文」
     const hasBody = cn ? zhFull(n) : !!(n.body_zh || n.body);
+    const u = safeUrl(n.url);
+    const link = u
+      ? `<a class="it" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(zh)}</a>`
+      : `<span class="it">${esc(zh)}</span>`;
     return `<div class="item" ${newsAttrs(n)}>
-      <a class="it" href="${esc(n.url)}" target="_blank" rel="noopener">${esc(zh)}</a>
+      ${link}
       <div class="im">${n.live ? '<span class="live">即時</span>' : ''}${esc(newsMeta(n))}
         ${(translated || hasBody) ? `<button class="orig" type="button">${hasBody ? '讀全文' : '原文'}</button>` : ''}</div>
     </div>`;
   }).join('');
 }
+const articlesEmpty = (s, fallback = NO_ARTICLES) => {
+  const c = stockLive.get(s.symbol);
+  return c && c.err ? L('即時新聞來源暫時無法讀取，稍後會自動重試。', 'Live news sources are temporarily unavailable; will retry later.') : fallback;
+};
 
 /* ---------- 歷史低點參考價 ----------
    buyzone.py 算好歷年低點與三個價位；跟現價有關的（距離、股息率、P/B、能不能用）在這裡現算，
@@ -2032,7 +2061,6 @@ function qExBadge(s){
   const when = n === 0 ? L('今天除息', 'Ex-div today') : n === 1 ? L('明天除息', 'Ex-div tmr') : L(`${+d.slice(5,7)}/${+d.slice(8,10)} 除息`, `Ex-div ${+d.slice(5,7)}/${+d.slice(8,10)}`);
   return `<span class="chip ex">${when}</span>`;
 }
-const Q_HEAD = '<div class="q-head"><span>名稱・參考買價</span><span>股息率</span></div>';
 function quickRow(s, chip){
   const y = qYield(s), weak = qWeak(s);
   const inc = y != null ? L(`年領 RM${anInt(y * 100)}`, `RM${anInt(y * 100)}/yr`) : '';
@@ -2077,7 +2105,7 @@ function quickHtml(s){
 
   return `<div class="q-box">
     <div class="q-tiles">${tiles.map(([k, v, sub]) => `<div><div class="k">${k}</div><div class="v">${v}</div>${sub ? `<div class="s">${sub}</div>` : ''}</div>`).join('')}</div>
-    ${say.length ? `<div class="q-say">${say.map(x => `<span>${x}</span>`).join('')}</div>` : ''}
+    ${say.length ? `<div class="q-say">${say.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}
     ${bars}
     <details class="q-more"><summary>詳細說明（股息紀錄、參考價怎麼算）</summary>${divHtml(s)}${buyZoneHtml(s)}</details>
   </div>`;
@@ -2104,7 +2132,7 @@ function divHtml(s){
     `<b class="dv-big">Yield ${st.y.toFixed(2)}%</b>　Paid <b>${senTxt(s, d.ttm)}</b> per ${reit ? 'unit' : 'share'} in the last 12 months, ` +
     `at today's price of ${P(s.price)}. <b>RM10,000</b> invested earns about <b>RM${anInt(st.income)}</b> a year (about RM${anInt(st.income / 12)} a month, before tax).`)]);
 
-  const ex = f.ex_div_date && f.ex_div_date >= mytToday() ? f.ex_div_date : null;
+  const ex = f.ex_div_date && f.ex_div_date >= mytToday() ? esc(f.ex_div_date) : null;
   rows.push([L('次數', 'Payments'), L(
     `近 12 個月派 ${d.n12} 次` + (monthsTxt(d) ? `，近兩年在 ${monthsTxt(d)}除息` : '') + '。' +
       (ex ? `<b>下次除息 ${ex}</b>：除息日之前買進才領得到這一次。` : '') + '除息當天股價會自動扣掉股息，那不是下跌。',
@@ -2216,7 +2244,7 @@ function buyZoneHtml(s){
     rows.push([L('分批', 'Batches'), z.tiers.map((t, i) => {
       const o = off(t.p);
       return `<div class="bz-tier"><span class="t">${names[i]}</span><span class="n">${P(t.p)}</span>` +
-        `<span>${L(t.k, TK[t.k] || t.k)}${t.d ? L('，', ', ') + t.d : ''}</span>` +
+        `<span>${esc(L(t.k, TK[t.k] || t.k))}${t.d ? L('，', ', ') + esc(t.d) : ''}</span>` +
         (o >= 0 ? `<span class="bz-hit">${L('現價已到', 'reached')}</span>` : `<span>${pc1(o)}</span>`) +
         // 收息族最在意的是「這個價位買，股息率多少」：每一批都標出來
         (ttm ? `<span class="bz-y">${L('股息率', 'yield')} ${(ttm / t.p * 100).toFixed(1)}%</span>` : '') + '</div>';
@@ -2251,11 +2279,12 @@ function detailRow(s){
   const f = s.fundamentals || {};
   // 銀行股與 REIT：最上面是速覽四格，重點報導（長篇文字）收起來，要看再點
   const BR = ['銀行', 'REIT'].includes(s.sector);
+  const r6 = s.range_span === '6M' || s.symbol === 'MPOB-CPO';
   const cells = [
     ['前收', px(s.prev_close,s.is_index,s.dp)], ['當日高', px(s.day_high,s.is_index,s.dp)], ['當日低', px(s.day_low,s.is_index,s.dp)],
     ['5 日', pc(s.change_pct_5d)], ['3 個月', pc(s.change_pct_3m)], ['1 年', pc(s.change_pct_1y)],
     ['3 年', pc(s.change_pct_3y)], ['5 年', pc(s.change_pct_5y)],
-    ['52週高', px(s.high_52w,s.is_index,s.dp)], ['52週低', px(s.low_52w,s.is_index,s.dp)], ['距高點', pc(s.off_52w_high)],
+    [r6 ? '6個月高' : '52週高', px(s.high_52w,s.is_index,s.dp)], [r6 ? '6個月低' : '52週低', px(s.low_52w,s.is_index,s.dp)], ['距高點', pc(s.off_52w_high)],
     // 十億以上寫成「26.52B」（跟市值同一種寫法）：比特幣的「26,518,478,848」在手機兩欄格裡比格子寬 10px，會凸到卡片邊上
     ['成交量', !s.volume ? '—' : s.volume >= 1e9 ? (s.volume / 1e9).toFixed(2) + 'B' : s.volume.toLocaleString()],
     ['量能倍數', s.volume_ratio ? s.volume_ratio+'x' : '—'],
@@ -2265,7 +2294,7 @@ function detailRow(s){
   ].filter(([,v]) => v!=null && v!=='' && v!=='—');
   const COLORED = ['5 日','3 個月','1 年','距高點'];
 
-  const artsHtml = feed(stockArticles(s), NO_ARTICLES), filHtml = feed(groupFilings(s.filings), NO_FILINGS);
+  const artsHtml = feed(stockArticles(s), articlesEmpty(s)), filHtml = feed(groupFilings(s.filings), NO_FILINGS);
   const tr = document.createElement('tr');
   tr.className = 'detail';
   // 「中文／原文」切換在英文模式沒有意義（英文原文已經直接顯示，中文報標題翻成英文後也沒得切），不畫
@@ -2273,22 +2302,23 @@ function detailRow(s){
         <button type="button" class="on" data-l="zh">中文</button>
         <button type="button" data-l="en">原文</button></span>`;
   // 說明、最後成交、即時報價各包一個 span：英文模式是逐個文字節點查字典，拆開才各自對得到
+  const flagLvl = lv => /^(good|warn|bad|info|ex)$/.test(lv || '') ? lv : '';
   tr.innerHTML = `<td colspan="${COLS.length}"><div class="dbox">
-    <div class="dnote">${s.note ? `<span>${s.note}</span>` : ''}${
-      s.market_time ? `<span> · 最後成交 ${s.market_time}</span>` : ''}${
-      s.live && s.live_ts ? `<span> · 即時報價 ${hhmm(s.live_ts)}</span>` : ''}</div>
-    <div class="chips">${(s.flags||[]).map(f=>`<span class="chip ${f.level}">${f.text}</span>`).join('')}</div>
+    <div class="dnote">${s.note ? `<span>${esc(s.note)}</span>` : ''}${
+      s.market_time ? `<span> · 最後成交 ${esc(s.market_time)}</span>` : ''}${
+      s.live && s.live_ts ? `<span> · 即時報價 ${esc(hhmm(s.live_ts))}</span>` : ''}</div>
+    <div class="chips">${(s.flags||[]).map(f=>`<span class="chip ${flagLvl(f.level)}">${esc(f.text)}</span>`).join('')}</div>
     ${quickHtml(s)}
     ${(s.digest && s.digest.length) ? (BR ? '<details class="q-more q-dg"><summary>新聞與公告摘要</summary>' : '') + `<div class="dg">
       <div class="dg-h">重點報導</div>
-      ${s.digest.map(([k, v]) => `<div class="dg-r"><div class="dg-k">${k}</div>
-        <div class="dg-v">${v}</div></div>`).join('')}
+      ${s.digest.map(([k, v]) => `<div class="dg-r"><div class="dg-k">${esc(k)}</div>
+        <div class="dg-v">${esc(v)}</div></div>`).join('')}
     </div>` + (BR ? '</details>' : '') : ''}
     <div class="ranges">${RANGES.filter(r => !r.w || (s.series_w || []).length > 30)
       .map(r => `<span class="rng ${r.t===chartRange?'on':''}" data-d="${r.t}">${r.t}</span>`).join('')}</div>
     <div class="chartslot"></div>
     <div class="dgrid">${cells.map(([k,v])=>
-      `<div><div class="k">${k}</div><div class="v ${COLORED.includes(k)?cls(num(v)):''}">${v}</div></div>`
+      `<div><div class="k">${esc(k)}</div><div class="v ${COLORED.includes(k)?cls(num(v)):''}">${esc(v)}</div></div>`
     ).join('')}</div>
     ${s.calculator ? calculator(s) : ''}
     <div class="news">
@@ -2313,7 +2343,7 @@ function detailRow(s){
     slot.innerHTML = `<div class="chart"></div>
       <div class="readout">
         <span class="pt"></span>
-        <span class="rg">區間 ${seg[0].date} → ${seg[seg.length-1].date} ·
+        <span class="rg">區間 ${esc(seg[0].date)} → ${esc(seg[seg.length-1].date)} ·
           ${seg.length} ${r.w ? '週' : '個交易日'} ·
           <span class="${cls(chg)}">${pc(chg)}</span>${r.w ? (isEn() ? ' (weekly)' : '（週線）') : ''}</span>
       </div>`;
@@ -2332,7 +2362,7 @@ function detailRow(s){
     // 沒有指到任何一天時，顯示最新收盤
     const base = () => {
       const d = seg[seg.length - 1];
-      out.innerHTML = `最新 ${d.date} · <b>${px(d.close, s.is_index, s.dp)}</b>`;
+      out.innerHTML = `最新 ${esc(d.date)} · <b>${px(d.close, s.is_index, s.dp)}</b>`;
       cross.style.display = 'none';
       hov.style.display = 'none';
       tip.classList.remove('on');
@@ -2347,7 +2377,7 @@ function detailRow(s){
                 Math.round((vx - P.l) / pw * (seg.length - 1))));
       const d = seg[i];
       const vs = (d.close / seg[0].close - 1) * 100;
-      out.innerHTML = `${d.date} · <b>${px(d.close, s.is_index, s.dp)}</b>
+      out.innerHTML = `${esc(d.date)} · <b>${px(d.close, s.is_index, s.dp)}</b>
         <span class="${cls(vs)}">${pc(vs)}</span>`;
       const cx = X(i);
       cross.setAttribute('x1', cx);
@@ -2358,7 +2388,7 @@ function detailRow(s){
       hov.style.display = '';
 
       // 標籤跟著游標，貼在資料點正上方；靠近邊緣時往內收，不要被切掉
-      tip.innerHTML = `<b>${px(d.close, s.is_index, s.dp)}</b>${s.unit ? ' ' + s.unit : ''}<br>${d.date}`;
+      tip.innerHTML = `<b>${px(d.close, s.is_index, s.dp)}</b>${s.unit ? ' ' + esc(s.unit) : ''}<br>${esc(d.date)}`;
       tip.classList.add('on');
       const half = tip.offsetWidth / 2;
       tip.style.left = Math.max(half + 2, Math.min(host.clientWidth - half - 2, cx)) + 'px';
@@ -2417,7 +2447,7 @@ let briefAll = false;
 function mcard(id, title, sub, body, foldDef = false){
   const key = 'fold_' + id;
   let folded = foldDef;
-  try { const v = localStorage.getItem(key); if(v !== null) folded = v === '1'; } catch(e) {}
+  const v = lsGet(key); if(v !== null) folded = v === '1';
   const host = document.getElementById(id);
   const html = `<div class="mcard${folded ? ' folded' : ''}">
     <div class="mcard-h"><b>${title}</b><span>${sub}</span>
@@ -2435,7 +2465,7 @@ function mcard(id, title, sub, body, foldDef = false){
     host.querySelector('.mcard').classList.toggle('folded', b.hidden);
     t.textContent = b.hidden ? '展開' : '收起';
     t.setAttribute('aria-expanded', String(!b.hidden));
-    try { localStorage.setItem(key, b.hidden ? '1' : '0'); } catch(e) {}
+    lsSet(key, b.hidden ? '1' : '0');
   };
   return true;
 }
@@ -2479,7 +2509,8 @@ const hlRow = (n, tag) => `<div class="hl item" ${newsAttrs(n)}>
 // 中文報只有標題、沒有全文可讀的，彈窗裡什麼都沒有，直接開來源網頁
 function openNews(el){
   if(el.dataset.lang === 'zh' && !el.dataset.full){
-    if(el.dataset.url) window.open(el.dataset.url, '_blank', 'noopener');
+    const u = safeUrl(el.dataset.url);
+    if(u) window.open(u, '_blank', 'noopener,noreferrer');
     return;
   }
   showOriginal(el);
@@ -2545,13 +2576,13 @@ function renderMovers(){
   }
   // 每列：名稱＋代號（Bursa 的四位數代號）／漲跌幅＋每股現價（令吉）。
   // 行業名包一個 span：英文模式逐個文字節點查字典，單獨一個節點才對得到「工業」這種整詞
-  const row = q => `<a class="mvr" href="${KSE(q.code)}" target="_blank" rel="noopener" title="${esc(q.name || '')}">
+  const row = q => `<a class="mvr" href="${KSE(q.code)}" target="_blank" rel="noopener noreferrer" title="${esc(q.name || '')}">
       <div><div class="n">${esc(q.short)}</div>
            <div class="s">${esc(q.code)} · <span>${esc(q.sector_zh || '')}</span><span class="mc"> · 市值 RM${Math.round(q.mcap).toLocaleString()}M</span></div></div>
       <div><div class="c ${cls(q.pct)}">${pc(q.pct)}</div>
            <div class="p">RM${ppx(q.price)}</div></div></a>`;
-  const asOf = mv.live ? '今天盤中 ' + (mv.time || '')
-             : mv.as_of ? (mv.as_of === mytToday() ? '今天收盤' : fmtWhen(mv.as_of) + ' 收盤')
+  const asOf = mv.live ? '今天盤中 ' + esc(mv.time || '')
+             : mv.as_of ? (mv.as_of === mytToday() ? '今天收盤' : esc(fmtWhen(mv.as_of)) + ' 收盤')
              : '';
   mcard('movers', '馬股漲跌排行', asOf || '全市場前 5 名',
     `<div class="mv">
@@ -2585,7 +2616,7 @@ function renderIPO(){
     const en = isEn();
     const meta = [
       i.open && i.close ? `${en ? 'Subscription' : '認購'} ${dm(i.open)}–${dm(i.close)}` : '',
-      i.oversub ? (en ? `Oversubscribed <b>${i.oversub}x</b>` : `超額認購 <b>${i.oversub} 倍</b>`) : '',
+      i.oversub ? (en ? `Oversubscribed <b>${esc(i.oversub)}x</b>` : `超額認購 <b>${esc(i.oversub)} 倍</b>`) : '',
       i.raise_m ? `${en ? 'Raising' : '集資'} ${rm(i.raise_m * 1e6)}` : '',
       i.mcap ? `${en ? 'Market cap at listing' : '上市市值'} ${rm(i.mcap)}` : '',
     ].filter(Boolean).join(' · ');
@@ -2599,12 +2630,12 @@ function renderIPO(){
       ${(i.business || i.about) ? `<div class="biz">${esc(i.business ? '業務：' + i.business : i.about)}</div>` : ''}
       ${meta ? `<div class="meta">${meta}</div>` : ''}`;
   };
-  const up = ip.upcoming.slice(0, 6).map(i => `<a class="ipor" href="${KSE(i.code)}" target="_blank" rel="noopener">
+  const up = ip.upcoming.slice(0, 6).map(i => `<a class="ipor" href="${KSE(i.code)}" target="_blank" rel="noopener noreferrer">
       <div class="d"><b>${md(i.listing)}</b>${i.days_to === 0 ? '今天' : i.days_to === 1 ? '明天' : i.days_to + ' 天後'}</div>
       <div>${detail(i)}</div>
       <div class="r"><div class="p">IPO 價</div>
            <div class="c">${i.ipo_price ? 'RM' + ppx(i.ipo_price) : '—'}</div></div></a>`).join('');
-  const rc = ip.recent.filter(i => i.since_ipo != null).slice(0, 4).map(i => `<a class="ipor" href="${KSE(i.code)}" target="_blank" rel="noopener">
+  const rc = ip.recent.filter(i => i.since_ipo != null).slice(0, 4).map(i => `<a class="ipor" href="${KSE(i.code)}" target="_blank" rel="noopener noreferrer">
       <div class="d"><b>${md(i.listing)}</b>上市</div>
       <div>${detail(i)}</div>
       <div class="r"><div class="p">IPO ${ppx(i.ipo_price)}</div>
@@ -2666,26 +2697,26 @@ function renderBrief(){
   const hl = D.highlights || [];
   if(!hl.length){ host.innerHTML = ''; return; }
 
-  let collapsed = false;
-  try { collapsed = localStorage.getItem(BRIEF_KEY) === '1'; } catch(e) {}
+  let collapsed = lsGet(BRIEF_KEY) === '1';
 
   // 資料可能是前一個交易日的（週末、開盤前），所以標題不寫「今日」，
   // 直接標出資料截止時間，每條再各自帶自己的日期。
   // 日期和種類各包一個 span：英文模式逐個文字節點查字典，拆開才各自對得到
   // 英文副標「12 items · as of 2026-09-30」會在連字號處折行、日期斷成兩截：英文模式換成不折行的連字號（U+2011）
   const cut = (D.updated_at || '').slice(0, 10).replace(/-/g, isEn() ? '\u2011' : '-');
+  const biLvl = lv => /^(critical|warn|info|good|bad)$/.test(lv || '') ? lv : '';
   host.innerHTML = `<div class="brief${collapsed ? ' folded' : ''}">
-    <div class="brief-h"><b>重點</b><span>${hl.length} 條 · 截至 ${cut}</span>
+    <div class="brief-h"><b>重點</b><span>${hl.length} 條 · 截至 ${esc(cut)}</span>
       <button class="tog" type="button" aria-expanded="${!collapsed}">${collapsed ? '展開' : '收起'}</button></div>
     <div class="brief-list" ${collapsed ? 'hidden' : ''}>${hl.map((h, i) => `
-      <div class="bi ${h.level} ${i >= BRIEF_TOP && !briefAll ? 'more' : ''}" data-go="${h.symbol}">
+      <div class="bi ${biLvl(h.level)} ${i >= BRIEF_TOP && !briefAll ? 'more' : ''}" data-go="${esc(h.symbol)}">
         <div class="bar"></div>
         <div class="bt">
-          <div class="bw"><b>${nameEn(h.name)}</b> ${h.what}</div>
-          ${h.why && ((h.kind || '').startsWith('類股') || h.level === 'critical') ? `<div class="by">${h.why}</div>` : ''}
-          ${h.when ? `<div class="bwhen"><span>${fmtWhen(h.when)}</span>${h.kind ? ' · <span>' + h.kind + '</span>' : ''}</div>` : ''}
+          <div class="bw"><b>${esc(nameEn(h.name))}</b> ${esc(h.what)}</div>
+          ${h.why && ((h.kind || '').startsWith('類股') || h.level === 'critical') ? `<div class="by">${esc(h.why)}</div>` : ''}
+          ${h.when ? `<div class="bwhen"><span>${esc(fmtWhen(h.when))}</span>${h.kind ? ' · <span>' + esc(h.kind) + '</span>' : ''}</div>` : ''}
         </div>
-        <div class="bn">${h.sector}</div>
+        <div class="bn">${esc(h.sector)}</div>
       </div>`).join('')}
       ${hl.length > BRIEF_TOP ? `<button class="bmore" type="button">${briefAll ? '只看前 ' + BRIEF_TOP + ' 條' : '顯示全部 ' + hl.length + ' 條'}</button>` : ''}
     </div></div>`;
@@ -2702,7 +2733,7 @@ function renderBrief(){
     host.querySelector('.brief').classList.toggle('folded', now);
     t.textContent = now ? '展開' : '收起';
     t.setAttribute('aria-expanded', String(!now));
-    try { localStorage.setItem(BRIEF_KEY, now ? '1' : '0'); } catch(e) {}
+    lsSet(BRIEF_KEY, now ? '1' : '0');
   };
   // 跟分析分頁點一列同一套（openStock）：以前只設 openSym 再重畫，停在「分析」分頁（表格藏起來）
   // 或那一檔不在目前分頁時，桌機上點了什麼都沒發生
@@ -2721,8 +2752,8 @@ function renderPulse(){
   const items = PULSE.map(sym => D.stocks.find(s => s.symbol === sym)).filter(Boolean);
   if(!items.length){ host.innerHTML = ''; return; }
 
-  host.innerHTML = items.map(s => `<div class="pu" data-go="${s.symbol}">
-      <div class="k"><span class="kl">${nameEn(s.name)}</span><span class="ks">${PULSE_SHORT[s.symbol] || nameEn(s.name)}</span></div>
+  host.innerHTML = items.map(s => `<div class="pu" data-go="${esc(s.symbol)}">
+      <div class="k"><span class="kl">${esc(nameEn(s.name))}</span><span class="ks">${esc(PULSE_SHORT[s.symbol] || nameEn(s.name))}</span></div>
       <div class="v">${px(s.price, s.is_index, s.dp)}</div>
       <div class="c ${cls(s.change_pct_1d)}">${pc(s.change_pct_1d)}</div>
     </div>`).join('');
@@ -2736,41 +2767,12 @@ function renderPulse(){
 }
 
 /* ---------- 分析分頁 ----------
-   使用者要的是「把分析報告放進網站」。但直接貼一份寫死的報告，兩週後數字全錯、看起來卻像今天寫的。
-   所以這一頁幾乎全部從 D 現算，資料一更新就跟著變；固定的只有不會過期的說明（怎麼看數字、原則），
-   和一段標了日期的「大環境觀點」（放最後，超過 14 天會自己說可能過時）。
-   英文模式：畫面上每一段中文在 lang-en.js 都有整句對照或樣板規則（「分析分頁」那一段）。
-   帶數字的句子刻意排成固定句型，名稱、標籤、句子各包一個 span——字典是逐個文字節點查的，拆開才各自對得到。 */
-
-// 人工整理的大環境觀點：不會自動更新，所以帶日期。改內容時 lang-en.js 的對照要一起改，不然英文模式會退回機器翻譯。
-// 每一句都要對得到下面列的來源（2026-10-15 逐條對過原文）。來源裡沒有的數字（下次開會的日期、哪一週的金額）
-// 不要寫進來；來源說「有經濟學家預期升息」，就不能寫成「市場預期不動」——這是公開網頁，說法要跟來源一致
-const COMMENTARY = {
-  date: '2026-10-11',
-  points: [
-    '10 年期大馬公債（MGS）殖利率一度升到 4.18%，之後在 4% 左右；主要是跟著全球利率走高（美國升息），不是本地基本面變差。',
-    '殖利率上升，銀行手上的債券出現帳面虧損、壓到資本比率；公債就有 4% 左右的殖利率，銀行股股息的吸引力相對變小。',
-    '外資在賣：9 月下旬一週淨賣馬股 RM4.73 億，預算案前市場仍偏觀望；債市也出現約 RM30 億的外資淨流出。',
-    '隔夜政策利率（OPR）2.75%，自 2025 年 7 月降息後就沒動；國家銀行 11 月開今年最後一次會，有券商預期維持不變，也有愈來愈多經濟學家預期升息。',
-    '上半年 GDP +5.7%，今年前 7 個月通膨平均 1.8%；研究機構認為銀行業基本面仍健康。這一輪比較像估值修正，11 月中下旬的第三季財報是檢驗點。',
-  ],
-  sources: [
-    {t: 'The Edge 10/1：MGS 一度 4.18%、升息預期', u: 'https://theedgemalaysia.com/node/820219'},
-    {t: 'The Star 10/9：殖利率上升對銀行的短期風險', u: 'https://www.thestar.com.my/business/business-news/2026/10/09/rising-bond-yields-pose-short-term-risk-to-banks'},
-    {t: 'The Star 9/28：外資淨賣 RM4.73 億', u: 'https://www.thestar.com.my/business/business-news/2026/09/28/foreign-investors-turn-net-sellers-on-bursa-with-rm4731mil-outflow'},
-    {t: 'Business Today 10/6：預算案前外資賣超', u: 'https://www.businesstoday.com.my/2026/10/06/investors-on-bursa-remain-risk-off-ahead-of-budget-2027-foreign-selling/'},
-    {t: 'Business Today 10/10：外資淨賣債 RM30 億', u: 'https://www.businesstoday.com.my/2026/10/10/foreign-investors-pullout-from-bond-market-with-rm3-billion-net-outflow/'},
-    {t: 'NST 9/4：OPR 維持 2.75%', u: 'https://www.nst.com.my/amp/business/economy/2026/09/1525353/firm-demand-backs-bank-negaras-275pct-opr-hold-experts'},
-    {t: 'NST 9 月：Apex 預期 11 月不動', u: 'https://www.nst.com.my/amp/business/economy/2026/09/1537442/bank-negara-keep-opr-275pct-november-meeting-apex-securities'},
-  ],
-};
-const COMMENTARY_STALE = 14;                     // 天：大環境的數字（殖利率、外資）兩週就會變
+   全部從 D 現算，資料一更新就跟著變；固定的只有不會過期的說明（怎麼看數字、原則）。 */
 
 // 出油率跟個股面板的鮮果串試算共用同一個設定（palm_oer）。試算框每打一個字就存一次，
 // 打到一半的「1」也會被存下來：不在 10–30% 之間的當作沒設，免得算出 RM40 一噸的鮮果串
 function anOer(){
-  let v = NaN;
-  try { v = parseFloat(localStorage.getItem(OER_KEY)); } catch(e) {}
+  const v = parseFloat(lsGet(OER_KEY));
   return v >= 10 && v <= 30 ? +v.toFixed(2) : 18.75;
 }
 // 數字一律寫成 en-US 格式（1,608）：手機語系若用句點或空格分千位，英文字典的樣板就對不到
@@ -2834,27 +2836,6 @@ function reitTier(s){
   return over ? ['warn', '派息高於盈利，要查可分派收入'] : null;
 }
 
-// 列的第二行：標籤（固定排第一個）· P/B · ROE · 股息率 · 派息率 · 距52週高。
-// 缺資料寫「—」而不是省略：少一欄會被誤讀成「沒有派息」。「息」寫全成「股息率」：只寫一個「息」會被看成利率。
-// 距52週高用 data.js 的 off_52w_high，不用盤中現價重算：點開的面板（重點報導「距 52 週高點…」、詳細資料的「距高點」）
-// 用的都是這個數字，同一檔點下去前後要是同一個數。不上紅綠色：它永遠 ≤ 0，紅色不帶任何訊息
-function anMeta(s, chip, withRoe){
-  const f = s.fundamentals || {};
-  const p = v => v == null ? '—' : v.toFixed(1) + '%';
-  const pay = num(f.payout_ratio);
-  return (chip ? `<span class="chip ${chip[0]}">${chip[1]}</span>` : '') +
-    ['P/B ' + (f.pb_ratio || '—'), withRoe ? 'ROE ' + p(num(f.roe)) : '', '股息率 ' + p(num(f.div_yield)),
-     '派息率 ' + (pay == null ? '—' : Math.round(pay) + '%'), '距52週高 ' + pc1(s.off_52w_high)]
-      .filter(Boolean).map(b => `<span>${esc(b)}</span>`).join('');
-}
-function anRow(s, chip, withRoe){
-  const y = ytdOf(s);
-  return `<div class="anr" data-go="${esc(s.symbol)}">
-    <div class="n">${esc(nameEn(s.name))}</div>
-    <div class="r"><span class="k">今年</span><span class="${cls(y && y.ytd)}">${y ? pc1(y.ytd) : '—'}</span></div>
-    <div class="s">${anMeta(s, chip, withRoe)}</div></div>`;
-}
-
 // 點一列：跟在表格裡點那一檔一樣。手機開面板；桌機的詳細資料是表格裡展開的那一列：
 // 現在的分頁就看得到這一檔（從「重點」點進來常是這樣）就留在原分頁只展開，看不到才切到它所在的分頁，再捲過去。
 // 切過去不記成使用者選的分頁，重新整理還是回到原本那頁，跟點市場脈搏一樣
@@ -2902,7 +2883,7 @@ document.getElementById('analysis').addEventListener('click', e => {
    D.epf = {dates: [有 EPF 交易的日子], stocks: [{code, short, name, ev: [[交易日, 淨股數, 估計金額]], pct: [[公告日, 持股%]], kinds: [[公告日, new|ceased]]}]}
    「近 N 日」用的是「EPF 有交易的日子」往回數 N 天：公告晚 2–3 天，用日曆天會把最近幾天算成沒交易 */
 const EPF_WIN_KEY = 'epf_win';
-let epfWin = (() => { try { return +localStorage.getItem(EPF_WIN_KEY) || 5; } catch(e) { return 5; } })();
+let epfWin = +lsGet(EPF_WIN_KEY) || 5;
 let epfOpen = null;                                // 展開明細的那一檔
 
 // tight：上面三格用的短寫法（「+RM10.9億」），手機一格不到 100px
@@ -2995,7 +2976,7 @@ function renderEPF(){
 
 document.getElementById('epf').addEventListener('click', e => {
   const w = e.target.closest('[data-win]');
-  if(w){ epfWin = +w.dataset.win; epfOpen = null; try { localStorage.setItem(EPF_WIN_KEY, epfWin); } catch(_) {} renderEPF(); return; }
+  if(w){ epfWin = +w.dataset.win; epfOpen = null; lsSet(EPF_WIN_KEY, epfWin); renderEPF(); return; }
   const go = e.target.closest('[data-go]');
   if(go){ openStock(go.dataset.go); return; }
   const row = e.target.closest('[data-ep]');
@@ -3060,7 +3041,7 @@ function cryptoCard(s){
     <div class="cx-say">${cryptoSay(s)}</div>
     <div class="ranges">${rng}</div>
     <div class="chart cx-chart"></div>
-    <div class="cx-news"><h4>${L('新聞', 'News')}</h4><div data-cxfeed>${feed(stockArticles(s), L('最近沒有相關新聞。', 'No recent news.'))}</div></div>
+    <div class="cx-news"><h4>${L('新聞', 'News')}</h4><div data-cxfeed>${feed(stockArticles(s), articlesEmpty(s, L('最近沒有相關新聞。', 'No recent news.')))}</div></div>
   </div>`;
 }
 
@@ -3082,7 +3063,7 @@ function renderCrypto(){
     showStockLive(s).then(() => {
       if(activeTab !== '加密') return;
       const box = card.querySelector('[data-cxfeed]');
-      const html = feed(stockArticles(s), L('最近沒有相關新聞。', 'No recent news.'));
+      const html = feed(stockArticles(s), articlesEmpty(s, L('最近沒有相關新聞。', 'No recent news.')));
       if(box && box._html !== html){ box._html = html; box.innerHTML = html; fillZh(box); }
     });
   });
@@ -3221,7 +3202,7 @@ function renderAnalysis(){
   mcard('an-rules', L('新手 5 原則', '5 rules for beginners'), L('買之前看一次', 'Read before you buy'), `<div class="an-txt"><ol class="an-ol q-rules">
     <li>${L('分 3 次買，不要一次買完。', 'Buy in 3 batches, not all at once.')}</li>
     <li>${L('至少買 2–3 檔，不要只押一檔。', 'Hold at least 2–3 names; don\'t bet on just one.')}</li>
-    <li>${L('股息率高不一定好，先看股息有沒有在減少。', 'A high yield isn\'t always good; first check whether the dividend is shrinking.')}${avoid.length ? `<span class="an-live">${L('現在先避開：', 'Avoid for now: ')}${avoid.map(s => nameEn(shortName(s))).join(L('、', ', '))}</span>` : ''}</li>
+    <li>${L('股息率高不一定好，先看股息有沒有在減少。', 'A high yield isn\'t always good; first check whether the dividend is shrinking.')}${avoid.length ? `<span class="an-live">${L('現在先避開：', 'Avoid for now: ')}${avoid.map(s => esc(nameEn(shortName(s)))).join(L('、', ', '))}</span>` : ''}</li>
     <li>${L('除息日之前買，才領得到那一次股息。', 'Buy before the ex-date to receive that dividend.')}</li>
     <li>${L('先留 6 個月生活費，再拿多的錢投資。', 'Keep 6 months of living costs first; invest only the extra.')}</li>
   </ol></div>`, true);
@@ -3254,13 +3235,23 @@ function renderAnalysis(){
   if(foot._html !== fh){ foot._html = fh; foot.innerHTML = fh; }
 }
 
+// 每個分區各自包一層防呆：單一卡片或資料欄位異常時，不拖垮其他分頁
+function safeRender(fn, hostId){
+  try { fn(); }
+  catch(e){
+    console.error('render error:', hostId || fn.name, e);
+    const host = hostId && document.getElementById(hostId);
+    if(host) host.innerHTML = `<div class="an-head"><div>${esc(L('這個區塊暫時無法顯示，其他分頁仍可正常使用。', 'This section could not be displayed; other tabs still work.'))}</div></div>`;
+  }
+}
+
 function render(){
-  renderPulse();
-  renderHeadlines();
-  renderBrief();
-  renderWatch();
-  renderMovers();
-  renderIPO();
+  safeRender(renderPulse, 'pulse');
+  safeRender(renderHeadlines, 'headlines');
+  safeRender(renderBrief, 'brief');
+  safeRender(renderWatch, 'watchnews');
+  safeRender(renderMovers, 'movers');
+  safeRender(renderIPO, 'ipo');
   $('#title').textContent = isEn() ? EN_TITLE : D.title;   // 英文模式的標題固定，不經字典也不經機器翻譯
   $('#updated').textContent = D.updated_at;
   paintFresh();
@@ -3285,7 +3276,7 @@ function render(){
   if(!tabs.some(t => t.t === activeTab)) activeTab = '分析';
   const stockTabs = tabs.filter(t => !t.view);
   const inStocks = stockTabs.some(t => t.t === activeTab);
-  if(inStocks){ try { localStorage.setItem(STAB_KEY, activeTab); } catch(e) {} }
+  if(inStocks) lsSet(STAB_KEY, activeTab);
   const group = inStocks ? '股票' : activeTab;
   const countOf = t => t.secs === null ? pinned.length : D.stocks.filter(s => t.secs.includes(s.sector)).length;
   $('#tabs').innerHTML = GROUPS.map(g =>
@@ -3297,11 +3288,11 @@ function render(){
     `<button class="stab ${t.t === activeTab ? 'on' : ''}" type="button" data-t="${t.t}">${tabName(t.t)}<span class="n">${countOf(t)}</span></button>`).join('') : '';
   const go = (t, top) => {
     if(t === '股票'){
-      let last = ''; try { last = localStorage.getItem(STAB_KEY) || ''; } catch(e) {}
+      const last = lsGet(STAB_KEY) || '';
       t = stockTabs.some(x => x.t === last) ? last : '銀行';
     }
     activeTab = t;
-    try { localStorage.setItem(TAB_KEY, activeTab); } catch(e) {}
+    lsSet(TAB_KEY, activeTab);
     openSym = null;
     render();
     // 換分區回到最上面（底部導覽列的慣例）；換類別不捲，免得看到一半跳走
@@ -3324,69 +3315,74 @@ function render(){
   $('#analysis').hidden = !an;
   $('#epf').hidden = !ep;
   // 速覽只講銀行股與 REIT：市場快訊、重點、漲跌排行、新股這些長區塊先藏起來，其他分頁照常顯示
-  if(an){ renderAnalysis(); return; }
-  if(ep){ renderEPF(); return; }
-  if(cx){ renderCrypto(); return; }
+  if(an){ safeRender(renderAnalysis, 'an-top'); return; }
+  if(ep){ safeRender(renderEPF, 'epf'); return; }
+  if(cx){ safeRender(renderCrypto, 'crypto'); return; }
   if(tab.view === 'market') return;           // 五塊卡片在 render() 開頭已經畫好
-  const groups = [];
-  if(tab.secs === null){
-    groups.push(['最愛', pinned]);
-  } else if(activeTab === '全部'){
-    // 只有「全部」需要把最愛釘到最上面；其他分頁本來就已經聚焦了
-    if(pinned.length) groups.push(['最愛', pinned]);
-    ORDER.forEach(sec => {
-      const list = D.stocks.filter(s => s.sector === sec && !isFav(s.symbol));
-      if(list.length) groups.push([sec, list]);
-    });
-  } else {
-    tab.secs.forEach(sec => {
-      const list = D.stocks.filter(s => s.sector === sec);
-      if(list.length) groups.push([sec, list]);
-    });
-  }
-
-  groups.forEach(([sec, group]) => {
-    let list = group;
-
-    if(sortKey && sec !== '最愛'){
-      const g = COLS.find(c=>c.k===sortKey).sort;
-      list = [...list].sort((a,b)=>{
-        const av=g(a), bv=g(b);
-        if(av==null) return 1; if(bv==null) return -1;
-        return typeof av === 'string' ? sortDir*av.localeCompare(bv,'zh-Hant') : sortDir*(av-bv);
+  try {
+    const groups = [];
+    if(tab.secs === null){
+      groups.push(['最愛', pinned]);
+    } else if(activeTab === '全部'){
+      // 只有「全部」需要把最愛釘到最上面；其他分頁本來就已經聚焦了
+      if(pinned.length) groups.push(['最愛', pinned]);
+      ORDER.forEach(sec => {
+        const list = D.stocks.filter(s => s.sector === sec && !isFav(s.symbol));
+        if(list.length) groups.push([sec, list]);
+      });
+    } else {
+      tab.secs.forEach(sec => {
+        const list = D.stocks.filter(s => s.sector === sec);
+        if(list.length) groups.push([sec, list]);
       });
     }
 
-    const gr = document.createElement('tr');
-    gr.className = 'group';
-    gr.innerHTML = `<td colspan="${COLS.length}">${tabName(sec)}</td>`;
-    body.appendChild(gr);
+    groups.forEach(([sec, group]) => {
+      let list = group;
 
-    list.forEach(s => {
-      const tr = document.createElement('tr');
-      tr.className = 'row' + (openSym===s.symbol ? ' on' : '');
-      tr.innerHTML = COLS.map(c=>`<td class="c-${c.k}">${c.cell(s)}</td>`).join('');
-      tr.onclick = ev => {
-        const star = ev.target.closest('.star');
-        if(star){                              // 點星星只切換最愛，不展開
-          ev.stopPropagation();
-          toggleFav(star.dataset.fav);
-          render();
-          return;
-        }
-        if(isMobile()){ openSheet(s); return; }
-        openSym = openSym === s.symbol ? null : s.symbol;
-        render();
-      };
-      body.appendChild(tr);
-      if(openSym === s.symbol && !isMobile()){
-        const d = detailRow(s);
-        body.appendChild(d);
-        d._redraw();                         // 插入後才畫圖，這樣量得到實際寬度
-        showStockLive(s);                    // 3 分鐘內抓過就直接用快取（已經畫在上面了）
+      if(sortKey && sec !== '最愛'){
+        const g = COLS.find(c=>c.k===sortKey).sort;
+        list = [...list].sort((a,b)=>{
+          const av=g(a), bv=g(b);
+          if(av==null) return 1; if(bv==null) return -1;
+          return typeof av === 'string' ? sortDir*av.localeCompare(bv,'zh-Hant') : sortDir*(av-bv);
+        });
       }
+
+      const gr = document.createElement('tr');
+      gr.className = 'group';
+      gr.innerHTML = `<td colspan="${COLS.length}">${esc(tabName(sec))}</td>`;
+      body.appendChild(gr);
+
+      list.forEach(s => {
+        const tr = document.createElement('tr');
+        tr.className = 'row' + (openSym===s.symbol ? ' on' : '');
+        tr.innerHTML = COLS.map(c=>`<td class="c-${c.k}">${c.cell(s)}</td>`).join('');
+        tr.onclick = ev => {
+          const star = ev.target.closest('.star');
+          if(star){                              // 點星星只切換最愛，不展開
+            ev.stopPropagation();
+            toggleFav(star.dataset.fav);
+            render();
+            return;
+          }
+          if(isMobile()){ openSheet(s); return; }
+          openSym = openSym === s.symbol ? null : s.symbol;
+          render();
+        };
+        body.appendChild(tr);
+        if(openSym === s.symbol && !isMobile()){
+          const d = detailRow(s);
+          body.appendChild(d);
+          d._redraw();                         // 插入後才畫圖，這樣量得到實際寬度
+          showStockLive(s);                    // 3 分鐘內抓過就直接用快取（已經畫在上面了）
+        }
+      });
     });
-  });
+  } catch(e) {
+    console.error('render stocks error:', e);
+    body.innerHTML = `<tr><td colspan="${COLS.length}"><div class="none">${esc(L('股票清單暫時無法顯示，其他分頁仍可正常使用。', 'Stock list could not be displayed; other tabs still work.'))}</div></td></tr>`;
+  }
 }
 
 /* ---------- 點開才翻的內文翻譯 ----------
@@ -3413,13 +3409,13 @@ const POST = [["(外國|海外|外資)(投資者)?(的)?拋售(壓力)?", "外�
 
 const TR_KEY = 'tr_cache';
 function trCache(){
-  try { return JSON.parse(localStorage.getItem(TR_KEY)) || {}; } catch(e) { return {}; }
+  try { return JSON.parse(lsGet(TR_KEY)) || {}; } catch(e) { return {}; }
 }
 function trSave(c){
   try {
     const keys = Object.keys(c);
     if(keys.length > 600) keys.slice(0, keys.length - 600).forEach(k => delete c[k]);   // 標題也存，120 則太快被擠掉
-    localStorage.setItem(TR_KEY, JSON.stringify(c));
+    lsSet(TR_KEY, JSON.stringify(c));
   } catch(e) {}
 }
 const trKey = t => t.length + '|' + t.slice(0, 60) + '|' + t.slice(-30);
@@ -3591,6 +3587,7 @@ function showOriginal(item){
     // 公告標題跟清單一樣先查字典（Substantial shareholder's interest — KWAP），查不到才用 Bursa 的大寫原標題
     const body = bodyEn || bodyZh;
     const dict = d.zh && hasCJK(d.zh) ? toEn(d.zh) : null;
+    const su = safeUrl(d.url);
     dlg.innerHTML = `
       <h5>${body ? '全文' : '原文對照'}
         <button class="x" type="button" aria-label="關閉">&times;</button></h5>
@@ -3599,13 +3596,14 @@ function showOriginal(item){
       ${body ? `<div class="dsec"><div class="k">內文</div>
         <div class="zh">${esc(body).replace(/\n/g, '<br>')}</div></div>` : ''}
       <div class="dfoot"><span>${esc(d.src || '')}</span>
-        ${d.url ? `<a href="${esc(d.url)}" target="_blank" rel="noopener">開啟來源網頁 →</a>` : ''}</div>`;
+        ${su ? `<a href="${esc(su)}" target="_blank" rel="noopener noreferrer">開啟來源網頁 →</a>` : ''}</div>`;
     dlg.scrollTop = 0;
     ovl.classList.add('on');
     return;
   }
 
   const needs = !bodyZh && bodyEn;                          // 要在瀏覽器現翻
+  const su = safeUrl(d.url);
   dlg.innerHTML = `
     <h5>${bodyEn || bodyZh ? '全文' : '原文對照'}
       <button class="x" type="button" aria-label="關閉">&times;</button></h5>
@@ -3619,7 +3617,7 @@ function showOriginal(item){
       ${bodyEn ? `<div class="en" style="font-size:12.5px;color:var(--read);margin-top:7px">
         ${esc(bodyEn).replace(/\n/g, '<br>')}</div>` : ''}</div>
     <div class="dfoot"><span>${esc(d.src || '')}</span>
-      ${d.url ? `<a href="${esc(d.url)}" target="_blank" rel="noopener">開啟來源網頁 →</a>` : ''}</div>`;
+      ${su ? `<a href="${esc(su)}" target="_blank" rel="noopener noreferrer">開啟來源網頁 →</a>` : ''}</div>`;
   ovl.classList.add('on');
 
   if(needs){
@@ -3640,6 +3638,7 @@ function showZhArticle(item){
   const dlg = ovl.querySelector('.dlg');
   const raw = LIVE_BODY.get(d.key) || '';
   const ready = raw ? '' : d.bodyZh || '';                  // 雲端已經整理好的中文內文，不用再轉
+  const su = safeUrl(d.url);
   dlg.innerHTML = `
     <h5>${raw || ready ? '全文' : '報導'} <button class="x" type="button" aria-label="關閉">&times;</button></h5>
     <div class="dsec"><div class="k">標題</div>
@@ -3647,14 +3646,14 @@ function showZhArticle(item){
     ${raw || ready ? `<div class="dsec"><div class="k">內文</div>
       <div class="zh" id="ovl-body"><span class="tload">轉成繁體中文⋯</span></div></div>` : ''}
     <div class="dfoot"><span>${esc(d.src || '')}</span>
-      ${d.url ? `<a href="${esc(d.url)}" target="_blank" rel="noopener">開啟來源網頁 →</a>` : ''}</div>`;
+      ${su ? `<a href="${esc(su)}" target="_blank" rel="noopener noreferrer">開啟來源網頁 →</a>` : ''}</div>`;
   dlg.scrollTop = 0;
   ovl.classList.add('on');
   if(!raw && !ready) return;
   const slot = dlg.querySelector('#ovl-body');
   const paint = (t, note) => {
     if(!slot.isConnected) return;                           // 已經關掉或換成別篇了
-    slot.innerHTML = (note ? `<p class="tfail">${note}</p>` : '') +
+    slot.innerHTML = (note ? `<p class="tfail">${esc(note)}</p>` : '') +
       t.split('\n').map(p => `<p>${esc(p)}</p>`).join('');
   };
   if(ready) return paint(ready);
@@ -3663,8 +3662,15 @@ function showZhArticle(item){
 }
 
 function esc(t){
-  return (t || '').replace(/&/g,'&amp;').replace(/</g,'&lt;')
-                  .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  return String(t ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;')
+                  .replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function safeUrl(u){
+  if(!u || typeof u !== 'string') return '';
+  try {
+    const p = new URL(u.trim());
+    return (p.protocol === 'https:' || p.protocol === 'http:') ? p.href : '';
+  } catch(e) { return ''; }
 }
 const closeOverlay = () => ovl.classList.remove('on');
 
@@ -3692,8 +3698,8 @@ const TICK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
   stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>`;
 function toast(title, sub = '', ms = 5000){
   const el = document.getElementById('toast');
-  el.innerHTML = TICK + `<div><div class="tt">${title}</div>` +
-                 (sub ? `<div class="ts">${sub}</div>` : '') + '</div>';
+  el.innerHTML = TICK + `<div><div class="tt">${esc(title)}</div>` +
+                 (sub ? `<div class="ts">${esc(sub)}</div>` : '') + '</div>';
   el.classList.add('on');
   clearTimeout(el._t);
   el._t = setTimeout(() => el.classList.remove('on'), ms);
@@ -3838,6 +3844,18 @@ function dedupe(list, urlOnly){
 }
 const newest = (list, urlOnly) => dedupe(list, urlOnly).sort((a, b) => tsOf(b) - tsOf(a));
 
+// 單一來源連續失敗 2 次就暫停 60 分鐘（例如被擋 CORS 或長期逾時），避免每次點個股都重試拖慢體驗
+const SRC_FAIL = new Map();                    // sourceKey → {n, until}
+const SRC_COOL_MS = 60 * 60e3;
+const srcBlocked = k => { const s = SRC_FAIL.get(k); return !!(s && s.until > Date.now()); };
+const srcOk = k => SRC_FAIL.delete(k);
+const srcBad = k => {
+  const s = SRC_FAIL.get(k) || {n: 0, until: 0};
+  s.n++;
+  if(s.n >= 2) s.until = Date.now() + SRC_COOL_MS;
+  SRC_FAIL.set(k, s);
+};
+
 /* 大馬三家中文報的搜尋 API（允許跨網域，瀏覽器可以直接打）。
    注意：它們的搜尋是「每個關鍵字都要出現」——寫 A OR B 時 OR 被當停用字丟掉，
    實測「MAYBANK OR ZETRIX」只回同時提到兩家的文章。所以一次只查一個詞。
@@ -3848,43 +3866,68 @@ const SITES = {
   chinapress: {api: 'https://searchapi.chinapress.com.my/full-search', host: 'www.chinapress.com.my', name: '中國報'},
 };
 async function liveSearch(site, kw){
+  if(srcBlocked(site)) throw new Error('來源暫時略過');
   const S = SITES[site];
-  const data = await tfetchJSON(S.api, {method: 'POST', headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({id: 'a1', params: {query_string: kw, query_from: 0}})});
-  return ((data.hits && data.hits.hits) || []).map(h => h._source || {})
-    .filter(x => x.post_id && x.post_title && x.post_date)
-    .map(x => {
-      const url = `https://${S.host}/?p=${x.post_id}`;
-      const body = plain(x.post_content).split('\n').map(p => p.trim()).filter(Boolean).join('\n');
-      if(body) LIVE_BODY.set(url, body);
-      return {title: plain(x.post_title).replace(/\s+/g, ' ').trim(), url, source: S.name,
-              ts: Math.floor(Date.parse(x.post_date) / 1000) || null,   // post_date 是 UTC
-              tax: x.tax || [], lead: body.slice(0, 300), lang: 'zh', live: true};
-    });
+  try {
+    const data = await tfetchJSON(S.api, {method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({id: 'a1', params: {query_string: kw, query_from: 0}})});
+    if(!data || typeof data !== 'object' || (data.hits != null && !Array.isArray(data.hits.hits)))
+      throw new Error('格式異常');
+    srcOk(site);
+    return ((data.hits && data.hits.hits) || []).map(h => h._source || {})
+      .filter(x => x.post_id && x.post_title && x.post_date)
+      .map(x => {
+        const url = `https://${S.host}/?p=${x.post_id}`;
+        const body = plain(x.post_content).split('\n').map(p => p.trim()).filter(Boolean).join('\n');
+        if(body) LIVE_BODY.set(url, body);
+        return {title: plain(x.post_title).replace(/\s+/g, ' ').trim(), url, source: S.name,
+                ts: Math.floor(Date.parse(x.post_date) / 1000) || null,   // post_date 是 UTC
+                tax: x.tax || [], lead: body.slice(0, 300), lang: 'zh', live: true};
+      });
+  } catch(e) {
+    srcBad(site);
+    throw e;
+  }
 }
 // 分類裡有「财经」才算財經新聞（同一個 KLCC 也可能是購物中心的社會新聞）
 const isFin = n => (n.tax || []).some(t => String(t).includes('财经'));
 
 // The Edge 的「Corporate」最新消息：沒有搜尋，但更新最快（約 15 分鐘內）
 async function edgeLatest(){
-  const d = await tfetchJSON('https://theedgemalaysia.com/api/loadMoreCategories?offset=0&categories=corporate');
-  return (d.results || []).filter(x => x.title && x.alias && x.created).map(x => {
-    const body = plain(x.summary || '').trim();
-    return {title: plain(x.title).trim(), body, lead: body.slice(0, 300),
-            url: 'https://theedgemalaysia.com/' + x.alias, source: 'The Edge',
-            ts: Math.floor(x.created / 1000), lang: 'en', live: true};
-  });
+  if(srcBlocked('edge')) throw new Error('來源暫時略過');
+  try {
+    const d = await tfetchJSON('https://theedgemalaysia.com/api/loadMoreCategories?offset=0&categories=corporate');
+    if(!d || !Array.isArray(d.results)) throw new Error('格式異常');
+    srcOk('edge');
+    return d.results.filter(x => x.title && x.alias && x.created).map(x => {
+      const body = plain(x.summary || '').trim();
+      return {title: plain(x.title).trim(), body, lead: body.slice(0, 300),
+              url: 'https://theedgemalaysia.com/' + x.alias, source: 'The Edge',
+              ts: Math.floor(x.created / 1000), lang: 'en', live: true};
+    });
+  } catch(e) {
+    srcBad('edge');
+    throw e;
+  }
 }
 
 // Business Today（WordPress）：可以用關鍵字查。
 // 來源名稱跟 data.js（Google News）的寫法一樣，同一家才不會在清單裡出現兩種名字
 const BT_NAME = 'BusinessToday Malaysia';
 async function btSearch(kw, ms){
-  const list = await tfetchJSON('https://www.businesstoday.com.my/wp-json/wp/v2/posts?per_page=10' +
-    '&_fields=id,date_gmt,title,link' + (kw ? '&search=' + encodeURIComponent(kw) : ''), {}, ms);
-  return (Array.isArray(list) ? list : []).filter(x => x.link && x.title && x.date_gmt).map(x => ({
-    title: plain(x.title.rendered).trim(), url: x.link, source: BT_NAME, lead: '',
-    ts: Math.floor(Date.parse(x.date_gmt + 'Z') / 1000) || null, lang: 'en', live: true}));
+  if(srcBlocked('bt')) throw new Error('來源暫時略過');
+  try {
+    const list = await tfetchJSON('https://www.businesstoday.com.my/wp-json/wp/v2/posts?per_page=10' +
+      '&_fields=id,date_gmt,title,link' + (kw ? '&search=' + encodeURIComponent(kw) : ''), {}, ms);
+    if(!Array.isArray(list)) throw new Error('格式異常');
+    srcOk('bt');
+    return list.filter(x => x.link && x.title && x.date_gmt).map(x => ({
+      title: plain(x.title.rendered).trim(), url: x.link, source: BT_NAME, lead: '',
+      ts: Math.floor(Date.parse(x.date_gmt + 'Z') / 1000) || null, lang: 'en', live: true}));
+  } catch(e) {
+    srcBad('bt');
+    throw e;
+  }
 }
 
 /* ---------- 語言設定：中文／English ----------
@@ -3895,15 +3938,12 @@ async function btSearch(kw, ms){
    字典查不到、又含中文的，攢成一批送 Google 機器翻譯（寫回前核對數字一個都沒變）。
    切回「中文」直接重新載入：畫面上的字已經是英文，沒有英→中的字典可以轉回去。 */
 const LANG_KEY = 'lang';
-// 舊版存的是 zh-Hant／zh-Hans（繁簡切換，已拿掉）：除了 en 一律當中文，
-// 而且順手改寫成 zh——同一個網域的舊分頁或舊版頁面讀到舊值才不會各自解讀。
+// 舊版存的是 zh-Hant／zh-Hans（繁簡切換，已拿掉）：除了 en 一律當中文。
 // 沒選過語言的人（第一次打開）預設英文；按過「中文」的會記住，照舊顯示中文
 let lang = (() => {
-  try {
-    const v = localStorage.getItem(LANG_KEY);
-    if(v && v !== 'en' && v !== 'zh') localStorage.setItem(LANG_KEY, 'zh');
-    return !v || v === 'en' ? 'en' : 'zh';
-  } catch(e) { return 'en'; }
+  const v = lsGet(LANG_KEY);
+  if(v && v !== 'en' && v !== 'zh') lsSet(LANG_KEY, 'zh');
+  return !v || v === 'en' ? 'en' : 'zh';
 })();
 const isEn = () => lang === 'en';
 const EN_TITLE = 'Bursa Daily Tracker';
@@ -3999,7 +4039,7 @@ function nameEn(name){
 const EN_KEY = 'en_cache', EN_CAP = 1500;
 const EN_MEM = new Map();
 function enLoad(){
-  try { for(const [k, v] of Object.entries(JSON.parse(localStorage.getItem(EN_KEY)) || {})) EN_MEM.set(k, v); }
+  try { for(const [k, v] of Object.entries(JSON.parse(lsGet(EN_KEY)) || {})) EN_MEM.set(k, v); }
   catch(e) {}
 }
 function enPersist(){
@@ -4007,7 +4047,7 @@ function enPersist(){
   try {
     const o = {};
     for(const [k, v] of EN_MEM) if(k.length <= 400) o[k] = v;
-    localStorage.setItem(EN_KEY, JSON.stringify(o));
+    lsSet(EN_KEY, JSON.stringify(o));
   } catch(e) {}
 }
 // 數字核對：把兩邊的數字都換算成「量」再比——中文報的「3.96億」機器翻譯會寫成「396 million」，
@@ -4255,7 +4295,7 @@ async function startEnglish(){
 document.querySelectorAll('#lang button').forEach(b => b.onclick = async () => {
   if(b.dataset.l === lang) return;
   lang = b.dataset.l;
-  try { localStorage.setItem(LANG_KEY, lang); } catch(e) {}
+  lsSet(LANG_KEY, lang);
   if(!isEn()){ location.reload(); return; }
   paintLang();
   closeOverlay();                                // 彈窗是中文版排的（「內文（機器翻譯）」「ENGLISH」那幾段），翻成英文也不對，關掉
@@ -4489,9 +4529,9 @@ function showStockLive(s){
   const prev = c ? c.items : [];
   // 開始抓的時間就記下來（見 STOCK_MS）；新的回來之前先沿用上一輪的
   const t = Date.now();
-  stockLive.set(s.symbol, {t, items: prev});
-  const p = fetchStockLive(s, prev, items => {
-    stockLive.set(s.symbol, {t, items});
+  stockLive.set(s.symbol, {t, items: prev, err: false});
+  const p = fetchStockLive(s, prev, (items, err) => {
+    stockLive.set(s.symbol, {t, items, err: !!err});
     paintFeeds(s);
   }).catch(() => {}).finally(() => stockPending.delete(s.symbol));
   stockPending.set(s.symbol, p);
@@ -4516,20 +4556,23 @@ async function fetchStockLive(s, prev, publish){
   const bt = bursa && al[0] ? run(BT_NAME, btSearch(al[0], 6000)) : null;
   const since = Date.now() / 1000 - 90 * 864e2;
   let done = -1;
-  const out = async () => {
-    // 全部失敗（例如訊號斷了）：不要把上一輪抓到的清掉
-    if(![...got.values()].some(Boolean)) return;
+  const out = async (final = false) => {
+    // 全部失敗（例如訊號斷了）：不要把上一輪抓到的清掉，但記錄失敗狀態，若沒任何靜態報導會提示「暫時無法讀取」
+    if(![...got.values()].some(Boolean)){
+      if(final && got.size) publish(prev, true);
+      return;
+    }
     done = got.size;
     // 某個來源這一輪失敗或還沒回來，先沿用它上一輪的那幾則
     const all = [...got.values()].filter(Boolean).flat().concat(prev.filter(n => !got.get(n.source)));
     const keep = dedupe(all).filter(n => (n.ts || 0) > since &&
       (n.lang === 'zh' ? isFin(n) && cnAt(n, s) >= 0 : stockAt(n, s) >= 0));
     await tradTitles(keep);
-    publish(keep);
+    publish(keep, false);
   };
   await cn;
-  await out();
-  if(bt){ await bt; if(got.size > done) await out(); }
+  await out(!bt);
+  if(bt){ await bt; if(got.size > done || ![...got.values()].some(Boolean)) await out(true); }
 }
 
 // 媒體報導 = 雲端資料 + 即時抓到的，照時間排，最多 10 則
@@ -4549,7 +4592,7 @@ function paintFeeds(s){
     return true;
   };
   const paint = root => {
-    const a = put(root, '[data-feed="a"]', feed(stockArticles(s), NO_ARTICLES));
+    const a = put(root, '[data-feed="a"]', feed(stockArticles(s), articlesEmpty(s)));
     const f = put(root, '[data-feed="f"]', feed(groupFilings(s.filings), NO_FILINGS));
     if(!a && !f) return;
     // 使用者切到「原文」的話，新換上的條目也照原文顯示
@@ -4762,27 +4805,16 @@ async function boot(){
     try {
       D = await loadData();
     } catch (e) {
+      const msg = esc(e && e.message ? e.message : String(e));
       document.getElementById('brief').innerHTML =
         '<div class="brief"><div class="bi bad"><div class="bar"></div>' +
         '<div class="bt"><div class="bw">資料載入失敗</div>' +
-        '<div class="by">' + e + '</div></div></div></div>';
+        '<div class="by">' + msg + '</div></div></div></div>';
       return;
     }
   }
   render();
   refreshLive();                               // 即時新聞在背景抓，畫面先出來
-
-  // 重載回來後才報告結果——沒有新資料就照實說，不要假裝更新了
-  let prev = null;
-  try {
-    prev = sessionStorage.getItem('reload_from');
-    sessionStorage.removeItem('reload_from');
-  } catch(e) {}
-  if(prev === null) return;
-  const now = (D.updated_at || '').replace(' (MYT)', '');
-  prev = (prev || '').replace(' (MYT)', '');
-  toast(prev && prev !== now ? '已更新到最新資料' : '已經是最新資料',
-        '資料時間 ' + now);
 }
 boot();
 

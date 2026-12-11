@@ -54,6 +54,8 @@ jobs:
         # 翻譯快取不寫回 main——會跟每日更新和 ./sync.sh 撞在一起。
         # 大部分來源都失敗時 news_job.py 不寫檔（檔案跟上一輪一模一樣，或根本沒有）：
         # 這時不推，上一輪的留在 news 分支上，網頁的「新聞 HH:MM 更新」也不會假裝剛更新過
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [ ! -s _news/news.json ] || cmp -s _news/news.json _news_prev.json; then
             echo "這一輪沒有寫出新的 news.json，不推（news 分支保留上一輪的）"
@@ -66,4 +68,6 @@ jobs:
           git -c user.name="github-actions[bot]" \
               -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
               commit -qm "news $(date -u +%FT%TZ)"
-          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" news
+          AUTH=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $AUTH" \
+              push -qf "https://github.com/${{ github.repository }}.git" news
