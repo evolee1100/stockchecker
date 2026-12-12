@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-12 05:23:00 (MYT)",
+ "updated_at": "2026-12-12 08:51:31 (MYT)",
  "stocks": [
   {
    "symbol": "^KLSE",
@@ -54,7 +54,7 @@
     ],
     [
      "報導",
-     "近三個月 6 則（BernamaBiz、The Sun Malaysia、The Star、BusinessToday Malaysia）。標題見下方清單。"
+     "近三個月 6 則（Traders Union、The Edge Malaysia、BernamaBiz、The Sun Malaysia）。其中 1 則可在站內讀全文中譯，其餘點連結看原文。"
     ],
     [
      "留意",
@@ -108,17 +108,17 @@
    },
    "currency": "MYR",
    "price": 10.0,
-   "prev_close": 9.95,
-   "change_pct_1d": 0.5,
-   "change_pct_5d": -3.47,
-   "change_pct_1m": 0.5,
-   "change_pct_3m": -4.4,
+   "prev_close": 10.0,
+   "change_pct_1d": 0.0,
+   "change_pct_5d": -2.91,
+   "change_pct_1m": 0.91,
+   "change_pct_3m": -3.66,
    "change_pct_1y": -2.53,
    "day_high": 10.02,
    "day_low": 9.95,
-   "volume": 12973500,
-   "avg_volume_20d": 14359430,
-   "volume_ratio": 0.9,
+   "volume": 11529300,
+   "avg_volume_20d": 14852460,
+   "volume_ratio": 0.78,
    "high_52w": 12.42,
    "low_52w": 9.78,
    "off_52w_high": -19.48,
@@ -221,7 +221,7 @@
       "ytd": true
      }
     ],
-    "as_of": "2026-12-10"
+    "as_of": "2026-12-11"
    },
    "dividend": {
     "ttm": 0.64,
@@ -297,7 +297,7 @@
    "digest": [
     [
      "價格",
-     "2026-12-11 收 10.00、單日 +0.50%。一個月 +0.50%，三個月 -4.40%。距 52 週高點 12.42 還有 19.5%。"
+     "2026-12-11 收 10.00、單日 +0.00%。一個月 +0.91%，三個月 -3.66%。距 52 週高點 12.42 還有 19.5%。"
     ],
     [
      "公告",
@@ -305,7 +305,7 @@
     ],
     [
      "報導",
-     "近三個月 6 則，主題集中在併購、評等（Wisevoter、BusinessToday Malaysia、SoyaCincau、kaohoon international）。其中 2 則可在站內讀全文中譯，其餘點連結看原文。"
+     "近三個月 6 則，主題集中在併購（Wisevoter、BusinessToday Malaysia、SoyaCincau、Digg）。其中 2 則可在站內讀全文中譯，其餘點連結看原文。"
     ],
     [
      "數字",
@@ -361,24 +361,24 @@
     "analyst_rating_zh": "買進"
    },
    "currency": "MYR",
-   "price": 4.5,
-   "prev_close": 4.53,
-   "change_pct_1d": -0.66,
-   "change_pct_5d": -4.26,
-   "change_pct_1m": -0.66,
-   "change_pct_3m": -7.22,
-   "change_pct_1y": 1.81,
+   "price": 4.48,
+   "prev_close": 4.5,
+   "change_pct_1d": -0.44,
+   "change_pct_5d": -4.48,
+   "change_pct_1m": -1.1,
+   "change_pct_3m": -6.67,
+   "change_pct_1y": 1.36,
    "day_high": 4.51,
    "day_low": 4.44,
-   "volume": 36599900,
-   "avg_volume_20d": 19976790,
-   "volume_ratio": 1.83,
+   "volume": 15120200,
+   "avg_volume_20d": 20222570,
+   "volume_ratio": 0.75,
    "high_52w": 5.29,
    "low_52w": 4.38,
-   "off_52w_high": -14.93,
+   "off_52w_high": -15.31,
    "at_52w_low": false,
    "ttm_dividend": 0.225,
-   "yield_pct": 5.0,
+   "yield_pct": 5.02,
    "dividends": [
     {
      "date": "2026-03-11",
@@ -390,8 +390,8 @@
     }
    ],
    "market_time": "2026-12-11 16:50",
-   "change_pct_3y": 5.88,
-   "change_pct_5y": 10.29,
+   "change_pct_3y": 5.41,
+   "change_pct_5y": 9.8,
    "buy_zone": {
     "ref": 4.2,
     "tiers": [
@@ -470,12 +470,12 @@
      },
      {
       "y": 2026,
-      "p": 4.49,
-      "d": "2026-01-02",
+      "p": 4.48,
+      "d": "2026-12-11",
       "ytd": true
      }
     ],
-    "as_of": "2026-12-10"
+    "as_of": "2026-12-11"
    },
    "dividend": {
     "ttm": 0.225,
@@ -540,6 +540,10 @@
    },
    "flags": [
     {
+     "level": "warn",
+     "text": "距 52 週高點 -15.3%"
+    },
+    {
      "level": "good",
      "text": "ROE 11.9%"
     }
@@ -547,7 +551,7 @@
    "digest": [
     [
      "價格",
-     "2026-12-11 收 4.50、單日 -0.66%、成交量是均量的 1.8 倍。一個月 -0.66%，三個月 -7.22%。距 52 週高點 5.29 還有 14.9%。"
+     "2026-12-11 收 4.48、單日 -0.44%。一個月 -1.10%，三個月 -6.67%。距 52 週高點 5.29 還有 15.3%。"
     ],
     [
      "公告",
@@ -610,24 +614,24 @@
     "analyst_rating_zh": "買進"
    },
    "currency": "MYR",
-   "price": 7.12,
-   "prev_close": 7.19,
-   "change_pct_1d": -0.97,
-   "change_pct_5d": -3.65,
-   "change_pct_1m": 0.56,
-   "change_pct_3m": -10.1,
-   "change_pct_1y": -10.44,
+   "price": 7.1,
+   "prev_close": 7.12,
+   "change_pct_1d": -0.28,
+   "change_pct_5d": -2.74,
+   "change_pct_1m": 0.14,
+   "change_pct_3m": -8.86,
+   "change_pct_1y": -10.69,
    "day_high": 7.13,
    "day_low": 7.02,
-   "volume": 10990600,
-   "avg_volume_20d": 10402100,
-   "volume_ratio": 1.06,
+   "volume": 12657400,
+   "avg_volume_20d": 10635525,
+   "volume_ratio": 1.19,
    "high_52w": 8.95,
    "low_52w": 6.83,
-   "off_52w_high": -20.45,
+   "off_52w_high": -20.67,
    "at_52w_low": false,
    "ttm_dividend": 0.455,
-   "yield_pct": 6.39,
+   "yield_pct": 6.41,
    "dividends": [
     {
      "date": "2025-12-12",
@@ -647,8 +651,8 @@
     }
    ],
    "market_time": "2026-12-11 16:53",
-   "change_pct_3y": 22.76,
-   "change_pct_5y": 33.83,
+   "change_pct_3y": 22.41,
+   "change_pct_5y": 33.46,
    "buy_zone": {
     "ref": 6.51,
     "tiers": [
@@ -732,7 +736,7 @@
       "ytd": true
      }
     ],
-    "as_of": "2026-12-10"
+    "as_of": "2026-12-11"
    },
    "dividend": {
     "ttm": 0.455,
@@ -799,7 +803,7 @@
    "flags": [
     {
      "level": "warn",
-     "text": "距 52 週高點 -20.4%"
+     "text": "距 52 週高點 -20.7%"
     },
     {
      "level": "info",
@@ -809,7 +813,7 @@
    "digest": [
     [
      "價格",
-     "2026-12-11 收 7.12、單日 -0.97%。一個月 +0.56%，其中 2026-12-11 除息 0.055 佔約 0.8 個百分點，不是實際下跌，三個月 -10.10%。距 52 週高點 8.95 還有 20.4%。"
+     "2026-12-11 收 7.10、單日 -0.28%。一個月 +0.14%，其中 2026-12-11 除息 0.055 佔約 0.8 個百分點，不是實際下跌，三個月 -8.86%。距 52 週高點 8.95 還有 20.7%。"
     ],
     [
      "公告",
@@ -817,7 +821,7 @@
     ],
     [
      "報導",
-     "近三個月 6 則，主題集中在派息、評等（ad-hoc-news.de、The Star、NST、BusinessToday Malaysia）。其中 2 則可在站內讀全文中譯，其餘點連結看原文。"
+     "近三個月 6 則，主題集中在派息、評等（ad-hoc-news.de、The Star、NST、BusinessToday Malaysia）。其中 3 則可在站內讀全文中譯，其餘點連結看原文。"
     ],
     [
      "數字",
@@ -874,24 +878,24 @@
     "analyst_rating_zh": "強力買進"
    },
    "currency": "MYR",
-   "price": 20.8,
-   "prev_close": 20.74,
-   "change_pct_1d": 0.29,
-   "change_pct_5d": -2.35,
-   "change_pct_1m": -3.17,
-   "change_pct_3m": -11.86,
-   "change_pct_1y": -3.7,
+   "price": 20.5,
+   "prev_close": 20.8,
+   "change_pct_1d": -1.44,
+   "change_pct_5d": -2.19,
+   "change_pct_1m": -4.65,
+   "change_pct_3m": -11.18,
+   "change_pct_1y": -5.09,
    "day_high": 20.8,
    "day_low": 20.46,
-   "volume": 1227800,
-   "avg_volume_20d": 906640,
-   "volume_ratio": 1.35,
+   "volume": 1450200,
+   "avg_volume_20d": 932420,
+   "volume_ratio": 1.56,
    "high_52w": 25.8,
    "low_52w": 20.46,
-   "off_52w_high": -19.38,
-   "at_52w_low": false,
+   "off_52w_high": -20.54,
+   "at_52w_low": true,
    "ttm_dividend": 1.1,
-   "yield_pct": 5.29,
+   "yield_pct": 5.37,
    "dividends": [
     {
      "date": "2026-03-13",
@@ -903,15 +907,15 @@
     }
    ],
    "market_time": "2026-12-11 16:59",
-   "change_pct_3y": 9.59,
-   "change_pct_5y": 10.29,
+   "change_pct_3y": 8.01,
+   "change_pct_5y": 8.7,
    "buy_zone": {
     "ref": 19.1,
     "tiers": [
      {
       "k": "一年低點",
-      "p": 20.7,
-      "d": "2026-12-08"
+      "p": 20.5,
+      "d": "2026-12-11"
      },
      {
       "k": "近三年低點中位數",
@@ -983,12 +987,12 @@
      },
      {
       "y": 2026,
-      "p": 20.7,
-      "d": "2026-12-08",
+      "p": 20.5,
+      "d": "2026-12-11",
       "ytd": true
      }
     ],
-    "as_of": "2026-12-10"
+    "as_of": "2026-12-11"
    },
    "dividend": {
     "ttm": 1.1,
@@ -1053,8 +1057,8 @@
    },
    "flags": [
     {
-     "level": "warn",
-     "text": "距 52 週高點 -19.4%"
+     "level": "bad",
+     "text": "創 52 週新低"
     },
     {
      "level": "good",
@@ -1064,7 +1068,7 @@
    "digest": [
     [
      "價格",
-     "2026-12-11 收 20.80、單日 +0.29%。一個月 -3.17%，三個月 -11.86%。距 52 週高點 25.80 還有 19.4%。"
+     "2026-12-11 收 20.50、單日 -1.44%、創 52 週新低。一個月 -4.65%，三個月 -11.18%。距 52 週高點 25.80 還有 20.5%。"
     ],
     [
      "公告",
@@ -1080,7 +1084,7 @@
     ],
     [
      "留意",
-     "下次財報 2027-02-23。"
+     "創 12/3–12/11新低；下次財報 2027-02-23。"
     ]
    ]
   },
@@ -1127,24 +1131,24 @@
     "analyst_rating_zh": "買進"
    },
    "currency": "MYR",
-   "price": 7.19,
-   "prev_close": 7.16,
-   "change_pct_1d": 0.42,
-   "change_pct_5d": -6.01,
-   "change_pct_1m": -4.64,
-   "change_pct_3m": -11.56,
-   "change_pct_1y": -4.01,
+   "price": 7.13,
+   "prev_close": 7.19,
+   "change_pct_1d": -0.83,
+   "change_pct_5d": -6.92,
+   "change_pct_1m": -5.31,
+   "change_pct_3m": -9.75,
+   "change_pct_1y": -4.81,
    "day_high": 7.18,
    "day_low": 7.12,
-   "volume": 6095600,
-   "avg_volume_20d": 17784695,
-   "volume_ratio": 0.34,
+   "volume": 6425900,
+   "avg_volume_20d": 17398580,
+   "volume_ratio": 0.37,
    "high_52w": 8.94,
    "low_52w": 7.1,
-   "off_52w_high": -19.57,
-   "at_52w_low": false,
+   "off_52w_high": -20.25,
+   "at_52w_low": true,
    "ttm_dividend": 0.5,
-   "yield_pct": 6.95,
+   "yield_pct": 7.01,
    "dividends": [
     {
      "date": "2026-03-13",
@@ -1156,15 +1160,15 @@
     }
    ],
    "market_time": "2026-12-11 16:53",
-   "change_pct_3y": 32.66,
-   "change_pct_5y": 35.66,
+   "change_pct_3y": 31.55,
+   "change_pct_5y": 34.53,
    "buy_zone": {
     "ref": 6.19,
     "tiers": [
      {
       "k": "一年低點",
-      "p": 7.15,
-      "d": "2026-10-08"
+      "p": 7.13,
+      "d": "2026-12-11"
      },
      {
       "k": "近三年低點中位數",
@@ -1236,12 +1240,12 @@
      },
      {
       "y": 2026,
-      "p": 7.15,
-      "d": "2026-10-08",
+      "p": 7.13,
+      "d": "2026-12-11",
       "ytd": true
      }
     ],
-    "as_of": "2026-12-10"
+    "as_of": "2026-12-11"
    },
    "dividend": {
     "ttm": 0.5,
@@ -1306,8 +1310,8 @@
    },
    "flags": [
     {
-     "level": "warn",
-     "text": "距 52 週高點 -19.6%"
+     "level": "bad",
+     "text": "創 52 週新低"
     },
     {
      "level": "good",
@@ -1317,7 +1321,7 @@
    "digest": [
     [
      "價格",
-     "2026-12-11 收 7.19、單日 +0.42%。一個月 -4.64%，三個月 -11.56%。距 52 週高點 8.94 還有 19.6%。"
+     "2026-12-11 收 7.13、單日 -0.83%、創 52 週新低。一個月 -5.31%，三個月 -9.75%。距 52 週高點 8.94 還有 20.2%。"
     ],
     [
      "公告",
@@ -1333,7 +1337,7 @@
     ],
     [
      "留意",
-     "P/B 低於 1 但 ROE 有雙位數，估值與獲利不同步；下次財報 2027-02-26。"
+     "創 12/3–12/11新低；P/B 低於 1 但 ROE 有雙位數，估值與獲利不同步；下次財報 2027-02-26。"
     ]
    ]
   },
@@ -1381,17 +1385,17 @@
    },
    "currency": "MYR",
    "price": 16.98,
-   "prev_close": 16.94,
-   "change_pct_1d": 0.24,
-   "change_pct_5d": -1.05,
-   "change_pct_1m": -2.86,
-   "change_pct_3m": -10.35,
+   "prev_close": 16.98,
+   "change_pct_1d": 0.0,
+   "change_pct_5d": -0.12,
+   "change_pct_1m": -3.19,
+   "change_pct_3m": -9.68,
    "change_pct_1y": -6.5,
    "day_high": 17.0,
    "day_low": 16.92,
-   "volume": 156700,
-   "avg_volume_20d": 77065,
-   "volume_ratio": 2.03,
+   "volume": 0,
+   "avg_volume_20d": 82650,
+   "volume_ratio": 0.0,
    "high_52w": 23.1,
    "low_52w": 16.7,
    "off_52w_high": -26.49,
@@ -1494,7 +1498,7 @@
       "ytd": true
      }
     ],
-    "as_of": "2026-12-10"
+    "as_of": "2026-12-11"
    },
    "dividend": {
     "ttm": 0.79,
@@ -1563,10 +1567,6 @@
      "text": "距 52 週高點 -26.5%"
     },
     {
-     "level": "warn",
-     "text": "成交量放大 2.0x"
-    },
-    {
      "level": "good",
      "text": "P/B 0.55（低於帳面淨值）"
     }
@@ -1574,7 +1574,7 @@
    "digest": [
     [
      "價格",
-     "2026-12-11 收 16.98、單日 +0.24%、成交量是均量的 2.0 倍。一個月 -2.86%，三個月 -10.35%。距 52 週高點 23.10 還有 26.5%。"
+     "2026-12-11 收 16.98、單日 +0.00%。一個月 -3.19%，三個月 -9.68%。距 52 週高點 23.10 還有 26.5%。"
     ],
     [
      "公告",
@@ -1613,7 +1613,7 @@
    "fundamentals": {
     "market_cap": "20.78B",
     "pe_ratio": "9.83",
-    "forward_pe": "9.50",
+    "forward_pe": "9.42",
     "eps": "0.64",
     "dps": "0.35",
     "div_yield": "5.58%",
@@ -1623,10 +1623,10 @@
     "analyst_rating": "Strong Buy",
     "analyst_target": "7.32 (+16.76%)",
     "beta": "-0.03",
-    "pb_ratio": "0.97",
-    "ptbv_ratio": "0.99",
-    "ps_ratio": "4.13",
-    "peg_ratio": "1.74",
+    "pb_ratio": "0.96",
+    "ptbv_ratio": "0.98",
+    "ps_ratio": "4.10",
+    "peg_ratio": "1.73",
     "book_value": "21.59B",
     "bvps": "6.53",
     "roe": "9.89%",
@@ -1638,24 +1638,24 @@
     "analyst_rating_zh": "強力買進"
    },
    "currency": "MYR",
-   "price": 6.32,
-   "prev_close": 6.5,
-   "change_pct_1d": -2.77,
-   "change_pct_5d": -7.87,
-   "change_pct_1m": -5.39,
-   "change_pct_3m": -7.6,
-   "change_pct_1y": 3.27,
+   "price": 6.27,
+   "prev_close": 6.32,
+   "change_pct_1d": -0.79,
+   "change_pct_5d": -7.66,
+   "change_pct_1m": -4.86,
+   "change_pct_3m": -5.29,
+   "change_pct_1y": 2.45,
    "day_high": 6.32,
    "day_low": 6.23,
-   "volume": 3530600,
-   "avg_volume_20d": 8420680,
-   "volume_ratio": 0.42,
+   "volume": 12743500,
+   "avg_volume_20d": 8455915,
+   "volume_ratio": 1.51,
    "high_52w": 7.37,
    "low_52w": 5.99,
-   "off_52w_high": -14.25,
+   "off_52w_high": -14.93,
    "at_52w_low": false,
    "ttm_dividend": 0.375,
-   "yield_pct": 5.93,
+   "yield_pct": 5.98,
    "dividends": [
     {
      "date": "2026-06-15",
@@ -1667,8 +1667,8 @@
     }
    ],
    "market_time": "2026-12-11 16:59",
-   "change_pct_3y": 56.82,
-   "change_pct_5y": 99.37,
+   "change_pct_3y": 55.58,
+   "change_pct_5y": 97.79,
    "buy_zone": {
     "ref": 5.01,
     "tiers": [
@@ -1752,7 +1752,7 @@
       "ytd": true
      }
     ],
-    "as_of": "2026-12-10"
+    "as_of": "2026-12-11"
    },
    "dividend": {
     "ttm": 0.375,
@@ -1817,12 +1817,8 @@
    },
    "flags": [
     {
-     "level": "bad",
-     "text": "單日 -2.77%"
-    },
-    {
      "level": "good",
-     "text": "P/B 0.97（低於帳面淨值）"
+     "text": "P/B 0.96（低於帳面淨值）"
     },
     {
      "level": "info",
@@ -1832,7 +1828,7 @@
    "digest": [
     [
      "價格",
-     "2026-12-11 收 6.32、單日 -2.77%。一個月 -5.39%，其中 2026-12-10 除息 0.15 佔約 2.4 個百分點，不是實際下跌，三個月 -7.60%。距 52 週高點 7.37 還有 14.2%。"
+     "2026-12-11 收 6.27、單日 -0.79%。一個月 -4.86%，其中 2026-12-10 除息 0.15 佔約 2.4 個百分點，不是實際下跌，三個月 -5.29%。距 52 週高點 7.37 還有 14.9%。"
     ],
     [
      "公告",
@@ -1840,11 +1836,11 @@
     ],
     [
      "報導",
-     "近三個月 6 則，主題集中在業績、派息、營運（The Edge Malaysia、Prestige Online Singapore、The Star、TradingView）。其中 2 則可在站內讀全文中譯，其餘點連結看原文。"
+     "近三個月 6 則，主題集中在業績、派息（The Edge Malaysia、Prestige Online Singapore、The Star、TradingView）。其中 2 則可在站內讀全文中譯，其餘點連結看原文。"
     ],
     [
      "數字",
-     "P/B 0.97、P/E 9.83、ROE 9.89%、殖利率 5.58%、派息率 54.88%、每股淨值 6.53、分析師目標價 7.32 (+16.76%)。"
+     "P/B 0.96、P/E 9.83、ROE 9.89%、殖利率 5.58%、派息率 54.88%、每股淨值 6.53、分析師目標價 7.32 (+16.76%)。"
     ],
     [
      "留意",
@@ -1896,17 +1892,17 @@
    },
    "currency": "MYR",
    "price": 4.52,
-   "prev_close": 4.59,
-   "change_pct_1d": -1.53,
-   "change_pct_5d": -4.24,
-   "change_pct_1m": -1.95,
-   "change_pct_3m": -7.94,
+   "prev_close": 4.52,
+   "change_pct_1d": 0.0,
+   "change_pct_5d": -3.62,
+   "change_pct_1m": -1.74,
+   "change_pct_3m": -6.22,
    "change_pct_1y": -2.38,
    "day_high": 4.59,
    "day_low": 4.48,
-   "volume": 391800,
-   "avg_volume_20d": 690800,
-   "volume_ratio": 0.57,
+   "volume": 0,
+   "avg_volume_20d": 683625,
+   "volume_ratio": 0.0,
    "high_52w": 5.59,
    "low_52w": 4.45,
    "off_52w_high": -19.14,
@@ -2013,7 +2009,7 @@
       "ytd": true
      }
     ],
-    "as_of": "2026-12-10"
+    "as_of": "2026-12-11"
    },
    "dividend": {
     "ttm": 0.2162,
@@ -2093,7 +2089,7 @@
    "digest": [
     [
      "價格",
-     "2026-12-11 收 4.52、單日 -1.53%。一個月 -1.95%，其中 2026-12-10 除息 0.1188 佔約 2.6 個百分點，不是實際下跌，三個月 -7.94%。距 52 週高點 5.59 還有 19.1%。"
+     "2026-12-11 收 4.52、單日 +0.00%。一個月 -1.74%，其中 2026-12-10 除息 0.1188 佔約 2.6 個百分點，不是實際下跌，三個月 -6.22%。距 52 週高點 5.59 還有 19.1%。"
     ],
     [
      "公告",
@@ -2101,7 +2097,7 @@
     ],
     [
      "報導",
-     "近三個月 6 則，主題集中在業績、派息（The Malaysian Reserve、The Edge Malaysia、NST、The Star）。其中 1 則可在站內讀全文中譯，其餘點連結看原文。"
+     "近三個月 6 則，主題集中在業績、派息（The Edge Malaysia、NST、The Star、BusinessToday Malaysia）。其中 2 則可在站內讀全文中譯，其餘點連結看原文。"
     ],
     [
      "數字",
@@ -2157,24 +2153,24 @@
     "analyst_rating_zh": "中立"
    },
    "currency": "MYR",
-   "price": 1.85,
+   "price": 1.86,
    "prev_close": 1.85,
-   "change_pct_1d": 0.0,
-   "change_pct_5d": -2.63,
-   "change_pct_1m": -2.12,
-   "change_pct_3m": -11.48,
-   "change_pct_1y": -20.26,
+   "change_pct_1d": 0.54,
+   "change_pct_5d": -1.59,
+   "change_pct_1m": -1.59,
+   "change_pct_3m": -11.0,
+   "change_pct_1y": -19.83,
    "day_high": 1.86,
    "day_low": 1.84,
-   "volume": 843100,
-   "avg_volume_20d": 1070930,
-   "volume_ratio": 0.79,
+   "volume": 1753100,
+   "avg_volume_20d": 1071500,
+   "volume_ratio": 1.64,
    "high_52w": 2.55,
    "low_52w": 1.81,
-   "off_52w_high": -27.45,
+   "off_52w_high": -27.06,
    "at_52w_low": false,
    "ttm_dividend": 0.1445,
-   "yield_pct": 7.81,
+   "yield_pct": 7.77,
    "dividends": [
     {
      "date": "2025-12-12",
@@ -2186,8 +2182,8 @@
     }
    ],
    "market_time": "2026-12-11 16:58",
-   "change_pct_3y": -15.91,
-   "change_pct_5y": -35.31,
+   "change_pct_3y": -15.45,
+   "change_pct_5y": -34.97,
    "buy_zone": {
     "ref": 2.2,
     "tiers": [
@@ -2271,7 +2267,7 @@
       "ytd": true
      }
     ],
-    "as_of": "2026-12-10"
+    "as_of": "2026-12-11"
    },
    "dividend": {
     "ttm": 0.1445,
@@ -2337,7 +2333,7 @@
    "flags": [
     {
      "level": "warn",
-     "text": "距 52 週高點 -27.4%"
+     "text": "距 52 週高點 -27.1%"
     },
     {
      "level": "good",
@@ -2351,7 +2347,7 @@
    "digest": [
     [
      "價格",
-     "2026-12-11 收 1.85、單日 +0.00%。一個月 -2.12%，三個月 -11.48%。距 52 週高點 2.55 還有 27.4%。"
+     "2026-12-11 收 1.86、單日 +0.54%。一個月 -1.59%，三個月 -11.00%。距 52 週高點 2.55 還有 27.1%。"
     ],
     [
      "公告",
@@ -2359,7 +2355,7 @@
     ],
     [
      "報導",
-     "近三個月 6 則，主題集中在業績、派息、人事（BusinessToday Malaysia、www.marketscreener、The Sun Malaysia、NST）。其中 1 則可在站內讀全文中譯，其餘點連結看原文。"
+     "近三個月 6 則，主題集中在業績、派息、人事（The Malaysian Reserve、www.marketscreener、NST、The Star）。標題見下方清單。"
     ],
     [
      "數字",
@@ -2416,15 +2412,15 @@
    "price": 1.93,
    "prev_close": 1.93,
    "change_pct_1d": 0.0,
-   "change_pct_5d": -2.53,
-   "change_pct_1m": -2.53,
-   "change_pct_3m": -5.39,
+   "change_pct_5d": -3.02,
+   "change_pct_1m": -1.53,
+   "change_pct_3m": -4.93,
    "change_pct_1y": -14.22,
    "day_high": 1.93,
    "day_low": 1.92,
-   "volume": 132400,
-   "avg_volume_20d": 474655,
-   "volume_ratio": 0.28,
+   "volume": 381600,
+   "avg_volume_20d": 463395,
+   "volume_ratio": 0.82,
    "high_52w": 2.82,
    "low_52w": 1.88,
    "off_52w_high": -31.56,
@@ -2523,7 +2519,7 @@
       "ytd": true
      }
     ],
-    "as_of": "2026-12-10"
+    "as_of": "2026-12-11"
    },
    "dividend": {
     "ttm": 0.0853,
@@ -2602,7 +2598,7 @@
    "digest": [
     [
      "價格",
-     "2026-12-11 收 1.93、單日 +0.00%。一個月 -2.53%，三個月 -5.39%。距 52 週高點 2.82 還有 31.6%。"
+     "2026-12-11 收 1.93、單日 +0.00%。一個月 -1.53%，三個月 -4.93%。距 52 週高點 2.82 還有 31.6%。"
     ],
     [
      "公告",
@@ -2664,24 +2660,24 @@
     "analyst_rating_zh": "中立"
    },
    "currency": "MYR",
-   "price": 0.49,
-   "prev_close": 0.48,
-   "change_pct_1d": 2.08,
-   "change_pct_5d": -4.85,
-   "change_pct_1m": -3.92,
-   "change_pct_3m": -14.04,
-   "change_pct_1y": -30.0,
+   "price": 0.485,
+   "prev_close": 0.49,
+   "change_pct_1d": -1.02,
+   "change_pct_5d": -3.96,
+   "change_pct_1m": -3.96,
+   "change_pct_3m": -13.39,
+   "change_pct_1y": -30.71,
    "day_high": 0.49,
    "day_low": 0.48,
-   "volume": 2304500,
-   "avg_volume_20d": 2800650,
-   "volume_ratio": 0.82,
+   "volume": 3514600,
+   "avg_volume_20d": 2861735,
+   "volume_ratio": 1.23,
    "high_52w": 0.785,
    "low_52w": 0.46,
-   "off_52w_high": -37.58,
+   "off_52w_high": -38.22,
    "at_52w_low": false,
    "ttm_dividend": 0.0208,
-   "yield_pct": 4.24,
+   "yield_pct": 4.29,
    "dividends": [
     {
      "date": "2026-03-11",
@@ -2693,8 +2689,8 @@
     }
    ],
    "market_time": "2026-12-11 16:50",
-   "change_pct_3y": -30.99,
-   "change_pct_5y": -5.77,
+   "change_pct_3y": -31.69,
+   "change_pct_5y": -6.73,
    "buy_zone": {
     "ref": 0.665,
     "tiers": [
@@ -2778,7 +2774,7 @@
       "ytd": true
      }
     ],
-    "as_of": "2026-12-10"
+    "as_of": "2026-12-11"
    },
    "dividend": {
     "ttm": 0.0208,
@@ -2845,11 +2841,7 @@
    "flags": [
     {
      "level": "warn",
-     "text": "距 52 週高點 -37.6%"
-    },
-    {
-     "level": "good",
-     "text": "單日 +2.08%"
+     "text": "距 52 週高點 -38.2%"
     },
     {
      "level": "good",
@@ -2867,7 +2859,7 @@
    "digest": [
     [
      "價格",
-     "2026-12-11 收 0.490、單日 +2.08%。一個月 -3.92%，三個月 -14.04%。距 52 週高點 0.785 還有 37.6%。"
+     "2026-12-11 收 0.485、單日 -1.02%。一個月 -3.96%，三個月 -13.39%。距 52 週高點 0.785 還有 38.2%。"
     ],
     [
      "公告",
@@ -2930,24 +2922,24 @@
     "analyst_rating_zh": "強力買進"
    },
    "currency": "MYR",
-   "price": 0.57,
-   "prev_close": 0.565,
-   "change_pct_1d": 0.88,
-   "change_pct_5d": 2.7,
-   "change_pct_1m": -0.87,
-   "change_pct_3m": -14.29,
-   "change_pct_1y": -26.45,
+   "price": 0.565,
+   "prev_close": 0.57,
+   "change_pct_1d": -0.88,
+   "change_pct_5d": 1.8,
+   "change_pct_1m": 0.89,
+   "change_pct_3m": -15.04,
+   "change_pct_1y": -27.1,
    "day_high": 0.57,
    "day_low": 0.56,
-   "volume": 184300,
-   "avg_volume_20d": 996190,
-   "volume_ratio": 0.19,
+   "volume": 244900,
+   "avg_volume_20d": 921240,
+   "volume_ratio": 0.27,
    "high_52w": 0.815,
    "low_52w": 0.53,
-   "off_52w_high": -30.06,
+   "off_52w_high": -30.67,
    "at_52w_low": false,
    "ttm_dividend": 0.0616,
-   "yield_pct": 10.81,
+   "yield_pct": 10.9,
    "dividends": [
     {
      "date": "2026-02-09",
@@ -2959,8 +2951,8 @@
     }
    ],
    "market_time": "2026-12-11 16:50",
-   "change_pct_3y": -26.45,
-   "change_pct_5y": -37.02,
+   "change_pct_3y": -27.1,
+   "change_pct_5y": -37.57,
    "buy_zone": {
     "ref": 0.735,
     "tiers": [
@@ -3044,7 +3036,7 @@
       "ytd": true
      }
     ],
-    "as_of": "2026-12-10"
+    "as_of": "2026-12-11"
    },
    "dividend": {
     "ttm": 0.0616,
@@ -3110,7 +3102,7 @@
    "flags": [
     {
      "level": "warn",
-     "text": "距 52 週高點 -30.1%"
+     "text": "距 52 週高點 -30.7%"
     },
     {
      "level": "good",
@@ -3128,7 +3120,7 @@
    "digest": [
     [
      "價格",
-     "2026-12-11 收 0.570、單日 +0.88%。一個月 -0.87%，三個月 -14.29%。距 52 週高點 0.815 還有 30.1%。"
+     "2026-12-11 收 0.565、單日 -0.88%。一個月 +0.89%，三個月 -15.04%。距 52 週高點 0.815 還有 30.7%。"
     ],
     [
      "公告",
@@ -3194,15 +3186,15 @@
    "price": 2.69,
    "prev_close": 2.69,
    "change_pct_1d": 0.0,
-   "change_pct_5d": -1.47,
-   "change_pct_1m": 0.75,
+   "change_pct_5d": -0.74,
+   "change_pct_1m": -1.1,
    "change_pct_3m": -2.54,
    "change_pct_1y": 2.28,
    "day_high": 2.69,
    "day_low": 2.64,
-   "volume": 3511000,
-   "avg_volume_20d": 1704460,
-   "volume_ratio": 2.06,
+   "volume": 0,
+   "avg_volume_20d": 1826405,
+   "volume_ratio": 0.0,
    "high_52w": 3.16,
    "low_52w": 2.1,
    "off_52w_high": -14.87,
@@ -3313,7 +3305,7 @@
       "ytd": true
      }
     ],
-    "as_of": "2026-12-10"
+    "as_of": "2026-12-11"
    },
    "dividend": {
     "ttm": 0.1392,
@@ -3380,10 +3372,6 @@
    },
    "flags": [
     {
-     "level": "warn",
-     "text": "成交量放大 2.1x"
-    },
-    {
      "level": "good",
      "text": "ROE 15.4%"
     },
@@ -3395,7 +3383,7 @@
    "digest": [
     [
      "價格",
-     "2026-12-11 收 2.69、單日 +0.00%、成交量是均量的 2.1 倍。一個月 +0.75%，其中 2026-11-13 除息 0.0351 佔約 1.3 個百分點，不是實際下跌，三個月 -2.54%。距 52 週高點 3.16 還有 14.9%。"
+     "2026-12-11 收 2.69、單日 +0.00%。一個月 -1.10%，其中 2026-11-13 除息 0.0351 佔約 1.3 個百分點，不是實際下跌，三個月 -2.54%。距 52 週高點 3.16 還有 14.9%。"
     ],
     [
      "公告",
@@ -3459,17 +3447,17 @@
    },
    "currency": "MYR",
    "price": 1.56,
-   "prev_close": 1.55,
-   "change_pct_1d": 0.65,
+   "prev_close": 1.56,
+   "change_pct_1d": 0.0,
    "change_pct_5d": -2.5,
-   "change_pct_1m": 1.96,
-   "change_pct_3m": 0.0,
+   "change_pct_1m": -0.64,
+   "change_pct_3m": 1.96,
    "change_pct_1y": -9.83,
    "day_high": 1.59,
    "day_low": 1.53,
-   "volume": 2395100,
-   "avg_volume_20d": 766195,
-   "volume_ratio": 3.13,
+   "volume": 0,
+   "avg_volume_20d": 838570,
+   "volume_ratio": 0.0,
    "high_52w": 2.03,
    "low_52w": 1.51,
    "off_52w_high": -23.15,
@@ -3572,7 +3560,7 @@
       "ytd": true
      }
     ],
-    "as_of": "2026-12-10"
+    "as_of": "2026-12-11"
    },
    "dividend": {
     "ttm": 0.102,
@@ -3640,16 +3628,12 @@
     {
      "level": "warn",
      "text": "距 52 週高點 -23.1%"
-    },
-    {
-     "level": "warn",
-     "text": "成交量放大 3.1x"
     }
    ],
    "digest": [
     [
      "價格",
-     "2026-12-11 收 1.56、單日 +0.65%、成交量是均量的 3.1 倍。一個月 +1.96%，三個月 +0.00%。距 52 週高點 2.03 還有 23.1%。"
+     "2026-12-11 收 1.56、單日 +0.00%。一個月 -0.64%，三個月 +1.96%。距 52 週高點 2.03 還有 23.1%。"
     ],
     [
      "公告",
@@ -3712,17 +3696,17 @@
    },
    "currency": "MYR",
    "price": 1.77,
-   "prev_close": 1.74,
-   "change_pct_1d": 1.72,
+   "prev_close": 1.77,
+   "change_pct_1d": 0.0,
    "change_pct_5d": 1.14,
-   "change_pct_1m": 1.72,
-   "change_pct_3m": -3.28,
+   "change_pct_1m": 2.31,
+   "change_pct_3m": -0.56,
    "change_pct_1y": -9.69,
    "day_high": 1.77,
    "day_low": 1.73,
-   "volume": 830500,
-   "avg_volume_20d": 691995,
-   "volume_ratio": 1.2,
+   "volume": 0,
+   "avg_volume_20d": 722175,
+   "volume_ratio": 0.0,
    "high_52w": 2.12,
    "low_52w": 1.69,
    "off_52w_high": -16.51,
@@ -3833,7 +3817,7 @@
       "ytd": true
      }
     ],
-    "as_of": "2026-12-10"
+    "as_of": "2026-12-11"
    },
    "dividend": {
     "ttm": 0.099,
@@ -3911,7 +3895,7 @@
    "digest": [
     [
      "價格",
-     "2026-12-11 收 1.77、單日 +1.72%。一個月 +1.72%，其中 2026-11-12 除息 0.0235 佔約 1.3 個百分點，不是實際下跌，三個月 -3.28%。距 52 週高點 2.12 還有 16.5%。"
+     "2026-12-11 收 1.77、單日 +0.00%。一個月 +2.31%，其中 2026-11-12 除息 0.0235 佔約 1.3 個百分點，不是實際下跌，三個月 -0.56%。距 52 週高點 2.12 還有 16.5%。"
     ],
     [
      "公告",
@@ -3948,17 +3932,17 @@
    "unit": "",
    "dp": null,
    "fundamentals": {
-    "market_cap": "14.64B",
-    "pe_ratio": "11.42",
+    "market_cap": "14.57B",
+    "pe_ratio": "11.37",
     "forward_pe": "16.86",
     "eps": "0.71",
     "dps": "0.47",
-    "div_yield": "5.80%",
+    "div_yield": "5.82%",
     "payout_ratio": "66.20%",
     "ex_div_date": "2026-12-04",
     "earnings_date": "2027-01-29",
     "analyst_rating": "Buy",
-    "analyst_target": "8.96 (+10.42%)",
+    "analyst_target": "8.96 (+10.97%)",
     "beta": "0.10",
     "pb_ratio": "1.04",
     "ptbv_ratio": "1.04",
@@ -3971,22 +3955,22 @@
     "debt_equity": "0.31",
     "dividend_growth": "4.89%",
     "dividend_growth_years": "4",
-    "earnings_yield": "8.75%",
+    "earnings_yield": "8.80%",
     "analyst_rating_zh": "買進"
    },
    "currency": "MYR",
    "price": 8.11,
-   "prev_close": 8.15,
-   "change_pct_1d": -0.49,
-   "change_pct_5d": -2.05,
-   "change_pct_1m": -0.73,
-   "change_pct_3m": -4.7,
+   "prev_close": 8.11,
+   "change_pct_1d": 0.0,
+   "change_pct_5d": -1.46,
+   "change_pct_1m": -1.93,
+   "change_pct_3m": -4.48,
    "change_pct_1y": -8.88,
    "day_high": 8.19,
    "day_low": 8.07,
-   "volume": 169100,
-   "avg_volume_20d": 291015,
-   "volume_ratio": 0.58,
+   "volume": 0,
+   "avg_volume_20d": 297385,
+   "volume_ratio": 0.0,
    "high_52w": 9.57,
    "low_52w": 8.05,
    "off_52w_high": -15.26,
@@ -4097,7 +4081,7 @@
       "ytd": true
      }
     ],
-    "as_of": "2026-12-10"
+    "as_of": "2026-12-11"
    },
    "dividend": {
     "ttm": 0.472,
@@ -4175,7 +4159,7 @@
    "digest": [
     [
      "價格",
-     "2026-12-11 收 8.11、單日 -0.49%。一個月 -0.73%，其中 2026-12-04 除息 0.095 佔約 1.2 個百分點，不是實際下跌，三個月 -4.70%。距 52 週高點 9.57 還有 15.3%。"
+     "2026-12-11 收 8.11、單日 +0.00%。一個月 -1.93%，其中 2026-12-04 除息 0.095 佔約 1.2 個百分點，不是實際下跌，三個月 -4.48%。距 52 週高點 9.57 還有 15.3%。"
     ],
     [
      "公告",
@@ -4187,7 +4171,7 @@
     ],
     [
      "數字",
-     "P/B 1.04、P/E 11.42、ROE 9.24%、殖利率 5.80%、派息率 66.20%、每股淨值 7.79、分析師目標價 8.96 (+10.42%)。"
+     "P/B 1.04、P/E 11.37、ROE 9.24%、殖利率 5.82%、派息率 66.20%、每股淨值 7.79、分析師目標價 8.96 (+10.97%)。"
     ],
     [
      "留意",
@@ -4237,17 +4221,17 @@
    },
    "currency": "MYR",
    "price": 0.225,
-   "prev_close": 0.22,
-   "change_pct_1d": 2.27,
-   "change_pct_5d": -2.17,
-   "change_pct_1m": -11.76,
-   "change_pct_3m": -26.23,
+   "prev_close": 0.225,
+   "change_pct_1d": 0.0,
+   "change_pct_5d": 0.0,
+   "change_pct_1m": -10.0,
+   "change_pct_3m": -25.0,
    "change_pct_1y": -40.79,
    "day_high": 0.23,
    "day_low": 0.22,
-   "volume": 3023400,
-   "avg_volume_20d": 6131450,
-   "volume_ratio": 0.49,
+   "volume": 2549500,
+   "avg_volume_20d": 6162090,
+   "volume_ratio": 0.41,
    "high_52w": 0.425,
    "low_52w": 0.22,
    "off_52w_high": -47.06,
@@ -4272,10 +4256,6 @@
     },
     {
      "level": "good",
-     "text": "單日 +2.27%"
-    },
-    {
-     "level": "good",
      "text": "P/B 0.22（低於帳面淨值）"
     },
     {
@@ -4290,7 +4270,7 @@
    "digest": [
     [
      "價格",
-     "2026-12-11 收 0.225、單日 +2.27%。一個月 -11.76%，三個月 -26.23%。距 52 週高點 0.425 還有 47.1%。"
+     "2026-12-11 收 0.225、單日 +0.00%。一個月 -10.00%，三個月 -25.00%。距 52 週高點 0.425 還有 47.1%。"
     ],
     [
      "公告",
@@ -4332,9 +4312,9 @@
    "change_pct_1y": 1.69,
    "day_high": 23717.385,
    "day_low": 23278.072,
-   "volume": 9600311000,
+   "volume": 9732739000,
    "avg_volume_20d": 9637817500,
-   "volume_ratio": 1.0,
+   "volume_ratio": 1.01,
    "high_52w": 27722.75,
    "low_52w": 20690.25,
    "off_52w_high": -14.91,
@@ -4342,7 +4322,7 @@
    "ttm_dividend": 0,
    "yield_pct": null,
    "dividends": [],
-   "market_time": "2026-12-12 05:16",
+   "market_time": "2026-12-12 06:15",
    "change_pct_3y": 57.33,
    "change_pct_5y": 55.49,
    "buy_zone": null,
@@ -4355,7 +4335,7 @@
     ],
     [
      "報導",
-     "近三個月 6 則，主題集中在政策、併購、評等（Nasdaq、www.stonex、investingLive、Kosmo Online）。其中 1 則可在站內讀全文中譯，其餘點連結看原文。"
+     "近三個月 6 則（Nasdaq、Barron's）。標題見下方清單。"
     ]
    ]
   },
@@ -4391,7 +4371,7 @@
    "ttm_dividend": 0,
    "yield_pct": null,
    "dividends": [],
-   "market_time": "2026-12-12 05:16",
+   "market_time": "2026-12-12 06:15",
    "change_pct_3y": 121.83,
    "change_pct_5y": 143.76,
    "buy_zone": null,
@@ -4413,7 +4393,7 @@
     ],
     [
      "報導",
-     "近三個月 6 則，主題集中在併購、評等、業績（www.tokenpost、BigGo Finance）。其中 3 則可在站內讀全文中譯，其餘點連結看原文。"
+     "近三個月 6 則，主題集中在併購、評等（www.tokenpost、BigGo Finance、Barchart）。其中 3 則可在站內讀全文中譯，其餘點連結看原文。"
     ]
    ]
   },
@@ -4439,7 +4419,7 @@
    "change_pct_1y": 3.5,
    "day_high": 7124.74,
    "day_low": 7029.13,
-   "volume": 3625007000,
+   "volume": 3638493000,
    "avg_volume_20d": 5271765000,
    "volume_ratio": 0.69,
    "high_52w": 7844.52,
@@ -4449,7 +4429,7 @@
    "ttm_dividend": 0,
    "yield_pct": null,
    "dividends": [],
-   "market_time": "2026-12-12 05:17",
+   "market_time": "2026-12-12 05:39",
    "change_pct_3y": 48.62,
    "change_pct_5y": 52.93,
    "buy_zone": null,
@@ -4462,7 +4442,7 @@
     ],
     [
      "報導",
-     "近三個月 6 則，主題集中在併購、評等（Around Prague、Trefis、BigGo Finance、marketscreener）。其中 2 則可在站內讀全文中譯，其餘點連結看原文。"
+     "近三個月 6 則，主題集中在併購（BigGo Finance、MarketWatch、Around Prague、Trefis）。其中 2 則可在站內讀全文中譯，其餘點連結看原文。"
     ]
    ]
   },
@@ -4570,7 +4550,7 @@
     ],
     [
      "報導",
-     "近三個月 6 則（BBN Times、Dimsum Daily、China Labour Bulletin）。其中 2 則可在站內讀全文中譯，其餘點連結看原文。"
+     "近三個月 6 則（BBN Times、Dimsum Daily、China Labour Bulletin）。其中 3 則可在站內讀全文中譯，其餘點連結看原文。"
     ]
    ]
   },
@@ -4624,7 +4604,7 @@
     ],
     [
      "報導",
-     "近三個月 6 則（毎日新聞、Howl.Link、TradingView、Business Upturn）。其中 3 則可在站內讀全文中譯，其餘點連結看原文。"
+     "近三個月 6 則（BBN Times、毎日新聞、Howl.Link、TradingView）。其中 3 則可在站內讀全文中譯，其餘點連結看原文。"
     ]
    ]
   },
@@ -4678,7 +4658,7 @@
     ],
     [
      "報導",
-     "近三個月 6 則，主題集中在政策（Business Upturn、联合早报、The Edge Singapore、JournalArta）。其中 3 則可在站內讀全文中譯，其餘點連結看原文。"
+     "近三個月 6 則，主題集中在政策（Business Upturn、联合早报、The Edge Singapore、JournalArta）。其中 2 則可在站內讀全文中譯，其餘點連結看原文。"
     ]
    ]
   },
@@ -4727,7 +4707,7 @@
     ],
     [
      "報導",
-     "近三個月 6 則，主題集中在政策（marketscreener、BigGo Finance、Benzinga、Kalkine）。其中 1 則可在站內讀全文中譯，其餘點連結看原文。"
+     "近三個月 6 則，主題集中在政策（marketscreener、Economies、BigGo Finance、Benzinga）。其中 2 則可在站內讀全文中譯，其餘點連結看原文。"
     ]
    ]
   },
@@ -4744,13 +4724,13 @@
    "dp": null,
    "fundamentals": {},
    "currency": "MYR",
-   "price": 4.171,
+   "price": 4.1444,
    "prev_close": 4.1307,
-   "change_pct_1d": 0.98,
-   "change_pct_5d": 0.09,
-   "change_pct_1m": 2.46,
-   "change_pct_3m": 3.19,
-   "change_pct_1y": 1.35,
+   "change_pct_1d": 0.33,
+   "change_pct_5d": -0.55,
+   "change_pct_1m": 1.81,
+   "change_pct_3m": 2.53,
+   "change_pct_1y": 0.7,
    "day_high": 4.174,
    "day_low": 4.16,
    "volume": 0,
@@ -4758,25 +4738,25 @@
    "volume_ratio": null,
    "high_52w": 4.1911,
    "low_52w": 3.8805,
-   "off_52w_high": -0.48,
+   "off_52w_high": -1.11,
    "at_52w_low": false,
    "ttm_dividend": 0,
    "yield_pct": null,
    "dividends": [],
-   "market_time": "2026-12-12 03:53",
-   "change_pct_3y": -10.36,
-   "change_pct_5y": -0.78,
+   "market_time": "2026-12-12 06:21",
+   "change_pct_3y": -10.93,
+   "change_pct_5y": -1.42,
    "buy_zone": null,
    "dividend": null,
    "flags": [],
    "digest": [
     [
      "價格",
-     "2026-12-12 收 4.17、單日 +0.98%。一個月 +2.46%，三個月 +3.19%。"
+     "2026-12-12 收 4.14、單日 +0.33%。一個月 +1.81%，三個月 +2.53%。"
     ],
     [
      "報導",
-     "近三個月 6 則，主題集中在評等、業績、政策（finance.biggo、The Vibes、BusinessToday Malaysia、The Sun Malaysia）。其中 3 則可在站內讀全文中譯，其餘點連結看原文。"
+     "近三個月 6 則，主題集中在業績、評等、政策（The Vibes、finance.biggo、BusinessToday Malaysia、The Sun Malaysia）。其中 3 則可在站內讀全文中譯，其餘點連結看原文。"
     ]
    ]
   },
@@ -4793,13 +4773,13 @@
    "dp": null,
    "fundamentals": {},
    "currency": "MYR",
-   "price": 3.2162,
+   "price": 3.1954,
    "prev_close": 3.1981,
-   "change_pct_1d": 0.57,
-   "change_pct_5d": -0.07,
-   "change_pct_1m": 1.49,
-   "change_pct_3m": 1.07,
-   "change_pct_1y": 1.01,
+   "change_pct_1d": -0.08,
+   "change_pct_5d": -0.72,
+   "change_pct_1m": 0.84,
+   "change_pct_3m": 0.42,
+   "change_pct_1y": 0.35,
    "day_high": 3.2223,
    "day_low": 3.2079,
    "volume": 0,
@@ -4807,21 +4787,21 @@
    "volume_ratio": null,
    "high_52w": 3.2345,
    "low_52w": 3.0478,
-   "off_52w_high": -0.57,
+   "off_52w_high": -1.21,
    "at_52w_low": false,
    "ttm_dividend": 0,
    "yield_pct": null,
    "dividends": [],
-   "market_time": "2026-12-12 04:23",
-   "change_pct_3y": -8.27,
-   "change_pct_5y": 4.32,
+   "market_time": "2026-12-12 06:28",
+   "change_pct_3y": -8.86,
+   "change_pct_5y": 3.65,
    "buy_zone": null,
    "dividend": null,
    "flags": [],
    "digest": [
     [
      "價格",
-     "2026-12-12 收 3.22、單日 +0.57%。一個月 +1.49%，三個月 +1.07%。"
+     "2026-12-12 收 3.20、單日 -0.08%。一個月 +0.84%，三個月 +0.42%。"
     ],
     [
      "報導",
@@ -4844,46 +4824,46 @@
    "dp": null,
    "fundamentals": {},
    "currency": "USD",
-   "price": 46725.0781,
+   "price": 47194.7695,
    "prev_close": 46876.6289,
-   "change_pct_1d": -0.32,
-   "change_pct_5d": 0.68,
-   "change_pct_1m": -20.53,
-   "change_pct_3m": -43.4,
-   "change_pct_1y": -49.49,
-   "day_high": 47393.344,
-   "day_low": 45677.113,
-   "volume": 26052089856,
+   "change_pct_1d": 0.68,
+   "change_pct_5d": 1.69,
+   "change_pct_1m": -19.74,
+   "change_pct_3m": -42.83,
+   "change_pct_1y": -47.72,
+   "day_high": 47250.992,
+   "day_low": 46934.47,
+   "volume": 25411039232,
    "avg_volume_20d": 43949075895,
-   "volume_ratio": 0.59,
+   "volume_ratio": 0.58,
    "high_52w": 97860.6,
    "low_52w": 40863.93,
-   "off_52w_high": -52.25,
+   "off_52w_high": -51.77,
    "at_52w_low": false,
    "ttm_dividend": 0,
    "yield_pct": null,
    "dividends": [],
-   "market_time": "2026-12-12 05:17",
-   "change_pct_3y": 8.62,
-   "change_pct_5y": 0.04,
+   "market_time": "2026-12-12 08:46",
+   "change_pct_3y": 9.71,
+   "change_pct_5y": 1.04,
    "buy_zone": null,
    "dividend": null,
    "flags": [
     {
      "level": "warn",
-     "text": "距 52 週高點 -52.2%"
+     "text": "距 52 週高點 -51.8%"
     }
    ],
-   "myr": 194890.3,
-   "myr_rate": 4.171,
+   "myr": 195594.0,
+   "myr_rate": 4.1444,
    "digest": [
     [
      "價格",
-     "2026-12-12 收 46,725 USD、單日 -0.32%。一個月 -20.53%，三個月 -43.40%。換算馬幣約 RM 194,890.30（匯率 4.1710）。"
+     "2026-12-12 收 47,195 USD、單日 +0.68%。一個月 -19.74%，三個月 -42.83%。換算馬幣約 RM 195,594.00（匯率 4.1444）。"
     ],
     [
      "報導",
-     "近三個月 6 則，主題集中在業績（PrimeXBT、The Block、Yahoo Finance、CryptoPotato）。其中 2 則可在站內讀全文中譯，其餘點連結看原文。"
+     "近三個月 6 則，主題集中在業績（TIKR、BigGo Finance、PrimeXBT、The Block）。其中 3 則可在站內讀全文中譯，其餘點連結看原文。"
     ]
    ]
   },
@@ -4902,41 +4882,41 @@
    "dp": 4,
    "fundamentals": {},
    "currency": "USD",
-   "price": 0.9992,
+   "price": 0.9993,
    "prev_close": 0.9991,
-   "change_pct_1d": 0.01,
-   "change_pct_5d": 0.02,
-   "change_pct_1m": 0.15,
-   "change_pct_3m": 0.01,
-   "change_pct_1y": -0.11,
-   "day_high": 0.9997912,
-   "day_low": 0.999009,
-   "volume": 49624940544,
+   "change_pct_1d": 0.02,
+   "change_pct_5d": 0.03,
+   "change_pct_1m": 0.16,
+   "change_pct_3m": 0.02,
+   "change_pct_1y": -0.08,
+   "day_high": 0.9993646,
+   "day_low": 0.999192,
+   "volume": 49166925824,
    "avg_volume_20d": 71567922984,
    "volume_ratio": 0.69,
    "high_52w": 1.003835,
    "low_52w": 0.989577,
-   "off_52w_high": -0.46,
+   "off_52w_high": -0.45,
    "at_52w_low": false,
    "ttm_dividend": 0,
    "yield_pct": null,
    "dividends": [],
-   "market_time": "2026-12-12 05:17",
-   "change_pct_3y": -0.18,
-   "change_pct_5y": -0.08,
+   "market_time": "2026-12-12 08:46",
+   "change_pct_3y": -0.17,
+   "change_pct_5y": -0.07,
    "buy_zone": null,
    "dividend": null,
    "flags": [],
-   "myr": 4.17,
-   "myr_rate": 4.171,
+   "myr": 4.14,
+   "myr_rate": 4.1444,
    "digest": [
     [
      "價格",
-     "2026-12-12 收 0.9992 USD、單日 +0.01%。一個月 +0.15%，三個月 +0.01%。換算馬幣約 RM 4.17（匯率 4.1710）。"
+     "2026-12-12 收 0.9993 USD、單日 +0.02%。一個月 +0.16%，三個月 +0.02%。換算馬幣約 RM 4.14（匯率 4.1444）。"
     ],
     [
      "報導",
-     "近三個月 6 則，主題集中在政策（Bloomberg Tax、The Paypers、The Cryptonomist、ForkLog）。其中 2 則可在站內讀全文中譯，其餘點連結看原文。"
+     "近三個月 6 則，主題集中在政策（The Paypers、Bloomberg Tax、The Cryptonomist、ForkLog）。其中 2 則可在站內讀全文中譯，其餘點連結看原文。"
     ]
    ]
   },
@@ -4957,7 +4937,7 @@
    "fundamentals": {
     "market_cap": "3.07T",
     "pe_ratio": "13.70",
-    "forward_pe": "8.86",
+    "forward_pe": "8.83",
     "eps": "9.31",
     "dps": "1.00",
     "div_yield": "0.78%",
@@ -4967,10 +4947,10 @@
     "analyst_rating": "Buy",
     "analyst_target": "233.16 (+82.83%)",
     "beta": "2.32",
-    "pb_ratio": "11.33",
-    "ptbv_ratio": "12.90",
-    "ps_ratio": "8.42",
-    "peg_ratio": "0.18",
+    "pb_ratio": "11.51",
+    "ptbv_ratio": "12.99",
+    "ps_ratio": "8.48",
+    "peg_ratio": "0.19",
     "book_value": "266.67B",
     "bvps": "11.08",
     "roe": "117.36%",
@@ -4991,7 +4971,7 @@
    "change_pct_1y": -27.13,
    "day_high": 128.92,
    "day_low": 123.88,
-   "volume": 269643919,
+   "volume": 271591579,
    "avg_volume_20d": 366050910,
    "volume_ratio": 0.74,
    "high_52w": 243.37,
@@ -5037,20 +5017,20 @@
      "text": "2026-12-02 除息 0.25"
     }
    ],
-   "myr": 531.93,
-   "myr_rate": 4.171,
+   "myr": 528.54,
+   "myr_rate": 4.1444,
    "digest": [
     [
      "價格",
-     "2026-12-12 收 127.53 USD、單日 +1.56%。一個月 -26.59%，其中 2026-12-02 除息 0.25 佔約 0.2 個百分點，不是實際下跌，三個月 -39.55%。換算馬幣約 RM 531.93（匯率 4.1710）。距 52 週高點 243.37 還有 47.6%。"
+     "2026-12-12 收 127.53 USD、單日 +1.56%。一個月 -26.59%，其中 2026-12-02 除息 0.25 佔約 0.2 個百分點，不是實際下跌，三個月 -39.55%。換算馬幣約 RM 528.54（匯率 4.1444）。距 52 週高點 243.37 還有 47.6%。"
     ],
     [
      "報導",
-     "近三個月 6 則，主題集中在併購、業績（BigGo Finance、TIKR、TradingView、Yahoo Finance）。其中 3 則可在站內讀全文中譯，其餘點連結看原文。"
+     "近三個月 6 則，主題集中在業績、併購（BigGo Finance、Yahoo Finance、WSJ）。其中 3 則可在站內讀全文中譯，其餘點連結看原文。"
     ],
     [
      "數字",
-     "P/B 11.33、P/E 13.70、ROE 117.36%、殖利率 0.78%、派息率 10.74%、每股淨值 11.08、分析師目標價 233.16 (+82.83%)。"
+     "P/B 11.51、P/E 13.70、ROE 117.36%、殖利率 0.78%、派息率 10.74%、每股淨值 11.08、分析師目標價 233.16 (+82.83%)。"
     ],
     [
      "留意",
@@ -5074,7 +5054,7 @@
    "fundamentals": {
     "market_cap": "1.67T",
     "pe_ratio": "37.68",
-    "forward_pe": "17.83",
+    "forward_pe": "17.76",
     "eps": "9.31",
     "dps": "2.88",
     "div_yield": "0.82%",
@@ -5107,9 +5087,9 @@
    "change_pct_1y": -2.54,
    "day_high": 353.22,
    "day_low": 329.5,
-   "volume": 57133823,
+   "volume": 58049413,
    "avg_volume_20d": 31535730,
-   "volume_ratio": 1.81,
+   "volume_ratio": 1.84,
    "high_52w": 495.0,
    "low_52w": 278.0,
    "off_52w_high": -29.13,
@@ -5153,16 +5133,16 @@
      "text": "ROE 46.9%"
     }
    ],
-   "myr": 1463.19,
-   "myr_rate": 4.171,
+   "myr": 1453.86,
+   "myr_rate": 4.1444,
    "digest": [
     [
      "價格",
-     "2026-12-12 收 350.80 USD、單日 +8.72%、成交量是均量的 1.8 倍。一個月 +1.62%，三個月 +1.76%。換算馬幣約 RM 1,463.19（匯率 4.1710）。距 52 週高點 495.00 還有 29.1%。"
+     "2026-12-12 收 350.80 USD、單日 +8.72%、成交量是均量的 1.8 倍。一個月 +1.62%，三個月 +1.76%。換算馬幣約 RM 1,453.86（匯率 4.1444）。距 52 週高點 495.00 還有 29.1%。"
     ],
     [
      "報導",
-     "近三個月 6 則，主題集中在業績、評等（BigGo Finance、TIKR、24/7 Wall St.、TradingView）。其中 3 則可在站內讀全文中譯，其餘點連結看原文。"
+     "近三個月 6 則，主題集中在評等、業績（TIKR、Nasdaq、Yahoo Finance、BigGo Finance）。其中 2 則可在站內讀全文中譯，其餘點連結看原文。"
     ],
     [
      "數字",
@@ -5190,7 +5170,7 @@
    "fundamentals": {
     "market_cap": "696.12B",
     "pe_ratio": "91.09",
-    "forward_pe": "27.73",
+    "forward_pe": "27.90",
     "eps": "4.61",
     "earnings_date": "2026-11-03",
     "analyst_rating": "Strong Buy",
@@ -5218,9 +5198,9 @@
    "change_pct_1y": 99.39,
    "day_high": 424.4,
    "day_low": 402.71,
-   "volume": 23615373,
+   "volume": 24011257,
    "avg_volume_20d": 38293855,
-   "volume_ratio": 0.62,
+   "volume_ratio": 0.63,
    "high_52w": 658.52,
    "low_52w": 188.22,
    "off_52w_high": -36.18,
@@ -5247,16 +5227,16 @@
      "text": "ROE 12.0%"
     }
    ],
-   "myr": 1752.99,
-   "myr_rate": 4.171,
+   "myr": 1741.81,
+   "myr_rate": 4.1444,
    "digest": [
     [
      "價格",
-     "2026-12-12 收 420.28 USD、單日 +3.15%。一個月 -23.99%，三個月 -14.82%。換算馬幣約 RM 1,752.99（匯率 4.1710）。距 52 週高點 658.52 還有 36.2%。"
+     "2026-12-12 收 420.28 USD、單日 +3.15%。一個月 -23.99%，三個月 -14.82%。換算馬幣約 RM 1,741.81（匯率 4.1444）。距 52 週高點 658.52 還有 36.2%。"
     ],
     [
      "報導",
-     "近三個月 6 則（Kalkine、TradingView、Traders Union、재경일보）。其中 1 則可在站內讀全文中譯，其餘點連結看原文。"
+     "近三個月 6 則（GuruFocus、FinanceFeeds、Kalkine、TradingView）。其中 1 則可在站內讀全文中譯，其餘點連結看原文。"
     ],
     [
      "數字",
@@ -5282,10 +5262,10 @@
    "unit": "USD",
    "dp": null,
    "fundamentals": {
-    "market_cap": "1.61T",
-    "pe_ratio": "22.47",
+    "market_cap": "1.58T",
+    "pe_ratio": "22.46",
     "forward_pe": "15.96",
-    "eps": "14.73",
+    "eps": "14.74",
     "dps": "4.46",
     "div_yield": "1.35%",
     "payout_ratio": "30.27%",
@@ -5295,7 +5275,7 @@
     "analyst_target": "590.09 (+78.29%)",
     "beta": "1.24",
     "pb_ratio": "7.18",
-    "ptbv_ratio": "7.21",
+    "ptbv_ratio": "7.20",
     "ps_ratio": "10.16",
     "book_value": "221.00B",
     "bvps": "42.34",
@@ -5317,9 +5297,9 @@
    "change_pct_1y": 13.33,
    "day_high": 332.07,
    "day_low": 321.81,
-   "volume": 12872488,
+   "volume": 12935209,
    "avg_volume_20d": 17546180,
-   "volume_ratio": 0.73,
+   "volume_ratio": 0.74,
    "high_52w": 487.47,
    "low_52w": 275.08,
    "off_52w_high": -32.1,
@@ -5371,12 +5351,12 @@
      "text": "2026-12-10 除息 1.06"
     }
    ],
-   "myr": 1380.48,
-   "myr_rate": 4.171,
+   "myr": 1371.67,
+   "myr_rate": 4.1444,
    "digest": [
     [
      "價格",
-     "2026-12-12 收 330.97 USD、單日 +2.07%。一個月 -19.93%，其中 2026-12-10 除息 1.06 佔約 0.3 個百分點，不是實際下跌，三個月 -20.82%。換算馬幣約 RM 1,380.48（匯率 4.1710）。距 52 週高點 487.47 還有 32.1%。"
+     "2026-12-12 收 330.97 USD、單日 +2.07%。一個月 -19.93%，其中 2026-12-10 除息 1.06 佔約 0.3 個百分點，不是實際下跌，三個月 -20.82%。換算馬幣約 RM 1,371.67（匯率 4.1444）。距 52 週高點 487.47 還有 32.1%。"
     ],
     [
      "報導",
@@ -5384,7 +5364,7 @@
     ],
     [
      "數字",
-     "P/B 7.18、P/E 22.47、ROE 41.86%、殖利率 1.35%、派息率 30.27%、每股淨值 42.34、分析師目標價 590.09 (+78.29%)。"
+     "P/B 7.18、P/E 22.46、ROE 41.86%、殖利率 1.35%、派息率 30.27%、每股淨值 42.34、分析師目標價 590.09 (+78.29%)。"
     ],
     [
      "留意",
@@ -5408,7 +5388,7 @@
    "fundamentals": {
     "market_cap": "3.27T",
     "pe_ratio": "22.97",
-    "forward_pe": "21.17",
+    "forward_pe": "21.18",
     "eps": "19.15",
     "dps": "3.92",
     "div_yield": "0.89%",
@@ -5418,7 +5398,7 @@
     "analyst_rating": "Strong Buy",
     "analyst_target": "636.55 (+44.7%)",
     "beta": "1.06",
-    "pb_ratio": "6.97",
+    "pb_ratio": "6.94",
     "ptbv_ratio": "9.81",
     "ps_ratio": "9.43",
     "peg_ratio": "1.29",
@@ -5442,9 +5422,9 @@
    "change_pct_1y": -8.07,
    "day_high": 443.25,
    "day_low": 435.701,
-   "volume": 24533380,
+   "volume": 25681537,
    "avg_volume_20d": 27131300,
-   "volume_ratio": 0.9,
+   "volume_ratio": 0.95,
    "high_52w": 559.15,
    "low_52w": 349.2,
    "off_52w_high": -21.33,
@@ -5488,20 +5468,20 @@
      "text": "2026-11-19 除息 0.98"
     }
    ],
-   "myr": 1834.86,
-   "myr_rate": 4.171,
+   "myr": 1823.16,
+   "myr_rate": 4.1444,
    "digest": [
     [
      "價格",
-     "2026-12-12 收 439.91 USD、單日 -0.38%。一個月 -15.59%，其中 2026-11-19 除息 0.98 佔約 0.2 個百分點，不是實際下跌，三個月 -12.96%。換算馬幣約 RM 1,834.86（匯率 4.1710）。距 52 週高點 559.15 還有 21.3%。"
+     "2026-12-12 收 439.91 USD、單日 -0.38%。一個月 -15.59%，其中 2026-11-19 除息 0.98 佔約 0.2 個百分點，不是實際下跌，三個月 -12.96%。換算馬幣約 RM 1,823.16（匯率 4.1444）。距 52 週高點 559.15 還有 21.3%。"
     ],
     [
      "報導",
-     "近三個月 6 則，主題集中在營運、併購（CEO Economy、Inc、The Register、Tom's Guide）。其中 2 則可在站內讀全文中譯，其餘點連結看原文。"
+     "近三個月 6 則，主題集中在人事（GeekWire、Computerworld、Lifehacker、PBS）。其中 3 則可在站內讀全文中譯，其餘點連結看原文。"
     ],
     [
      "數字",
-     "P/B 6.97、P/E 22.97、ROE 34.22%、殖利率 0.89%、派息率 20.47%、每股淨值 63.35、分析師目標價 636.55 (+44.7%)。"
+     "P/B 6.94、P/E 22.97、ROE 34.22%、殖利率 0.89%、派息率 20.47%、每股淨值 63.35、分析師目標價 636.55 (+44.7%)。"
     ],
     [
      "留意",
@@ -5525,7 +5505,7 @@
    "fundamentals": {
     "market_cap": "3.31T",
     "pe_ratio": "14.06",
-    "forward_pe": "19.56",
+    "forward_pe": "19.57",
     "eps": "19.12",
     "dps": "0.88",
     "div_yield": "0.33%",
@@ -5559,9 +5539,9 @@
    "change_pct_1y": -13.08,
    "day_high": 269.72,
    "day_low": 262.07,
-   "volume": 41661182,
+   "volume": 42481725,
    "avg_volume_20d": 37018265,
-   "volume_ratio": 1.13,
+   "volume_ratio": 1.15,
    "high_52w": 408.61,
    "low_52w": 262.07,
    "off_52w_high": -34.2,
@@ -5605,12 +5585,12 @@
      "text": "2026-12-07 除息 0.22"
     }
    ],
-   "myr": 1121.37,
-   "myr_rate": 4.171,
+   "myr": 1114.22,
+   "myr_rate": 4.1444,
    "digest": [
     [
      "價格",
-     "2026-12-12 收 268.85 USD、單日 -1.15%。一個月 -8.38%，其中 2026-12-07 除息 0.22 佔約 0.1 個百分點，不是實際下跌，三個月 -23.05%。換算馬幣約 RM 1,121.37（匯率 4.1710）。距 52 週高點 408.61 還有 34.2%。"
+     "2026-12-12 收 268.85 USD、單日 -1.15%。一個月 -8.38%，其中 2026-12-07 除息 0.22 佔約 0.1 個百分點，不是實際下跌，三個月 -23.05%。換算馬幣約 RM 1,114.22（匯率 4.1444）。距 52 週高點 408.61 還有 34.2%。"
     ],
     [
      "報導",
@@ -5648,10 +5628,10 @@
     "analyst_rating": "Buy",
     "analyst_target": "223.06 (+24.04%)",
     "beta": "1.64",
-    "pb_ratio": "38.81",
-    "ptbv_ratio": "38.46",
-    "ps_ratio": "59.25",
-    "peg_ratio": "1.33",
+    "pb_ratio": "38.59",
+    "ptbv_ratio": "38.59",
+    "ps_ratio": "59.45",
+    "peg_ratio": "1.32",
     "book_value": "11.35B",
     "bvps": "4.66",
     "roe": "40.91%",
@@ -5670,7 +5650,7 @@
    "change_pct_1y": -2.04,
    "day_high": 180.998,
    "day_low": 173.11,
-   "volume": 18576405,
+   "volume": 18593241,
    "avg_volume_20d": 19849045,
    "volume_ratio": 0.94,
    "high_52w": 212.94,
@@ -5695,20 +5675,20 @@
      "text": "ROE 40.9%"
     }
    ],
-   "myr": 750.07,
-   "myr_rate": 4.171,
+   "myr": 745.29,
+   "myr_rate": 4.1444,
    "digest": [
     [
      "價格",
-     "2026-12-12 收 179.83 USD、單日 -0.57%。一個月 +4.31%，三個月 +3.76%。換算馬幣約 RM 750.07（匯率 4.1710）。距 52 週高點 212.94 還有 15.6%。"
+     "2026-12-12 收 179.83 USD、單日 -0.57%。一個月 +4.31%，三個月 +3.76%。換算馬幣約 RM 745.29（匯率 4.1444）。距 52 週高點 212.94 還有 15.6%。"
     ],
     [
      "報導",
-     "近三個月 6 則（kalkine、재경일보、Stereogum、Kalkine Media）。其中 3 則可在站內讀全文中譯，其餘點連結看原文。"
+     "近三個月 6 則（kalkine、재경일보、JournalArta、Blockchain News）。其中 3 則可在站內讀全文中譯，其餘點連結看原文。"
     ],
     [
      "數字",
-     "P/B 38.81、P/E 126.68、ROE 40.91%、每股淨值 4.66、分析師目標價 223.06 (+24.04%)。"
+     "P/B 38.59、P/E 126.68、ROE 40.91%、每股淨值 4.66、分析師目標價 223.06 (+24.04%)。"
     ],
     [
      "留意",
@@ -5730,16 +5710,16 @@
    "fundamentals": {
     "market_cap": "167.94B",
     "pe_ratio": "178.66",
-    "forward_pe": "59.10",
+    "forward_pe": "60.98",
     "eps": "0.88",
     "earnings_date": "2026-11-04",
     "analyst_rating": "Buy",
     "analyst_target": "269.11 (+71.46%)",
     "beta": "3.98",
-    "pb_ratio": "17.91",
-    "ptbv_ratio": "24.00",
-    "ps_ratio": "30.70",
-    "peg_ratio": "1.41",
+    "pb_ratio": "18.48",
+    "ptbv_ratio": "24.03",
+    "ps_ratio": "30.74",
+    "peg_ratio": "1.45",
     "book_value": "9.09B",
     "bvps": "8.49",
     "roe": "11.35%",
@@ -5758,9 +5738,9 @@
    "change_pct_1y": 19.91,
    "day_high": 158.57,
    "day_low": 148.69,
-   "volume": 3673463,
+   "volume": 3803949,
    "avg_volume_20d": 5840660,
-   "volume_ratio": 0.63,
+   "volume_ratio": 0.65,
    "high_52w": 452.7,
    "low_52w": 100.02,
    "off_52w_high": -65.33,
@@ -5787,20 +5767,20 @@
      "text": "ROE 11.3%"
     }
    ],
-   "myr": 654.64,
-   "myr_rate": 4.171,
+   "myr": 650.46,
+   "myr_rate": 4.1444,
    "digest": [
     [
      "價格",
-     "2026-12-12 收 156.95 USD、單日 +3.18%。一個月 -22.82%，三個月 -34.33%。換算馬幣約 RM 654.64（匯率 4.1710）。距 52 週高點 452.70 還有 65.3%。"
+     "2026-12-12 收 156.95 USD、單日 +3.18%。一個月 -22.82%，三個月 -34.33%。換算馬幣約 RM 650.46（匯率 4.1444）。距 52 週高點 452.70 還有 65.3%。"
     ],
     [
      "報導",
-     "近三個月 6 則（Traders Union、Whiskey Riff、HOLA、Macworld）。其中 2 則可在站內讀全文中譯，其餘點連結看原文。"
+     "近三個月 6 則，主題集中在併購、評等（Traders Union、CBS News、NewsBreak: Local News & Alerts、GuruFocus）。其中 2 則可在站內讀全文中譯，其餘點連結看原文。"
     ],
     [
      "數字",
-     "P/B 17.91、P/E 178.66、ROE 11.35%、每股淨值 8.49、分析師目標價 269.11 (+71.46%)。"
+     "P/B 18.48、P/E 178.66、ROE 11.35%、每股淨值 8.49、分析師目標價 269.11 (+71.46%)。"
     ],
     [
      "留意",
@@ -5849,24 +5829,24 @@
     "analyst_rating_zh": "強力買進"
    },
    "currency": "MYR",
-   "price": 3.58,
-   "prev_close": 3.6,
-   "change_pct_1d": -0.56,
-   "change_pct_5d": -9.37,
-   "change_pct_1m": -25.26,
-   "change_pct_3m": -37.63,
-   "change_pct_1y": 11.53,
+   "price": 3.52,
+   "prev_close": 3.58,
+   "change_pct_1d": -1.68,
+   "change_pct_5d": -6.63,
+   "change_pct_1m": -20.0,
+   "change_pct_3m": -38.25,
+   "change_pct_1y": 9.66,
    "day_high": 3.55,
    "day_low": 3.47,
-   "volume": 5283600,
-   "avg_volume_20d": 24545785,
-   "volume_ratio": 0.22,
+   "volume": 8846800,
+   "avg_volume_20d": 21948630,
+   "volume_ratio": 0.4,
    "high_52w": 6.02,
    "low_52w": 2.51,
-   "off_52w_high": -40.53,
+   "off_52w_high": -41.53,
    "at_52w_low": false,
    "ttm_dividend": 0.08,
-   "yield_pct": 2.23,
+   "yield_pct": 2.27,
    "dividends": [
     {
      "date": "2026-06-24",
@@ -5878,20 +5858,20 @@
     }
    ],
    "market_time": "2026-12-11 16:58",
-   "change_pct_3y": 42.63,
-   "change_pct_5y": 477.42,
+   "change_pct_3y": 40.24,
+   "change_pct_5y": 467.74,
    "buy_zone": null,
    "dividend": null,
    "flags": [
     {
      "level": "warn",
-     "text": "距 52 週高點 -40.5%"
+     "text": "距 52 週高點 -41.5%"
     }
    ],
    "digest": [
     [
      "價格",
-     "2026-12-11 收 3.58、單日 -0.56%。一個月 -25.26%，三個月 -37.63%。距 52 週高點 6.02 還有 40.5%。"
+     "2026-12-11 收 3.52、單日 -1.68%。一個月 -20.00%，三個月 -38.25%。距 52 週高點 6.02 還有 41.5%。"
     ],
     [
      "公告",
@@ -5954,17 +5934,17 @@
    },
    "currency": "MYR",
    "price": 4.45,
-   "prev_close": 4.41,
-   "change_pct_1d": 0.91,
-   "change_pct_5d": -3.89,
-   "change_pct_1m": -9.18,
-   "change_pct_3m": -9.37,
+   "prev_close": 4.45,
+   "change_pct_1d": 0.0,
+   "change_pct_5d": -3.26,
+   "change_pct_1m": -4.91,
+   "change_pct_3m": -7.68,
    "change_pct_1y": -9.0,
    "day_high": 4.45,
    "day_low": 4.35,
-   "volume": 8796700,
-   "avg_volume_20d": 17794425,
-   "volume_ratio": 0.49,
+   "volume": 7287500,
+   "avg_volume_20d": 17170280,
+   "volume_ratio": 0.42,
    "high_52w": 5.28,
    "low_52w": 3.7,
    "off_52w_high": -15.72,
@@ -5995,7 +5975,7 @@
    "digest": [
     [
      "價格",
-     "2026-12-11 收 4.45、單日 +0.91%。一個月 -9.18%，三個月 -9.37%。距 52 週高點 5.28 還有 15.7%。"
+     "2026-12-11 收 4.45、單日 +0.00%。一個月 -4.91%，三個月 -7.68%。距 52 週高點 5.28 還有 15.7%。"
     ],
     [
      "公告",
@@ -6003,7 +5983,7 @@
     ],
     [
      "報導",
-     "近三個月 6 則，主題集中在併購、政策（EdgeProp、IntelliNews、The Sun Malaysia、Theinvestor）。標題見下方清單。"
+     "近三個月 6 則，主題集中在併購、政策（Gempak、EdgeProp、IntelliNews、The Sun Malaysia）。其中 2 則可在站內讀全文中譯，其餘點連結看原文。"
     ],
     [
      "數字",
@@ -6059,24 +6039,24 @@
     "analyst_rating_zh": "強力買進"
    },
    "currency": "MYR",
-   "price": 6.8,
-   "prev_close": 6.7,
-   "change_pct_1d": 1.49,
-   "change_pct_5d": -1.88,
-   "change_pct_1m": -18.56,
-   "change_pct_3m": -14.03,
-   "change_pct_1y": 15.25,
+   "price": 6.5,
+   "prev_close": 6.8,
+   "change_pct_1d": -4.41,
+   "change_pct_5d": -4.97,
+   "change_pct_1m": -19.45,
+   "change_pct_3m": -12.63,
+   "change_pct_1y": 10.17,
    "day_high": 6.7,
    "day_low": 6.46,
-   "volume": 1455300,
-   "avg_volume_20d": 5851390,
-   "volume_ratio": 0.25,
+   "volume": 6678500,
+   "avg_volume_20d": 5669790,
+   "volume_ratio": 1.18,
    "high_52w": 8.58,
    "low_52w": 5.5,
-   "off_52w_high": -20.75,
+   "off_52w_high": -24.24,
    "at_52w_low": false,
    "ttm_dividend": 0.437,
-   "yield_pct": 6.43,
+   "yield_pct": 6.72,
    "dividends": [
     {
      "date": "2025-12-17",
@@ -6100,14 +6080,18 @@
     }
    ],
    "market_time": "2026-12-11 16:56",
-   "change_pct_3y": 240.0,
-   "change_pct_5y": 347.37,
+   "change_pct_3y": 225.0,
+   "change_pct_5y": 327.63,
    "buy_zone": null,
    "dividend": null,
    "flags": [
     {
      "level": "warn",
-     "text": "距 52 週高點 -20.8%"
+     "text": "距 52 週高點 -24.2%"
+    },
+    {
+     "level": "bad",
+     "text": "單日 -4.41%"
     },
     {
      "level": "good",
@@ -6125,7 +6109,7 @@
    "digest": [
     [
      "價格",
-     "2026-12-11 收 6.80、單日 +1.49%。一個月 -18.56%，其中 2026-12-09 除息 0.079 佔約 1.2 個百分點，不是實際下跌，三個月 -14.03%。距 52 週高點 8.58 還有 20.8%。"
+     "2026-12-11 收 6.50、單日 -4.41%。一個月 -19.45%，其中 2026-12-09 除息 0.079 佔約 1.2 個百分點，不是實際下跌，三個月 -12.63%。距 52 週高點 8.58 還有 24.2%。"
     ],
     [
      "公告",
@@ -6185,17 +6169,17 @@
    },
    "currency": "MYR",
    "price": 0.04,
-   "prev_close": 0.045,
-   "change_pct_1d": -11.11,
+   "prev_close": 0.04,
+   "change_pct_1d": 0.0,
    "change_pct_5d": -20.0,
    "change_pct_1m": -27.27,
    "change_pct_3m": -84.0,
    "change_pct_1y": -95.21,
    "day_high": 0.05,
    "day_low": 0.035,
-   "volume": 46723300,
-   "avg_volume_20d": 98185780,
-   "volume_ratio": 0.48,
+   "volume": 0,
+   "avg_volume_20d": 97247135,
+   "volume_ratio": 0.0,
    "high_52w": 0.91,
    "low_52w": 0.035,
    "off_52w_high": -95.6,
@@ -6219,10 +6203,6 @@
      "text": "創 52 週新低"
     },
     {
-     "level": "bad",
-     "text": "單日 -11.11%"
-    },
-    {
      "level": "warn",
      "text": "股價大跌，基本面數字可能過時"
     }
@@ -6230,7 +6210,7 @@
    "digest": [
     [
      "價格",
-     "2026-12-11 收 0.040、單日 -11.11%、創 52 週新低。一個月 -27.27%，三個月 -84.00%。距 52 週高點 0.910 還有 95.6%。"
+     "2026-12-11 收 0.040、單日 +0.00%、創 52 週新低。一個月 -27.27%，三個月 -84.00%。距 52 週高點 0.910 還有 95.6%。"
     ],
     [
      "公告",
@@ -6293,17 +6273,17 @@
    },
    "currency": "MYR",
    "price": 2.25,
-   "prev_close": 2.17,
-   "change_pct_1d": 3.69,
-   "change_pct_5d": -3.02,
-   "change_pct_1m": -0.88,
-   "change_pct_3m": -15.73,
+   "prev_close": 2.25,
+   "change_pct_1d": 0.0,
+   "change_pct_5d": -0.88,
+   "change_pct_1m": 3.69,
+   "change_pct_3m": -15.41,
    "change_pct_1y": 22.28,
    "day_high": 2.21,
    "day_low": 2.17,
-   "volume": 8777800,
-   "avg_volume_20d": 12218270,
-   "volume_ratio": 0.72,
+   "volume": 0,
+   "avg_volume_20d": 12097175,
+   "volume_ratio": 0.0,
    "high_52w": 2.88,
    "low_52w": 1.21,
    "off_52w_high": -21.88,
@@ -6343,10 +6323,6 @@
      "text": "距 52 週高點 -21.9%"
     },
     {
-     "level": "good",
-     "text": "單日 +3.69%"
-    },
-    {
      "level": "warn",
      "text": "ROE 偏低 4.2%"
     },
@@ -6362,7 +6338,7 @@
    "digest": [
     [
      "價格",
-     "2026-12-11 收 2.25、單日 +3.69%。一個月 -0.88%，其中 2026-12-09 除息 0.015 佔約 0.7 個百分點，不是實際下跌，三個月 -15.73%。距 52 週高點 2.88 還有 21.9%。"
+     "2026-12-11 收 2.25、單日 +0.00%。一個月 +3.69%，其中 2026-12-09 除息 0.015 佔約 0.7 個百分點，不是實際下跌，三個月 -15.41%。距 52 週高點 2.88 還有 21.9%。"
     ],
     [
      "公告",
@@ -6370,7 +6346,7 @@
     ],
     [
      "報導",
-     "近三個月 6 則，主題集中在業績、營運、評等（BusinessToday Malaysia、Digital News Asia、Simply Wall St、The Star）。其中 2 則可在站內讀全文中譯，其餘點連結看原文。"
+     "近三個月 6 則，主題集中在業績、營運、評等（BusinessToday Malaysia、Digital News Asia、Simply Wall St、The Star）。其中 3 則可在站內讀全文中譯，其餘點連結看原文。"
     ],
     [
      "數字",
@@ -6423,21 +6399,21 @@
     "analyst_rating_zh": "買進"
    },
    "currency": "MYR",
-   "price": 9.58,
-   "prev_close": 9.4,
-   "change_pct_1d": 1.91,
-   "change_pct_5d": -0.21,
-   "change_pct_1m": -4.77,
-   "change_pct_3m": 1.16,
-   "change_pct_1y": 124.88,
+   "price": 9.4,
+   "prev_close": 9.58,
+   "change_pct_1d": -1.88,
+   "change_pct_5d": -1.57,
+   "change_pct_1m": -6.93,
+   "change_pct_3m": 2.73,
+   "change_pct_1y": 120.66,
    "day_high": 9.42,
    "day_low": 9.13,
-   "volume": 1761600,
-   "avg_volume_20d": 5888040,
-   "volume_ratio": 0.3,
+   "volume": 4233700,
+   "avg_volume_20d": 5500090,
+   "volume_ratio": 0.77,
    "high_52w": 11.3,
    "low_52w": 3.94,
-   "off_52w_high": -15.22,
+   "off_52w_high": -16.81,
    "at_52w_low": false,
    "ttm_dividend": 0.0181,
    "yield_pct": 0.19,
@@ -6452,14 +6428,14 @@
     }
    ],
    "market_time": "2026-12-11 16:54",
-   "change_pct_3y": 31.96,
-   "change_pct_5y": -3.33,
+   "change_pct_3y": 29.48,
+   "change_pct_5y": -5.15,
    "buy_zone": null,
    "dividend": null,
    "flags": [
     {
      "level": "warn",
-     "text": "距 52 週高點 -15.2%"
+     "text": "距 52 週高點 -16.8%"
     },
     {
      "level": "good",
@@ -6469,7 +6445,7 @@
    "digest": [
     [
      "價格",
-     "2026-12-11 收 9.58、單日 +1.91%。一個月 -4.77%，三個月 +1.16%。距 52 週高點 11.30 還有 15.2%。"
+     "2026-12-11 收 9.40、單日 -1.88%。一個月 -6.93%，三個月 +2.73%。距 52 週高點 11.30 還有 16.8%。"
     ],
     [
      "公告",
@@ -6531,24 +6507,24 @@
     "analyst_rating_zh": "強力買進"
    },
    "currency": "MYR",
-   "price": 4.45,
-   "prev_close": 4.49,
-   "change_pct_1d": -0.89,
-   "change_pct_5d": -6.9,
-   "change_pct_1m": -10.82,
-   "change_pct_3m": -10.1,
-   "change_pct_1y": 4.95,
+   "price": 4.39,
+   "prev_close": 4.45,
+   "change_pct_1d": -1.35,
+   "change_pct_5d": -4.36,
+   "change_pct_1m": -10.59,
+   "change_pct_3m": -10.41,
+   "change_pct_1y": 3.54,
    "day_high": 4.44,
    "day_low": 4.32,
-   "volume": 2022200,
-   "avg_volume_20d": 6093725,
-   "volume_ratio": 0.33,
+   "volume": 1071700,
+   "avg_volume_20d": 5906940,
+   "volume_ratio": 0.18,
    "high_52w": 5.4,
    "low_52w": 3.61,
-   "off_52w_high": -17.59,
+   "off_52w_high": -18.7,
    "at_52w_low": false,
    "ttm_dividend": 0.02,
-   "yield_pct": 0.45,
+   "yield_pct": 0.46,
    "dividends": [
     {
      "date": "2026-08-21",
@@ -6556,14 +6532,14 @@
     }
    ],
    "market_time": "2026-12-11 16:50",
-   "change_pct_3y": 39.06,
-   "change_pct_5y": 15.28,
+   "change_pct_3y": 37.19,
+   "change_pct_5y": 13.73,
    "buy_zone": null,
    "dividend": null,
    "flags": [
     {
      "level": "warn",
-     "text": "距 52 週高點 -17.6%"
+     "text": "距 52 週高點 -18.7%"
     },
     {
      "level": "good",
@@ -6573,7 +6549,7 @@
    "digest": [
     [
      "價格",
-     "2026-12-11 收 4.45、單日 -0.89%。一個月 -10.82%，三個月 -10.10%。距 52 週高點 5.40 還有 17.6%。"
+     "2026-12-11 收 4.39、單日 -1.35%。一個月 -10.59%，三個月 -10.41%。距 52 週高點 5.40 還有 18.7%。"
     ],
     [
      "公告",
@@ -6635,24 +6611,24 @@
     "analyst_rating_zh": "買進"
    },
    "currency": "MYR",
-   "price": 34.5,
-   "prev_close": 34.14,
-   "change_pct_1d": 1.05,
-   "change_pct_5d": -7.01,
-   "change_pct_1m": -9.92,
-   "change_pct_3m": -15.81,
-   "change_pct_1y": 7.81,
+   "price": 34.08,
+   "prev_close": 34.5,
+   "change_pct_1d": -1.22,
+   "change_pct_5d": -3.73,
+   "change_pct_1m": -11.53,
+   "change_pct_3m": -16.27,
+   "change_pct_1y": 6.5,
    "day_high": 34.44,
    "day_low": 33.52,
-   "volume": 206100,
-   "avg_volume_20d": 236990,
-   "volume_ratio": 0.87,
+   "volume": 104200,
+   "avg_volume_20d": 239160,
+   "volume_ratio": 0.44,
    "high_52w": 50.8,
    "low_52w": 28.0,
-   "off_52w_high": -32.09,
+   "off_52w_high": -32.91,
    "at_52w_low": false,
    "ttm_dividend": 0.4,
-   "yield_pct": 1.16,
+   "yield_pct": 1.17,
    "dividends": [
     {
      "date": "2026-05-19",
@@ -6664,14 +6640,14 @@
     }
    ],
    "market_time": "2026-12-11 16:50",
-   "change_pct_3y": 23.74,
-   "change_pct_5y": -29.3,
+   "change_pct_3y": 22.24,
+   "change_pct_5y": -30.16,
    "buy_zone": null,
    "dividend": null,
    "flags": [
     {
      "level": "warn",
-     "text": "距 52 週高點 -32.1%"
+     "text": "距 52 週高點 -32.9%"
     },
     {
      "level": "info",
@@ -6681,7 +6657,7 @@
    "digest": [
     [
      "價格",
-     "2026-12-11 收 34.50、單日 +1.05%。一個月 -9.92%，其中 2026-12-03 除息 0.1 佔約 0.3 個百分點，不是實際下跌，三個月 -15.81%。距 52 週高點 50.80 還有 32.1%。"
+     "2026-12-11 收 34.08、單日 -1.22%。一個月 -11.53%，其中 2026-12-03 除息 0.1 佔約 0.3 個百分點，不是實際下跌，三個月 -16.27%。距 52 週高點 50.80 還有 32.9%。"
     ],
     [
      "公告",
@@ -6743,24 +6719,24 @@
     "analyst_rating_zh": "買進"
    },
    "currency": "MYR",
-   "price": 5.45,
-   "prev_close": 5.42,
-   "change_pct_1d": 0.55,
-   "change_pct_5d": -1.62,
-   "change_pct_1m": 0.93,
-   "change_pct_3m": -6.2,
-   "change_pct_1y": 0.74,
+   "price": 5.49,
+   "prev_close": 5.45,
+   "change_pct_1d": 0.73,
+   "change_pct_5d": -1.44,
+   "change_pct_1m": 1.67,
+   "change_pct_3m": -5.67,
+   "change_pct_1y": 1.48,
    "day_high": 5.52,
    "day_low": 5.4,
-   "volume": 1640600,
-   "avg_volume_20d": 1593050,
-   "volume_ratio": 1.03,
+   "volume": 559600,
+   "avg_volume_20d": 1644045,
+   "volume_ratio": 0.34,
    "high_52w": 6.46,
    "low_52w": 5.2,
-   "off_52w_high": -15.63,
+   "off_52w_high": -15.02,
    "at_52w_low": false,
    "ttm_dividend": 0.541,
-   "yield_pct": 9.93,
+   "yield_pct": 9.85,
    "dividends": [
     {
      "date": "2026-03-12",
@@ -6772,14 +6748,14 @@
     }
    ],
    "market_time": "2026-12-11 16:50",
-   "change_pct_3y": 1.11,
-   "change_pct_5y": 24.71,
+   "change_pct_3y": 1.86,
+   "change_pct_5y": 25.63,
    "buy_zone": null,
    "dividend": null,
    "flags": [
     {
      "level": "warn",
-     "text": "距 52 週高點 -15.6%"
+     "text": "距 52 週高點 -15.0%"
     },
     {
      "level": "good",
@@ -6793,7 +6769,7 @@
    "digest": [
     [
      "價格",
-     "2026-12-11 收 5.45、單日 +0.55%。一個月 +0.93%，三個月 -6.20%。距 52 週高點 6.46 還有 15.6%。"
+     "2026-12-11 收 5.49、單日 +0.73%。一個月 +1.67%，三個月 -5.67%。距 52 週高點 6.46 還有 15.0%。"
     ],
     [
      "公告",
@@ -6857,17 +6833,17 @@
    },
    "currency": "MYR",
    "price": 0.82,
-   "prev_close": 0.84,
-   "change_pct_1d": -2.38,
-   "change_pct_5d": -5.75,
-   "change_pct_1m": -9.39,
-   "change_pct_3m": -22.64,
+   "prev_close": 0.82,
+   "change_pct_1d": 0.0,
+   "change_pct_5d": -4.09,
+   "change_pct_1m": -2.96,
+   "change_pct_3m": -21.9,
    "change_pct_1y": -16.75,
    "day_high": 0.83,
    "day_low": 0.805,
-   "volume": 1575900,
-   "avg_volume_20d": 6284835,
-   "volume_ratio": 0.25,
+   "volume": 0,
+   "avg_volume_20d": 5939740,
+   "volume_ratio": 0.0,
    "high_52w": 1.24,
    "low_52w": 0.73,
    "off_52w_high": -33.87,
@@ -6891,10 +6867,6 @@
      "text": "距 52 週高點 -33.9%"
     },
     {
-     "level": "bad",
-     "text": "單日 -2.38%"
-    },
-    {
      "level": "good",
      "text": "P/B 0.51（低於帳面淨值）"
     },
@@ -6906,7 +6878,7 @@
    "digest": [
     [
      "價格",
-     "2026-12-11 收 0.820、單日 -2.38%。一個月 -9.39%，三個月 -22.64%。距 52 週高點 1.24 還有 33.9%。"
+     "2026-12-11 收 0.820、單日 +0.00%。一個月 -2.96%，三個月 -21.90%。距 52 週高點 1.24 還有 33.9%。"
     ],
     [
      "公告",
@@ -6914,7 +6886,7 @@
     ],
     [
      "報導",
-     "近三個月 6 則（EdgeProp、Developing Telecoms、NST、Pokde.Net）。其中 1 則可在站內讀全文中譯，其餘點連結看原文。"
+     "近三個月 6 則（EdgeProp、Developing Telecoms、Digital News Asia、Pokde.Net）。其中 3 則可在站內讀全文中譯，其餘點連結看原文。"
     ],
     [
      "數字",
@@ -6963,10 +6935,6 @@
    "flags": [
     {
      "level": "warn",
-     "text": "資料未更新（沿用 2026-12-09）"
-    },
-    {
-     "level": "warn",
      "text": "距 6 個月高點 -16.1%"
     }
    ],
@@ -6977,10 +6945,9 @@
     ],
     [
      "報導",
-     "近三個月 5 則，主題集中在政策、營運（news - Mongabay、УкрАгроКонсалт）。其中 3 則可在站內讀全文中譯，其餘點連結看原文。"
+     "近三個月 6 則，主題集中在政策、營運（УкрАгроКонсалт、news - Mongabay）。其中 3 則可在站內讀全文中譯，其餘點連結看原文。"
     ]
-   ],
-   "stale_since": "2026-12-09"
+   ]
   }
  ]
 }
